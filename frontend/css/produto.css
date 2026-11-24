@@ -1,0 +1,312 @@
+
+.product-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 5% 100px;
+}
+
+.product-breadcrumb {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font: 12px "Montserrat", sans-serif;
+  margin-bottom: 35px;
+}
+
+.product-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 65px;
+  align-items: start;
+}
+
+.product-main-image {
+  background: #f5f1ed;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.product-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-thumbnails {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 12px 0;
+}
+
+.product-thumbnails button {
+  width: 78px;
+  flex: 0 0 78px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.product-thumbnails button.active {
+  border-color: #572d36;
+}
+
+.product-thumbnails img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+.product-details {
+  padding-top: 20px;
+}
+
+.product-eyebrow {
+  font: 11px "Montserrat", sans-serif;
+  letter-spacing: 2px;
+}
+
+.product-details h1 {
+  font: 500 clamp(36px, 4vw, 56px) "Cormorant Garamond", serif;
+  margin: 16px 0;
+}
+
+.product-detail-price {
+  font: 500 20px "Montserrat", sans-serif;
+  margin-bottom: 28px;
+}
+
+.product-description {
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.product-option {
+  margin-bottom: 28px;
+}
+
+.product-color-swatch {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin-top: 12px;
+  background: #642532;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  outline: 1px solid #aaa;
+}
+
+.product-sizes {
+  border: 0;
+  padding: 0;
+  margin: 0 0 30px;
+}
+
+.product-sizes legend {
+  margin-bottom: 15px;
+}
+
+.size-options {
+  display: flex;
+  gap: 10px;
+}
+
+.size-options label {
+  cursor: pointer;
+}
+
+.size-options input {
+  position: absolute;
+  opacity: 0;
+}
+
+.size-options span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ccc;
+}
+
+.size-options input:checked + span {
+  background: #572d36;
+  color: white;
+  border-color: #572d36;
+}
+
+.size-options input:focus-visible + span {
+  outline: 2px solid #572d36;
+  outline-offset: 3px;
+}
+
+.product-add-button {
+  width: 100%;
+  padding: 19px;
+  background: #572d36;
+  color: white;
+  border: 0;
+  font: 500 12px "Montserrat", sans-serif;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.product-feedback {
+  min-height: 24px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.product-extra {
+  border-top: 1px solid #ddd;
+  margin-top: 35px;
+  padding-top: 20px;
+}
+
+.product-extra h2 {
+  font: 500 25px "Cormorant Garamond", serif;
+}
+
+@media (max-width: 767px) {
+  .product-page {
+    padding: 20px 16px 80px;
+  }
+
+  .product-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .product-details {
+    padding-top: 0;
+  }
+
+  .product-thumbnails button {
+    width: 65px;
+    flex-basis: 65px;
+  }
+
+  .product-add-button {
+    position: sticky;
+    bottom: 10px;
+    z-index: 10;
+  }
+}
+
+/* AJUSTE DO TAMANHO DA GALERIA */
+
+/* Desktop */
+@media (min-width: 768px) {
+  .product-layout {
+    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+    gap: 55px;
+    justify-content: center;
+  }
+
+  .product-main-image {
+    width: 100%;
+    max-height: 580px;
+    aspect-ratio: 3 / 4;
+  }
+
+  .product-details {
+    max-width: 460px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .product-main-image {
+    width: 100%;
+    max-width: 360px;
+    max-height: 450px;
+    margin: 0 auto;
+  }
+
+  .product-thumbnails {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+/* MOSTRAR A MODELO INTEIRA, SEM CORTES */
+
+.product-main-image {
+  background: #f5f1ed;
+}
+
+.product-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+/* FUNDO ELEGANTE PARA A GALERIA */
+
+.product-main-image {
+  background-color: #f3eee9;
+}
+
+.product-main-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+/* GALERIA SEM FAIXAS LATERAIS */
+
+.product-main-image {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: transparent;
+}
+
+.product-main-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: initial;
+  object-position: initial;
+}
+
+/* SELETOR DE CORES */
+
+.product-colors {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.color-choice {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #aaa;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+}
+
+.color-choice.selected,
+.color-choice:focus-visible {
+  outline-color: #642532;
+}
+
+.color-note {
+  margin-top: 16px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #777;
+}

@@ -126,3 +126,98 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+/* ==========================================
+   INTRISICA | CATÁLOGO DEMONSTRATIVO
+========================================== */
+
+const produtosIntrisica = [
+  {
+    nome: "Vestido Aurora",
+    categoria: "Vestidos",
+    imagem: "vestido-aurora-frente.png",
+    preco: 289.90
+  },
+  {
+    nome: "Vestido Celeste Casual",
+    categoria: "Vestidos",
+    imagem: "vestido-celeste-casual-frente.png",
+    preco: 219.90
+  },
+  {
+    nome: "Blusa Pérola",
+    categoria: "Blusas",
+    imagem: "blusa-perola-frente.jpg",
+    preco: 139.90
+  },
+  {
+    nome: "Blusa Rubi",
+    categoria: "Blusas",
+    imagem: "blusa-rubi-frente.jpg",
+    preco: 149.90
+  },
+  {
+    nome: "Calça Safira",
+    categoria: "Calças",
+    imagem: "calca-safira-frente.png",
+    preco: 239.90
+  },
+  {
+    nome: "Calça Esmeralda",
+    categoria: "Calças",
+    imagem: "calca-esmeralda-frente.png",
+    preco: 249.90
+  },
+  {
+    nome: "Blazer Bordô",
+    categoria: "Blazers",
+    imagem: "blazer-bordo-inteiro.jpg",
+    preco: 329.90
+  },
+  {
+    nome: "Blazer Safira",
+    categoria: "Blazers",
+    imagem: "blazer-safira-inteiro.jpg",
+    preco: 319.90
+  },
+  {
+    nome: "Sobretudo Verde-Oliva",
+    categoria: "Sobretudos",
+    imagem: "sobretudo-verde-oliva-inteiro.jpg",
+    preco: 429.90
+  },
+  {
+    nome: "Sobretudo Terracota",
+    categoria: "Sobretudos",
+    imagem: "sobretudo-terracota-inteiro.jpg",
+    preco: 449.90
+  }
+];
+
+const productsGrid = document.getElementById("productsGrid");
+
+if (productsGrid) {
+  const formatarPreco = (valor) =>
+    valor.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+  productsGrid.innerHTML = produtosIntrisica.map((produto) => `
+    <article class="product-card">
+      <a class="product-image-link" href="produto.html">
+        <img
+          src="assets/images/${produto.imagem}"
+          alt="${produto.nome}"
+          loading="lazy"
+        >
+      </a>
+
+      <div class="product-info">
+        <span class="product-category">${produto.categoria}</span>
+        <h3>${produto.nome}</h3>
+        <p class="product-price">${formatarPreco(produto.preco)}</p>
+      </div>
+    </article>
+  `).join("");
+}
