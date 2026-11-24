@@ -1,0 +1,23 @@
+# Dependências
+node_modules/
+vendor/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Arquivos temporários
+*.log
+.DS_Store
+Thumbs.db
+
+# Configurações locais
+.vscode/
+.idea/
+
+# Arquivos de compilação
+dist/
+build/

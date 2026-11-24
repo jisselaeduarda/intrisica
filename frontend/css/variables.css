@@ -1,0 +1,21 @@
+
+:root {
+  --terracotta: #7D3A26;
+  --beige: #E7D7C1;
+  --blue-soft: #91AFB6;
+  --navy: #183451;
+
+  /* Site creme, textos terracota */
+  --background: #E7D7C1;
+  --surface: #E7D7C1;
+  --text: #7D3A26;
+  --text-muted: #7D3A26;
+  --border: rgba(125, 58, 38, 0.20);
+
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Montserrat", sans-serif;
+
+  --container-width: 1280px;
+  --header-height: 100px;
+  --transition: 0.3s ease;
+}
