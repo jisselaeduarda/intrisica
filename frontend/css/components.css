@@ -1135,3 +1135,7 @@
     font-size: 12px;
   }
 }
+/* Corrigir enquadramento das fotos dos produtos */
+.product-card .product-image-link img {
+  object-position: center top;
+}
