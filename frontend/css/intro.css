@@ -1,0 +1,323 @@
+
+/* ==========================================
+   INTRISICA ATELIER — ABERTURA
+   Paleta oficial da marca
+========================================== */
+
+body.intro-active {
+  overflow: hidden;
+}
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--beige);
+  overflow: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.intro-screen.intro-exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* FOTO ORIGINAL DA YSA */
+
+.intro-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--terracotta);
+}
+
+.intro-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  animation: introPhoto 1.6s ease both;
+}
+
+/* ÁREA DE CONTEÚDO */
+
+.intro-content {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 65px 8%;
+  text-align: center;
+  background: var(--beige);
+  color: var(--navy);
+}
+
+/* CURVAS DECORATIVAS */
+
+.intro-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 65%;
+  aspect-ratio: 1;
+  top: -35%;
+  right: -25%;
+  border: 1px solid var(--blue-soft);
+  border-radius: 50%;
+  opacity: 0.65;
+}
+
+.intro-content::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 75%;
+  aspect-ratio: 1;
+  bottom: -50%;
+  left: -35%;
+  border: 1px solid var(--terracotta);
+  border-radius: 50%;
+  opacity: 0.35;
+}
+
+.intro-brand {
+  font-family: var(--font-heading);
+  font-size: clamp(25px, 3vw, 43px);
+  letter-spacing: 0.15em;
+  color: var(--terracotta);
+  animation: introFade 1s ease both;
+}
+
+.intro-collection {
+  margin: 18px 0 38px;
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2.5vw, 35px);
+  font-style: italic;
+  color: var(--terracotta);
+  animation: introFade 1.2s ease 0.3s both;
+}
+
+.intro-welcome {
+  min-height: 2.5em;
+  margin: 0 0 25px;
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 4vw, 65px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+/* MONOGRAMA COMO BOTÃO */
+
+.intro-enter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 150px;
+  height: 150px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  transition: transform 0.4s ease, border-color 0.4s ease;
+  animation: introFade 1.2s ease 0.7s both;
+}
+
+.intro-enter:hover {
+  transform: scale(1.07);
+  border-color: var(--blue-soft);
+}
+
+.intro-enter:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 5px;
+}
+
+.intro-monogram {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.intro-tagline {
+  margin: 22px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--terracotta);
+  animation: introFade 1.2s ease 1s both;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes introFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introPhoto {
+  from {
+    opacity: 0.5;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* VERSÃO MOBILE */
+
+@media (max-width: 768px) {
+  .intro-screen {
+    grid-template-columns: 1fr;
+    grid-template-rows: 40dvh minmax(0, 1fr);
+    overflow-y: auto;
+  }
+
+  .intro-photo img {
+    object-position: center 25%;
+  }
+
+  .intro-content {
+    min-height: 60dvh;
+    padding: 25px 22px 35px;
+  }
+
+  .intro-brand {
+    font-size: clamp(23px, 6vw, 32px);
+  }
+
+  .intro-collection {
+    margin: 8px 0 18px;
+    font-size: 25px;
+  }
+
+  .intro-welcome {
+    min-height: 2.2em;
+    margin-bottom: 10px;
+    font-size: clamp(32px, 8vw, 46px);
+  }
+
+  .intro-enter {
+    width: 105px;
+    height: 105px;
+  }
+
+  .intro-tagline {
+    margin-top: 12px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen,
+  .intro-photo img,
+  .intro-brand,
+  .intro-collection,
+  .intro-enter,
+  .intro-tagline {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* AJUSTES VISUAIS — ABERTURA INTRISICA */
+
+.intro-screen {
+  background: var(--terracotta);
+}
+
+.intro-content {
+  background: var(--terracotta);
+  color: var(--beige);
+}
+
+.intro-brand,
+.intro-collection,
+.intro-welcome,
+.intro-tagline {
+  color: var(--beige);
+}
+
+.intro-content::before {
+  border-color: var(--blue-soft);
+}
+
+.intro-content::after {
+  border-color: var(--beige);
+}
+
+.intro-enter {
+  width: 145px;
+  height: 145px;
+  flex-shrink: 0;
+  border-color: transparent;
+}
+
+.intro-enter:hover {
+  border-color: var(--beige);
+}
+
+.intro-monogram {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* TEXTO ABAIXO DA LOGO */
+
+.intro-description {
+  max-width: 390px;
+  margin: 12px auto 0;
+  color: var(--beige);
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.025em;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .intro-enter {
+    width: 110px;
+    height: 110px;
+  }
+
+  .intro-description {
+    max-width: 310px;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
+/* TÍTULO PRINCIPAL — INTRISICA */
+
+.intro-brand {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  color: var(--beige);
+}
+
+@media (max-width: 768px) {
+  .intro-brand {
+    font-size: 34px;
+    letter-spacing: 0.09em;
+  }
+}

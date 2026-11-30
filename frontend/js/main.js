@@ -1,6 +1,38 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+// ABERTURA INTRISICA
+const introScreen = document.getElementById("introScreen");
+const introEnter = document.getElementById("introEnter");
+const introWelcome = document.getElementById("introWelcome");
 
+if (introScreen && introEnter) {
+  document.body.classList.add("intro-active");
+
+  const welcomeText = introWelcome?.dataset.text || "";
+  let characterIndex = 0;
+
+  function typeWelcome() {
+    if (!introWelcome || characterIndex >= welcomeText.length) {
+      return;
+    }
+
+    introWelcome.textContent += welcomeText.charAt(characterIndex);
+    characterIndex++;
+
+    setTimeout(typeWelcome, 100);
+  }
+
+  typeWelcome();
+
+  introEnter.addEventListener("click", () => {
+    introScreen.classList.add("intro-exiting");
+    document.body.classList.remove("intro-active");
+
+    setTimeout(() => {
+      introScreen.remove();
+    }, 800);
+  });
+}
   // FECHAR AVISO DE FRETE
   const announcementBar =
     document.getElementById("announcementBar");

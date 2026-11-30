@@ -733,9 +733,14 @@
 .collection-blusas {
   background-image: url("../assets/images/card-blusas.png");
 }
+/* CATEGORIA SAIAS */
 
-.collection-calcas {
-  background-image: url("../assets/images/card-calcas.png");
+.collection-saias {
+  background-color: var(--beige);
+  background-image: url("../assets/images/card-saias.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
 }
 
 .collection-blazers {
