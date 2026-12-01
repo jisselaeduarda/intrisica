@@ -290,23 +290,90 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  /* Busca demonstrativa */
+ 
+/* ========================================
+   BUSCA REAL DE PRODUTOS
+======================================== */
 
-  searchForm?.addEventListener("submit", (event) => {
+function normalizarBusca(texto) {
+  return String(texto)
+    .toLocaleLowerCase("pt-BR")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .split(/\s+/)
+    .map((palavra) => palavra.replace(/s$/, ""))
+    .join(" ");
+}
 
-    event.preventDefault();
+function filtrarProdutos() {
+  const termo = normalizarBusca(searchInput?.value || "");
 
-    const term = searchInput?.value.trim() || "";
+  const grid = document.getElementById("productsGrid");
+  if (!grid) return;
 
-    if (term && searchFeedback) {
+  const cards = grid.querySelectorAll(".product-card");
 
-      searchFeedback.textContent =
-        `Busca por "${term}" — catálogo em preparação.`;
+  let encontrados = 0;
 
+  cards.forEach((card) => {
+    const nome = card.querySelector("h3")?.textContent || "";
+
+    const categoria =
+      card.querySelector(".product-category")?.textContent || "";
+
+    const textoProduto = normalizarBusca(
+      `${nome} ${categoria}`
+    );
+
+    const corresponde = !termo || textoProduto.includes(termo);
+
+    card.hidden = !corresponde;
+
+    if (corresponde) {
+      encontrados++;
     }
-
   });
 
+  // Resultado da pesquisa
+  if (searchFeedback) {
+    searchFeedback.textContent = termo
+      ? `${encontrados} produto(s) encontrado(s).`
+      : "";
+  }
+
+  // Mensagem quando não houver resultados
+  let mensagem = document.getElementById("noSearchResults");
+
+  if (!mensagem) {
+    mensagem = document.createElement("p");
+    mensagem.id = "noSearchResults";
+    mensagem.className = "no-search-results";
+    mensagem.setAttribute("role", "status");
+    grid.insertAdjacentElement("afterend", mensagem);
+  }
+
+  mensagem.textContent = encontrados === 0
+    ? "Nenhuma peça encontrada. Tente outra pesquisa."
+    : "";
+
+  mensagem.hidden = encontrados !== 0;
+}
+
+// Pesquisa enquanto a pessoa digita
+searchInput?.addEventListener("input", filtrarProdutos);
+
+// Pesquisa ao apertar Enter
+searchForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  filtrarProdutos();
+
+  document.getElementById("colecoes")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
 
   /* ========================================
      7. FECHAR MENUS COM ESC
@@ -389,19 +456,20 @@ document.addEventListener("DOMContentLoaded", () => {
       preco: 149.90
     },
 
-    {
-      nome: "Calça Safira",
-      categoria: "Calças",
-      imagem: "calca-safira-frente.png",
-      preco: 239.90
-    },
+   
+{
+  nome: "Saia Areia",
+  categoria: "Saias",
+  imagem: "saia-areia.png",
+  preco: 239.90
+},
 
-    {
-      nome: "Calça Esmeralda",
-      categoria: "Calças",
-      imagem: "calca-esmeralda-frente.png",
-      preco: 249.90
-    },
+{
+  nome: "Saia Chocolate",
+  categoria: "Saias",
+  imagem: "saia-chocolate.png",
+  preco: 249.90
+},
 
     {
       nome: "Blazer Bordô",

@@ -321,3 +321,29 @@ body.intro-active {
     letter-spacing: 0.09em;
   }
 }
+
+/* ==========================================
+   CORREÇÃO MOBILE — FOTO DA YSA
+   Preserva o layout desktop
+========================================== */
+
+@media (max-width: 768px) {
+
+  .intro-screen {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .intro-photo {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .intro-photo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+}

@@ -1193,3 +1193,30 @@ body .site-footer .footer-bottom a {
     transition: none;
   }
 }
+
+/* ========================================
+   PESQUISA DE PRODUTOS — INTRISICA
+======================================== */
+
+/* Esconde produtos que não correspondem */
+#productsGrid > .product-card[hidden] {
+  display: none !important;
+}
+
+/* Mensagem quando não há resultados */
+.no-search-results {
+  width: 100%;
+  padding: 45px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #7D3A26;
+}
+
+.no-search-results[hidden] {
+  display: none !important;
+}
+
+/* Espaço ao navegar para o catálogo */
+#colecoes {
+  scroll-margin-top: 110px;
+}

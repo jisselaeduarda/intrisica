@@ -563,3 +563,44 @@
     background-position: center 10% !important;
   }
 }
+
+/* ==========================================
+   INTRISICA — ENQUADRAMENTO MOBILE
+   Ajustes exclusivos para celular
+========================================== */
+
+@media (max-width: 768px) {
+
+  /* PRIMEIRO BANNER — VESTIDO VERDE */
+  .hero.hero-slider .hero-slide:nth-of-type(1) {
+    background-position: 78% center;
+  }
+
+  //* SEGUNDO BANNER — CORREÇÃO MOBILE */
+.hero.hero-slider .hero-slide:nth-of-type(2) {
+  background-position: 20% center;
+}
+  /* TERCEIRO BANNER */
+  .hero.hero-slider .hero-slide:nth-of-type(3) {
+    background-position: 65% 20% !important;
+  }
+
+}
+@media (max-width: 768px) {
+
+  /* PRIMEIRO BANNER — manter como está */
+  .hero.hero-slider .hero-slide:nth-of-type(1) {
+    background-position: 78% center;
+  }
+
+  /* SEGUNDO BANNER — corrigir somente no celular */
+  .hero.hero-slider .hero-slide:nth-of-type(2) {
+    background-position: 20% center;
+  }
+
+  /* TERCEIRO BANNER — manter como está */
+  .hero.hero-slider .hero-slide:nth-of-type(3) {
+    background-position: 65% 20% !important;
+  }
+
+}
