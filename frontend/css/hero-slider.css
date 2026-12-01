@@ -1,0 +1,565 @@
+
+/* ==========================================
+   INTRISICA ATELIER
+   CARROSSEL EDITORIAL
+
+   Responsável por:
+   1. Cabeçalho transparente
+   2. Fotografias do carrossel
+   3. Textos e botões
+   4. Setas e indicadores
+   5. Versão mobile
+   6. Acessibilidade
+
+   Troca automática:
+   js/hero-slider.js
+========================================== */
+
+
+/* ==========================================
+   1. BARRA DE FRETE
+
+   Mantém o aviso acima do cabeçalho.
+========================================== */
+
+.announcement-bar {
+  position: relative;
+  z-index: 1001;
+}
+
+
+/* ==========================================
+   2. CABEÇALHO TRANSPARENTE
+
+   O menu fica sobre a fotografia.
+
+   A variável --announcement-height é
+   atualizada pelo main.js quando a
+   barra de frete é fechada.
+========================================== */
+
+.site-header,
+.site-header.scrolled,
+.site-header.header-scrolled {
+  position: absolute;
+
+  top: var(--announcement-height, 38px);
+  left: 0;
+
+  width: 100%;
+  z-index: 1000;
+
+  background: transparent !important;
+  background-image: none !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  box-shadow: none !important;
+  border-bottom: none !important;
+}
+
+
+/* ==========================================
+   3. LOGO DO CABEÇALHO
+
+   Oculta somente a logo central.
+
+   O espaço continua reservado para
+   manter o alinhamento dos ícones.
+
+   A logo da abertura da Ysa permanece.
+========================================== */
+
+.site-header .brand {
+  visibility: hidden;
+}
+
+
+/* ==========================================
+   4. ESTRUTURA DO CARROSSEL
+
+   Ocupa a altura da tela.
+
+   Fundo azul-marinho aparece apenas
+   onde a fotografia não cobre.
+========================================== */
+
+.hero.hero-slider {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+
+  padding: 0;
+  overflow: hidden;
+
+  background: #183451;
+}
+
+
+/* ==========================================
+   5. FOTOGRAFIAS DOS SLIDES
+
+   Cada slide ocupa todo o carrossel.
+
+   O JavaScript adiciona a classe
+   is-active ao slide visível.
+========================================== */
+
+.hero.hero-slider .hero-slide {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding: 120px 8% 90px;
+
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+
+  opacity: 0;
+  visibility: hidden;
+  z-index: 0;
+
+  transition:
+    opacity 1.4s ease,
+    visibility 1.4s ease;
+}
+
+
+/* Slide atualmente visível */
+
+.hero.hero-slider .hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+
+/* ==========================================
+   6. ENQUADRAMENTO POR FOTOGRAFIA
+
+   Permite ajustar cada imagem sem
+   modificar os arquivos originais.
+
+   O terceiro slide recebe um
+   enquadramento específico.
+========================================== */
+
+/* Fotografia 1 */
+
+.hero.hero-slider .hero-slide:nth-of-type(1) {
+  background-position: center 35%;
+}
+
+
+/* Fotografia 2 */
+
+.hero.hero-slider .hero-slide:nth-of-type(2) {
+  background-position: center 35%;
+}
+
+
+/* Fotografia 3
+
+   Priorizamos a parte superior para
+   tentar preservar o rosto da modelo.
+
+   Como usamos cover, ainda pode haver
+   cortes dependendo da proporção da foto.
+*/
+/* TERCEIRA FOTO — DESKTOP */
+
+.hero.hero-slider .hero-slide:nth-of-type(3) {
+  background-size: cover !important;
+  background-position: center 25% !important;
+}
+/* TERCEIRA FOTO — CELULAR */
+
+@media (max-width: 768px) {
+  .hero.hero-slider .hero-slide:nth-of-type(3) {
+    background-size: cover !important;
+    background-position: center 25% !important;
+  }
+}
+/* ==========================================
+   7. DEGRADÊ PARA LEITURA
+
+   Escurece suavemente a área esquerda
+   para destacar os textos.
+
+   Não altera a fotografia original.
+========================================== */
+
+.hero.hero-slider .hero-slide::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(24, 52, 81, .68) 0%,
+    rgba(24, 52, 81, .28) 35%,
+    transparent 65%
+  );
+
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   8. CONTEÚDO DOS SLIDES
+
+   Textos ficam acima do degradê.
+========================================== */
+
+.hero-slider .hero-slide-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 600px;
+}
+
+
+/* Pequeno texto acima do título */
+
+.hero-slider .hero-slide .eyebrow {
+  display: block;
+  margin-bottom: 20px;
+
+  color: #E7D7C1;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+
+/* Títulos principais */
+
+.hero-slider .hero-slide h1,
+.hero-slider .hero-slide h2 {
+  margin: 0;
+
+  color: #E7D7C1;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(52px, 6vw, 94px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+
+/* Descrições */
+
+.hero-slider .hero-slide p {
+  max-width: 420px;
+  margin: 22px 0 32px;
+
+  color: #E7D7C1;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+
+/* ==========================================
+   9. BOTÃO DOS SLIDES
+
+   Fundo bege e texto terracota.
+========================================== */
+
+.hero-slider .hero-slide .btn-primary {
+  background: #E7D7C1;
+  color: #7D3A26;
+}
+
+.hero-slider .hero-slide .btn-primary:hover {
+  background: #F5E9DB;
+  color: #7D3A26;
+}
+
+
+/* ==========================================
+   10. CONTROLES DO CARROSSEL
+
+   Setas e pontinhos centralizados
+   na parte inferior.
+========================================== */
+
+.hero-slider-controls {
+  position: absolute;
+  z-index: 5;
+
+  bottom: 35px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+
+/* Setas anterior e próximo */
+
+.hero-prev,
+.hero-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  color: #E7D7C1;
+
+  font-size: 32px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+
+/* Agrupamento dos pontinhos */
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+/* Pontinhos inativos */
+
+.hero-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+
+  border: 1px solid #E7D7C1;
+  border-radius: 50%;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    background .3s ease,
+    transform .3s ease;
+}
+
+
+/* Pontinho do slide atual */
+
+.hero-dot.is-active {
+  background: #E7D7C1;
+  transform: scale(1.3);
+}
+
+
+/* ==========================================
+   11. RESPONSIVIDADE MOBILE
+
+   Até 768px.
+
+   No celular, o texto fica próximo
+   da parte inferior do banner.
+========================================== */
+
+@media (max-width: 768px) {
+
+  /* Altura do carrossel */
+
+  .hero.hero-slider {
+    height: 100svh;
+    min-height: 560px;
+  }
+
+
+  /* Fotografias */
+
+  .hero.hero-slider .hero-slide {
+    align-items: flex-end;
+
+    padding: 120px 24px 110px;
+
+    background-position: 60% center;
+  }
+
+
+  /* Ajuste individual da foto 3 */
+
+  .hero.hero-slider .hero-slide:nth-of-type(3) {
+    background-position: center top;
+  }
+
+
+  /* Degradê na parte inferior */
+
+  .hero.hero-slider .hero-slide::before {
+    background: linear-gradient(
+      0deg,
+      rgba(24, 52, 81, .78) 0%,
+      rgba(24, 52, 81, .40) 35%,
+      rgba(24, 52, 81, 0) 75%
+    );
+  }
+
+
+  /* Conteúdo */
+
+  .hero-slider .hero-slide-content {
+    max-width: 100%;
+  }
+
+
+  /* Texto pequeno */
+
+  .hero-slider .hero-slide .eyebrow {
+    margin-bottom: 14px;
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+
+  /* Títulos */
+
+  .hero-slider .hero-slide h1,
+  .hero-slider .hero-slide h2 {
+    font-size: clamp(42px, 10vw, 64px);
+    line-height: 1;
+  }
+
+
+  /* Descrições */
+
+  .hero-slider .hero-slide p {
+    max-width: 340px;
+    margin: 18px 0 24px;
+
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+
+  /* Botão */
+
+  .hero-slider .hero-slide .btn-primary {
+    min-height: 48px;
+    padding: 14px 24px;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+
+  /* Setas e pontinhos */
+
+  .hero-slider-controls {
+    bottom: 22px;
+    gap: 18px;
+  }
+
+}
+
+
+/* ==========================================
+   12. CELULARES PEQUENOS
+
+   Ajusta o texto para telas estreitas.
+========================================== */
+
+@media (max-width: 380px) {
+
+  .hero.hero-slider .hero-slide {
+    padding: 115px 20px 100px;
+  }
+
+  .hero-slider .hero-slide h1,
+  .hero-slider .hero-slide h2 {
+    font-size: 40px;
+  }
+
+  .hero-slider .hero-slide p {
+    font-size: 11px;
+  }
+
+}
+
+
+/* ==========================================
+   13. ACESSIBILIDADE
+
+   Respeita a preferência de pessoas
+   que reduzem animações no dispositivo.
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero.hero-slider .hero-slide {
+    transition: none;
+  }
+
+  .hero-dot {
+    transition: none;
+  }
+
+}
+
+/* ==========================================
+   INTRISICA | REFINAMENTO DO CABEÇALHO
+
+   Menu um pouco mais alto
+   Letras e ícones brancos
+========================================== */
+
+/* Sobe o conteúdo do menu apenas 8px */
+.site-header .header-container {
+  transform: translateY(-8px);
+}
+
+/* Links, Shop e ícones brancos */
+.site-header .main-nav > a,
+.site-header .nav-dropdown-trigger,
+.site-header .header-icon,
+.site-header .mobile-menu-trigger {
+  color: #FFFFFF;
+}
+
+/* Mantém os ícones brancos no hover */
+.site-header .main-nav > a:hover,
+.site-header .nav-dropdown-trigger:hover,
+.site-header .header-icon:hover,
+.site-header .mobile-menu-trigger:hover {
+  color: #FFFFFF;
+}
+
+/* No celular, sobe um pouquinho menos */
+@media (max-width: 768px) {
+  .site-header .header-container {
+    transform: translateY(-5px);
+  }
+}
+/* TERCEIRA FOTO — AJUSTE DE ENQUADRAMENTO */
+
+@media (min-width: 769px) {
+  .hero.hero-slider .hero-slide:nth-of-type(3) {
+    background-position: center 10% !important;
+  }
+}

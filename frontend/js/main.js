@@ -1,62 +1,181 @@
 
+"use strict";
+
+/* ==========================================
+   INTRISICA ATELIER
+   JAVASCRIPT PRINCIPAL
+
+   Responsável por:
+
+   1. Abertura da Ysa
+   2. Barra de frete
+   3. Menu Shop
+   4. Menu mobile
+   5. Busca
+   6. Tecla ESC
+   7. Catálogo demonstrativo
+
+   O carrossel é controlado separadamente:
+   js/hero-slider.js
+========================================== */
+
+
+/* ==========================================
+   1. INICIALIZAÇÃO
+
+   Aguarda os elementos HTML carregarem.
+========================================== */
+
 document.addEventListener("DOMContentLoaded", () => {
-// ABERTURA INTRISICA
-const introScreen = document.getElementById("introScreen");
-const introEnter = document.getElementById("introEnter");
-const introWelcome = document.getElementById("introWelcome");
 
-if (introScreen && introEnter) {
-  document.body.classList.add("intro-active");
+  /* ========================================
+     2. TELA DE ABERTURA DA YSA
+  ======================================== */
 
-  const welcomeText = introWelcome?.dataset.text || "";
-  let characterIndex = 0;
+  const introScreen =
+    document.getElementById("introScreen");
 
-  function typeWelcome() {
-    if (!introWelcome || characterIndex >= welcomeText.length) {
-      return;
+  const introEnter =
+    document.getElementById("introEnter");
+
+  const introWelcome =
+    document.getElementById("introWelcome");
+
+  if (introScreen && introEnter) {
+
+    // Identifica que a abertura está ativa.
+    document.body.classList.add("intro-active");
+
+    // Texto definido no atributo data-text.
+    const welcomeText =
+      introWelcome?.dataset.text || "";
+
+    let characterIndex = 0;
+
+    /* Efeito de máquina de escrever */
+
+    function typeWelcome() {
+
+      if (
+        !introWelcome ||
+        characterIndex >= welcomeText.length
+      ) {
+        return;
+      }
+
+      introWelcome.textContent +=
+        welcomeText.charAt(characterIndex);
+
+      characterIndex++;
+
+      // Intervalo entre as letras.
+      setTimeout(typeWelcome, 100);
     }
 
-    introWelcome.textContent += welcomeText.charAt(characterIndex);
-    characterIndex++;
+    typeWelcome();
 
-    setTimeout(typeWelcome, 100);
+
+    /* Entrar na loja */
+
+    introEnter.addEventListener("click", () => {
+
+      // Inicia a animação de saída.
+      introScreen.classList.add("intro-exiting");
+
+      document.body.classList.remove("intro-active");
+
+      // Remove a abertura após a animação.
+      setTimeout(() => {
+        introScreen.remove();
+      }, 800);
+
+    });
+
   }
 
-  typeWelcome();
 
-  introEnter.addEventListener("click", () => {
-    introScreen.classList.add("intro-exiting");
-    document.body.classList.remove("intro-active");
+  /* ========================================
+     3. BARRA DE FRETE
 
-    setTimeout(() => {
-      introScreen.remove();
-    }, 800);
-  });
-}
-  // FECHAR AVISO DE FRETE
+     Fecha a faixa e ajusta a posição
+     do cabeçalho automaticamente.
+  ======================================== */
+
   const announcementBar =
     document.getElementById("announcementBar");
 
   const closeAnnouncement =
     document.getElementById("closeAnnouncement");
 
+  const siteHeader =
+    document.querySelector(".site-header");
+
+
+  /* Atualiza a altura ocupada pelo aviso */
+
+  function updateAnnouncementHeight() {
+
+    const height = announcementBar?.isConnected
+      ? announcementBar.getBoundingClientRect().height
+      : 0;
+
+    document.documentElement.style.setProperty(
+      "--announcement-height",
+      `${height}px`
+    );
+
+  }
+
+  // Define a altura inicial.
+  updateAnnouncementHeight();
+
+  // Atualiza caso o tamanho da tela mude.
+  window.addEventListener(
+    "resize",
+    updateAnnouncementHeight
+  );
+
+
+  /* Botão X para fechar o aviso */
+
   closeAnnouncement?.addEventListener("click", () => {
+
     announcementBar?.remove();
+
+    updateAnnouncementHeight();
+
   });
 
-  // MENU SHOP
+
+  /* ========================================
+     4. MENU SHOP
+
+     Abre e fecha a lista de categorias.
+  ======================================== */
+
   const shopTrigger =
     document.getElementById("shopTrigger");
 
   const shopDropdown =
     document.querySelector(".nav-dropdown");
 
+
   function closeShop() {
+
     shopDropdown?.classList.remove("is-open");
-    shopTrigger?.setAttribute("aria-expanded", "false");
+
+    shopTrigger?.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
   }
 
+
   shopTrigger?.addEventListener("click", () => {
+
+    if (!shopDropdown) return;
+
     const isOpen =
       shopDropdown.classList.toggle("is-open");
 
@@ -64,23 +183,41 @@ if (introScreen && introEnter) {
       "aria-expanded",
       String(isOpen)
     );
+
   });
+
+
+  /* Fecha o Shop ao clicar fora dele */
 
   document.addEventListener("click", (event) => {
-    if (shopDropdown &&
-        !shopDropdown.contains(event.target)) {
+
+    if (
+      shopDropdown &&
+      !shopDropdown.contains(event.target)
+    ) {
       closeShop();
     }
+
   });
 
-  // MENU MOBILE
+
+  /* ========================================
+     5. MENU MOBILE
+
+     Controla o botão de três linhas.
+  ======================================== */
+
   const mobileTrigger =
     document.getElementById("mobileMenuTrigger");
 
   const mobileMenu =
     document.getElementById("mobileMenu");
 
+
   mobileTrigger?.addEventListener("click", () => {
+
+    if (!mobileMenu) return;
+
     const isOpening = mobileMenu.hidden;
 
     mobileMenu.hidden = !isOpening;
@@ -89,16 +226,34 @@ if (introScreen && introEnter) {
       "aria-expanded",
       String(isOpening)
     );
+
   });
+
+
+  /* Fecha o menu após escolher uma página */
 
   mobileMenu?.querySelectorAll("a").forEach((link) => {
+
     link.addEventListener("click", () => {
+
       mobileMenu.hidden = true;
-      mobileTrigger.setAttribute("aria-expanded", "false");
+
+      mobileTrigger?.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
     });
+
   });
 
-  // BUSCA
+
+  /* ========================================
+     6. PAINEL DE BUSCA
+
+     Abre ao clicar na lupa.
+  ======================================== */
+
   const searchTrigger =
     document.getElementById("searchTrigger");
 
@@ -114,7 +269,11 @@ if (introScreen && introEnter) {
   const searchFeedback =
     document.getElementById("searchFeedback");
 
+
   searchTrigger?.addEventListener("click", () => {
+
+    if (!searchPanel) return;
+
     const isOpening = searchPanel.hidden;
 
     searchPanel.hidden = !isOpening;
@@ -127,129 +286,225 @@ if (introScreen && introEnter) {
     if (isOpening) {
       searchInput?.focus();
     }
+
   });
+
+
+  /* Busca demonstrativa */
 
   searchForm?.addEventListener("submit", (event) => {
+
     event.preventDefault();
 
-    const term = searchInput.value.trim();
+    const term = searchInput?.value.trim() || "";
 
-    if (term) {
+    if (term && searchFeedback) {
+
       searchFeedback.textContent =
         `Busca por "${term}" — catálogo em preparação.`;
+
     }
+
   });
 
-  // FECHAR MENUS COM ESC
+
+  /* ========================================
+     7. FECHAR MENUS COM ESC
+
+     Permite fechar elementos usando
+     a tecla Escape do teclado.
+  ======================================== */
+
   document.addEventListener("keydown", (event) => {
+
     if (event.key !== "Escape") return;
 
+    // Fecha o Shop.
     closeShop();
 
+    // Fecha o menu mobile.
     if (mobileMenu) {
+
       mobileMenu.hidden = true;
-      mobileTrigger?.setAttribute("aria-expanded", "false");
+
+      mobileTrigger?.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
     }
 
+    // Fecha a busca.
     if (searchPanel) {
+
       searchPanel.hidden = true;
-      searchTrigger?.setAttribute("aria-expanded", "false");
+
+      searchTrigger?.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
     }
+
   });
 
-});
 
-/* ==========================================
-   INTRISICA | CATÁLOGO DEMONSTRATIVO
-========================================== */
+  /* ========================================
+     8. CATÁLOGO DEMONSTRATIVO
 
-const produtosIntrisica = [
-  {
-    nome: "Vestido Aurora",
-    categoria: "Vestidos",
-    imagem: "vestido-aurora-frente.png",
-    preco: 289.90
-  },
-  {
-    nome: "Vestido Celeste Casual",
-    categoria: "Vestidos",
-    imagem: "vestido-celeste-casual-frente.png",
-    preco: 219.90
-  },
-  {
-    nome: "Blusa Pérola",
-    categoria: "Blusas",
-    imagem: "blusa-perola-frente.jpg",
-    preco: 139.90
-  },
-  {
-    nome: "Blusa Rubi",
-    categoria: "Blusas",
-    imagem: "blusa-rubi-frente.jpg",
-    preco: 149.90
-  },
-  {
-    nome: "Calça Safira",
-    categoria: "Calças",
-    imagem: "calca-safira-frente.png",
-    preco: 239.90
-  },
-  {
-    nome: "Calça Esmeralda",
-    categoria: "Calças",
-    imagem: "calca-esmeralda-frente.png",
-    preco: 249.90
-  },
-  {
-    nome: "Blazer Bordô",
-    categoria: "Blazers",
-    imagem: "blazer-bordo-inteiro.jpg",
-    preco: 329.90
-  },
-  {
-    nome: "Blazer Safira",
-    categoria: "Blazers",
-    imagem: "blazer-safira-inteiro.jpg",
-    preco: 319.90
-  },
-  {
-    nome: "Sobretudo Verde-Oliva",
-    categoria: "Sobretudos",
-    imagem: "sobretudo-verde-oliva-inteiro.jpg",
-    preco: 429.90
-  },
-  {
-    nome: "Sobretudo Terracota",
-    categoria: "Sobretudos",
-    imagem: "sobretudo-terracota-inteiro.jpg",
-    preco: 449.90
-  }
-];
+     Produtos de exemplo da Intrisica.
 
-const productsGrid = document.getElementById("productsGrid");
+     Atenção:
+     Estes dados ainda não representam
+     um sistema real de estoque ou vendas.
+  ======================================== */
 
-if (productsGrid) {
-  const formatarPreco = (valor) =>
-    valor.toLocaleString("pt-BR", {
+  const produtosIntrisica = [
+
+    {
+      nome: "Vestido Aurora",
+      categoria: "Vestidos",
+      imagem: "vestido-aurora-frente.png",
+      preco: 289.90
+    },
+
+    {
+      nome: "Vestido Celeste Casual",
+      categoria: "Vestidos",
+      imagem: "vestido-celeste-casual-frente.png",
+      preco: 219.90
+    },
+
+    {
+      nome: "Blusa Pérola",
+      categoria: "Blusas",
+      imagem: "blusa-perola-frente.jpg",
+      preco: 139.90
+    },
+
+    {
+      nome: "Blusa Rubi",
+      categoria: "Blusas",
+      imagem: "blusa-rubi-frente.jpg",
+      preco: 149.90
+    },
+
+    {
+      nome: "Calça Safira",
+      categoria: "Calças",
+      imagem: "calca-safira-frente.png",
+      preco: 239.90
+    },
+
+    {
+      nome: "Calça Esmeralda",
+      categoria: "Calças",
+      imagem: "calca-esmeralda-frente.png",
+      preco: 249.90
+    },
+
+    {
+      nome: "Blazer Bordô",
+      categoria: "Blazers",
+      imagem: "blazer-bordo-inteiro.jpg",
+      preco: 329.90
+    },
+
+    {
+      nome: "Blazer Safira",
+      categoria: "Blazers",
+      imagem: "blazer-safira-inteiro.jpg",
+      preco: 319.90
+    },
+
+    {
+      nome: "Sobretudo Verde-Oliva",
+      categoria: "Sobretudos",
+      imagem: "sobretudo-verde-oliva-inteiro.jpg",
+      preco: 429.90
+    },
+
+    {
+      nome: "Sobretudo Terracota",
+      categoria: "Sobretudos",
+      imagem: "sobretudo-terracota-inteiro.jpg",
+      preco: 449.90
+    }
+
+  ];
+
+
+  /* ========================================
+     9. FORMATAÇÃO DOS PREÇOS
+
+     Exemplo:
+     289.90 -> R$ 289,90
+  ======================================== */
+
+  const formatarPreco = (valor) => {
+
+    return valor.toLocaleString("pt-BR", {
       style: "currency",
       currency: "BRL"
     });
 
-  productsGrid.innerHTML = produtosIntrisica.map((produto) => `
-    <article class="product-card">
-      <a class="product-image-link" href="produto.html">
-        <img
-          src="assets/images/${produto.imagem}"
-          alt="${produto.nome}"
-          loading="lazy"
-        >
-      </a>
+  };
 
-      <div class="product-info">
-        <span class="product-category">${produto.categoria}</span>
-        <h3>${produto.nome}</h3>
-        <p class="product-price">${formatarPreco(produto.preco)}</p>
-      </div>
-    </article>
-  `).join("");
-}
+
+  /* ========================================
+     10. EXIBIR PRODUTOS
+
+     Gera os cards automaticamente
+     quando existe uma grade de produtos.
+  ======================================== */
+
+  const productsGrid =
+    document.getElementById("productsGrid");
+
+
+  if (productsGrid) {
+
+    productsGrid.innerHTML = produtosIntrisica
+      .map((produto) => {
+
+        return `
+          <article class="product-card">
+
+            <a
+              class="product-image-link"
+              href="produto.html"
+            >
+
+              <img
+                src="assets/images/${produto.imagem}"
+                alt="${produto.nome}"
+                loading="lazy"
+              >
+
+            </a>
+
+            <div class="product-info">
+
+              <span class="product-category">
+                ${produto.categoria}
+              </span>
+
+              <h3>
+                ${produto.nome}
+              </h3>
+
+              <p class="product-price">
+                ${formatarPreco(produto.preco)}
+              </p>
+
+            </div>
+
+          </article>
+        `;
+
+      })
+      .join("");
+
+  }
+
+});

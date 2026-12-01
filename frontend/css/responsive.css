@@ -1,26 +1,92 @@
 
-/* TABLET E CELULAR */
+/* ==========================================
+   INTRISICA ATELIER
+   RESPONSIVIDADE GERAL
+
+   Este arquivo adapta:
+   1. Cabeçalho
+   2. Menu mobile
+   3. Ícones
+   4. Barra de frete
+   5. Espaçamento das seções
+   6. Seção Sobre
+
+   IMPORTANTE:
+   O carrossel principal é adaptado em:
+   css/hero-slider.css
+
+   Os cards, newsletter e produtos têm
+   ajustes próprios no components.css.
+========================================== */
+
+
+/* ==========================================
+   1. TABLETS E CELULARES
+   Telas de até 768px
+========================================== */
 
 @media (max-width: 768px) {
+
+  /* ========================================
+     ALTURA DO CABEÇALHO
+
+     Reduz o tamanho do menu no celular.
+  ======================================== */
 
   :root {
     --header-height: 88px;
   }
+
+
+  /* ========================================
+     ESTRUTURA DO CABEÇALHO
+
+     Três colunas:
+     esquerda: menu hambúrguer
+     centro: espaço reservado à logo
+     direita: ícones
+  ======================================== */
 
   .header-container {
     grid-template-columns: 1fr auto 1fr;
     padding: 0 12px;
   }
 
+
+  /* ========================================
+     MENU DESKTOP
+
+     Esconde Shop, Coleções e Sobre
+     para usar o menu hambúrguer.
+  ======================================== */
+
   .main-nav {
     display: none;
   }
+
+
+  /* ========================================
+     BOTÃO HAMBÚRGUER
+
+     Aparece apenas no celular.
+  ======================================== */
 
   .mobile-menu-trigger {
     display: inline-flex;
     grid-column: 1;
     justify-self: start;
   }
+
+
+  /* ========================================
+     LOGO CENTRAL
+
+     Mantemos as dimensões originais
+     da estrutura.
+
+     A logo permanece oculta pelo
+     hero-slider.css.
+  ======================================== */
 
   .brand {
     grid-column: 2;
@@ -36,6 +102,13 @@
     letter-spacing: 2px;
   }
 
+
+  /* ========================================
+     ÍCONES À DIREITA
+
+     Busca, conta e sacola.
+  ======================================== */
+
   .header-actions {
     grid-column: 3;
     gap: 8px;
@@ -50,50 +123,58 @@
     height: 19px;
   }
 
+
+  /* ========================================
+     BARRA DE FRETE
+
+     Texto menor para caber no celular.
+  ======================================== */
+
   .announcement-bar p {
     font-size: 8px;
     letter-spacing: .5px;
   }
 
-  .hero {
-    min-height: 540px;
-    padding: 70px 24px;
-  }
 
-  .hero h1 {
-    font-size: clamp(48px, 12vw, 72px);
-  }
+  /* ========================================
+     ESPAÇAMENTO DAS SEÇÕES
+
+     Aplica-se às seções com class="section".
+  ======================================== */
 
   .section {
     padding: 65px 20px;
   }
 
-  .collections-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
 
-  .collection-card {
-    min-height: 280px;
-    padding: 16px;
-  }
+  /* ========================================
+     SEÇÃO SOBRE
 
-  .collection-card h3 {
-    font-size: 32px;
-  }
+     Reduz o título em telas menores.
+  ======================================== */
 
   .about h2 {
     font-size: 48px;
   }
+
 }
 
-/* CELULARES PEQUENOS */
+
+/* ==========================================
+   2. CELULARES PEQUENOS
+   Telas de até 380px
+========================================== */
 
 @media (max-width: 380px) {
+
+  /* Menos espaço nas laterais */
 
   .header-container {
     padding: 0 8px;
   }
+
+
+  /* Logo estrutural */
 
   .brand-logo {
     width: 21px;
@@ -105,11 +186,11 @@
     letter-spacing: 1.5px;
   }
 
+
+  /* Aproxima os ícones */
+
   .header-actions {
     gap: 4px;
   }
 
-  .hero h1 {
-    font-size: 46px;
-  }
 }

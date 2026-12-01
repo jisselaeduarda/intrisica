@@ -1,0 +1,37 @@
+/* INTRISICA — HISTÓRIA DA YSA (página inicial) */
+/* O conteúdo fica visível mesmo se o JavaScript não carregar. */
+.story-section { background:#E7D7C1; padding:clamp(65px,8vw,110px) 6%; overflow:hidden; }
+.story-section .story-layout { max-width:1180px; margin:0 auto; display:grid; grid-template-columns:minmax(0,390px) minmax(0,1fr); align-items:center; gap:clamp(30px,6vw,80px); }
+.story-section .story-portrait { width:100%; max-width:390px; min-width:0; margin:0 auto; }
+.story-section .story-arch { width:100%; height:500px; overflow:hidden; border-radius:200px 200px 12px 12px; background:#cbb39f; }
+.story-section .story-arch img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 24%; }
+.story-section .story-photo-caption { display:block; margin-top:18px; text-align:center; font:500 11px/1.5 Montserrat,sans-serif; letter-spacing:.2em; color:#7D3A26; }
+.story-section .story-copy { min-width:0; max-width:620px; }
+.story-section .story-kicker,.curation-section .story-kicker { display:block; margin-bottom:18px; color:#7D3A26; font:600 11px/1.5 Montserrat,sans-serif; letter-spacing:.2em; }
+.story-section .story-copy h2,.curation-inner h2 { font:500 clamp(35px,4vw,60px)/1.1 'Cormorant Garamond',serif; color:#7D3A26; margin:0 0 26px; }
+.story-section .story-copy p,.curation-inner p { font:400 14px/1.9 Montserrat,sans-serif; color:#183451; margin:0 0 17px; }
+.story-section .story-link { display:inline-flex; gap:16px; margin-top:14px; padding-bottom:9px; border-bottom:1px solid #7D3A26; color:#7D3A26; text-decoration:none; font:600 11px/1.5 Montserrat,sans-serif; letter-spacing:.12em; }
+.story-section .story-link:hover span { transform:translateX(5px); }
+.story-section .story-link span { transition:transform .25s ease; }
+/* Revelação: só esconde quando o JS confirmou que a animação está pronta. */
+@media (prefers-reduced-motion:no-preference) {
+  .story-section.story-animate:not(.is-visible) .story-portrait { opacity:0; transform:translateY(35px); }
+  .story-section .story-portrait { transition:opacity 1.1s ease,transform 1.1s ease; }
+  .story-section.story-animate:not(.is-visible) .story-word { opacity:0; transform:translateY(10px); }
+  .story-section .story-word { display:inline-block; transition:opacity .55s ease,transform .55s ease; transition-delay:var(--word-delay,0ms); }
+  .story-section.story-animate:not(.is-visible) .story-fade { opacity:0; transform:translateY(12px); }
+  .story-section .story-fade { transition:opacity .65s ease,transform .65s ease; transition-delay:var(--fade-delay,0ms); }
+}
+/* Curadoria — preservar a apresentação já aprovada. */
+.curation-section { background:#FFFDF8; padding:clamp(70px,8vw,120px) 6%; text-align:center; }
+.curation-inner { max-width:740px; margin:auto; }
+.curation-inner h2 { margin-bottom:22px; }
+.curation-signature { font-style:italic!important; margin-top:26px!important; }
+@media (max-width:768px) {
+  .story-section { padding:65px 22px; }
+  .story-section .story-layout { grid-template-columns:minmax(0,1fr); gap:38px; }
+  .story-section .story-portrait { max-width:290px; }
+  .story-section .story-arch { height:390px; border-radius:160px 160px 10px 10px; }
+  .story-section .story-copy { max-width:100%; }
+  .story-section .story-copy p { font-size:13px; }
+}

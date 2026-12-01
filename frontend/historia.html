@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <link rel="stylesheet" href="css/page-transition.css">
+<script src="js/page-transition.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nossa história | Intrisica Atelier</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box
+    }
+    
+
+    body {
+      margin: 0;
+      background: #FFFDF8;
+      color: #183451;
+      font: 14px/2 Montserrat, sans-serif
+    }
+
+    header {
+      padding: 24px 6%;
+      border-bottom: 1px solid #E7D7C1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    header a {
+      color: #7D3A26;
+      text-decoration: none
+    }
+
+    header strong {
+      font: 500 27px 'Cormorant Garamond', serif;
+      letter-spacing: .12em
+    }
+
+    main {
+      max-width: 830px;
+      padding: 70px 24px 110px;
+      margin: auto
+    }
+
+    h1 {
+      font: 500 clamp(42px, 7vw, 75px)/1.08 'Cormorant Garamond', serif;
+      color: #7D3A26;
+      margin: 0 0 18px
+    }
+
+    h2 {
+      font: 500 38px 'Cormorant Garamond', serif;
+      color: #7D3A26;
+      margin-top: 60px
+    }
+
+    p {
+      margin: 0 0 24px
+    }
+
+    .story-subtitle {
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: 11px
+    }
+
+    
+/* ========================================
+   FOTOGRAFIA DA YSA — FORMATO DE ARCO
+======================================== */
+
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: 440px;
+  margin: 45px auto 65px;
+
+  object-fit: cover;
+  object-position: center 24%;
+
+  border-radius: 180px 180px 12px 12px;
+}
+
+/* Versão para celular */
+@media (max-width: 768px) {
+  .portrait {
+    max-width: 280px;
+    height: 370px;
+    border-radius: 150px 150px 10px 10px;
+  }
+}
+
+
+    footer {
+      padding: 35px;
+      text-align: center;
+      background: #E7D7C1;
+      color: #7D3A26
+    }
+
+/* ========================================
+   PALETA EDITORIAL — INTRISICA ATELIER
+   Apenas para a página Nossa História
+======================================== */
+
+/* Fundo creme com luz terracota e azul */
+body {
+  background:
+    radial-gradient(
+      ellipse at 8% 18%,
+      rgba(125, 58, 38, 0.10),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 92% 70%,
+      rgba(145, 175, 182, 0.19),
+      transparent 42%
+    ),
+    #FFFDF8;
+
+  color: #183451;
+}
+
+/* Cabeçalho elegante */
+header {
+  background: #E7D7C1;
+  border-bottom: 1px solid rgba(125, 58, 38, 0.15);
+}
+
+/* Títulos */
+h1, h2 {
+  color: #7D3A26;
+}
+
+/* Detalhe delicado abaixo do título */
+h1::after {
+  content: "";
+  display: block;
+  width: 75px;
+  height: 2px;
+  margin-top: 25px;
+  background: #91AFB6;
+}
+
+/* Fotografia original da Ysa */
+.portrait {
+  box-shadow: 0 20px 55px rgba(24, 52, 81, 0.13);
+}
+
+/* Pequenos textos institucionais */
+.story-subtitle {
+  color: #7D3A26;
+}
+
+/* Rodapé */
+footer {
+  background: #183451;
+  color: #E7D7C1;
+}
+
+/* Ajustes para celular */
+@media (max-width: 768px) {
+  header {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  main {
+    padding: 55px 22px 80px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <header><a href="index.html"><strong>INTRISICA</strong></a><a href="index.html#sobre">← VOLTAR À LOJA</a></header>
+  <main>
+    <h1>A história por trás da Intrisica Atelier</h1>
+    <p class="story-subtitle">Uma história de origem, identidade e propósito.</p><img class="portrait"
+      src="assets/images/ysa.jpeg" alt="Ysa, fundadora da Intrisica Atelier">
+    <p class="story-subtitle">Uma história de origem, identidade e propósito.</p>
+    <p>DA MENINA QUE SONHAVA COM UMA ROUPA NOVA À MULHER QUE DECIDIU VESTIR OUTRAS MULHERES DE PROPÓSITO.</p>
+    <p>A história da Intrisica começa muito antes de existir uma marca, uma coleção ou um Atelier. Começa com uma menina
+      chamada Ysa, que encontrou na costura os primeiros sinais de algo que, muitos anos depois, se transformaria em
+      propósito.</p>
+    <p>Quando criança, Ysa conheceu esse universo por meio dos retalhos que sua mãe comprava para confeccionar roupas
+      para ela e seus irmãos. Cada tecido carregava uma possibilidade, e cada roupa nova era motivo de uma alegria
+      especial.</p>
+    <p>Desde cedo, gostava de estar bem-vestida, observava os detalhes e encontrava na roupa uma maneira de expressar
+      quem era.</p>
+    <p>Aos 11 anos, começou a trabalhar em feiras e em casas de família. Queria conquistar suas próprias coisas e,
+      principalmente, poder se vestir como tanto gostava. E, quando conseguia uma roupa nova, era uma felicidade imensa.
+      Meu Deus, como ficava feliz!</p>
+    <p>Os anos passaram, mas esse encanto nunca deixou de acompanhá-la. Ysa sempre foi atenta aos detalhes, à harmonia e
+      à beleza. Para ela, tudo precisava estar bem cuidado, em seu devido lugar.</p>
+    <p>Aos 20 anos, ingressou na aviação e encontrou inspiração em mulheres que transmitiam segurança, elegância,
+      postura e profissionalismo. Ali, fortaleceu uma percepção que já carregava: a maneira como uma mulher se apresenta
+      também comunica. A elegância tornou-se uma escolha consciente, uma forma de expressar sua identidade e uma aliada
+      para ocupar espaços com confiança.</p>
+    <p>Ysa compreendeu que a imagem não define o valor de uma mulher, mas pode revelar a força e a personalidade que ela
+      já carrega.</p>
+    <h2>Quando uma história encontra um propósito</h2>
+    <p>Com o passar do tempo, sua paixão pela elegância e pelos detalhes amadureceu. Em uma conversa sobre sonhos e
+      novos objetivos, Ysa e seu esposo, Alan, começaram a imaginar a possibilidade de construir algo próprio.</p>
+    <p>Não queriam simplesmente criar mais uma loja de roupas. Existia uma história por trás daquele desejo: a menina
+      dos retalhos, a jovem que trabalhou para conquistar suas escolhas e a mulher que encontrou na elegância uma forma
+      de expressar sua identidade.</p>
+    <p>Foi desse sentimento que nasceu a Intrisica.</p>
+    <p>O nome representa aquilo que é próprio de cada pessoa, aquilo que vem de dentro e faz parte da sua natureza. Uma
+      essência que não depende de tendências para ter valor, porque cada mulher carrega uma história, uma identidade e
+      um propósito únicos.</p>
+    <p>Acreditamos que uma roupa não cria a essência de uma mulher. Ela pode revelá-la.</p>
+    <p>Por isso, cada escolha da Intrisica carrega atenção aos detalhes, cuidado com os tecidos, qualidade e intenção.
+      Queremos oferecer peças que acompanhem mulheres em diferentes momentos da vida e que as ajudem a expressar sua
+      individualidade com elegância e confiança.</p>
+    <h2>Muito além de vestir</h2>
+    <p>A Intrisica Atelier é o encontro entre uma história de vida e um sonho que decidiu ganhar forma.</p>
+    <p>É a memória dos retalhos nas mãos de uma mãe, a alegria de uma roupa nova, a determinação de uma menina e a visão
+      de uma mulher que decidiu transformar sua paixão em algo maior, ao lado de seu esposo.</p>
+    <p>Queremos que cada mulher encontre na Intrisica mais do que roupas: um convite para reconhecer sua beleza,
+      valorizar sua história e expressar quem realmente é.</p>
+    <p>Porque a elegância não está apenas naquilo que se vê. Está na maneira como uma mulher se reconhece, nas escolhas
+      que faz e no propósito que carrega.</p>
+    <p>A Intrisica existe para celebrar mulheres que não precisam construir uma essência para serem especiais. Precisam
+      apenas encontrar formas de revelá-la.</p>
+    <p>Intrisica Atelier. Elegância que revela propósito.</p>
+  </main>
+  <footer>INTRISICA ATELIER · ELEGÂNCIA QUE REVELA PROPÓSITO.</footer>
+</body>
+
+</html>
