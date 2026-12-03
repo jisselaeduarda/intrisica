@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Sacola | INTRISICA ATELIER</title>
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/sacola.css">
+</head>
+</head>
+
+<body>
+  <header class="product-header">
+    <a href="index.html" class="product-brand">INTRISICA</a>
+    <span>ATELIER</span>
+  </header>
+
+  <main class="sacola-page">
+    <a href="index.html" class="voltar-loja">
+      ← Continuar comprando
+    </a>
+
+    <h1>Minha Sacola</h1>
+    <p>Suas escolhas, sua essência.</p>
+
+    <section id="sacolaItens" aria-label="Produtos da sacola"></section>
+
+    <aside class="sacola-resumo">
+      <h2>Resumo do pedido</h2>
+
+      <p>
+        Subtotal:
+        <strong id="sacolaSubtotal">R$ 0,00</strong>
+      </p>
+
+      <p>Frete calculado na finalização do pedido.</p>
+
+      <button type="button" id="finalizarPedido" disabled>
+        FINALIZAR PEDIDO
+      </button>
+    </aside>
+
+  </main>
+
+  <!-- SUPABASE E SACOLA -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/sacola.js"></script>
+</body>
+</html>

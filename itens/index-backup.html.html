@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <!-- ========================================
+       1. CONFIGURAÇÕES GERAIS DO SITE
+  ========================================= -->
+
+  <meta charset="UTF-8">
+
+  <!-- Adapta o site para celulares e tablets -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <!-- Descrição para mecanismos de busca -->
+  <meta
+    name="description"
+    content="INTRISICA — moda feminina com elegância e sofisticação."
+  >
+
+  <!-- Nome exibido na aba do navegador -->
+  <title>INTRISICA | Moda Feminina</title>
+
+
+  <!-- ========================================
+       2. FONTES DO GOOGLE
+  ========================================= -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <!-- Cormorant Garamond: títulos elegantes
+       Montserrat: menus, botões e textos -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <!-- ========================================
+       3. ARQUIVOS CSS
+       A ordem importa!
+  ========================================= -->
+
+  <!-- Cores, fontes e variáveis -->
+  <link rel="stylesheet" href="css/variables.css">
+
+  <!-- Estilos gerais -->
+  <link rel="stylesheet" href="css/global.css">
+
+  <!-- Menu, botões, cards e demais componentes -->
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Adaptação para celulares e tablets -->
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Tela inicial com a fotografia da Ysa -->
+  <link rel="stylesheet" href="css/intro.css">
+
+  <!-- Carrossel principal e menu transparente -->
+  <link rel="stylesheet" href="css/hero-slider.css">
+
+
+  <!-- ========================================
+       4. ARQUIVOS JAVASCRIPT
+       defer: executa após interpretar o HTML
+  ========================================= -->
+
+  <!-- Funções gerais da loja -->
+  <script src="js/main.js" defer></script>
+
+  <!-- Animação e controles do carrossel -->
+  <script src="js/hero-slider.js" defer></script>
+
+</head>
+
+<body>
+
+
+  <!-- ========================================
+       5. TELA DE ABERTURA DA INTRISICA
+
+       Aparece antes da loja.
+       A visitante clica no monograma
+       para entrar.
+  ========================================= -->
+
+  <section
+    class="intro-screen"
+    id="introScreen"
+    aria-label="Boas-vindas à Intrisica Atelier"
+  >
+
+    <!-- Fotografia da Ysa -->
+    <div class="intro-photo">
+
+      <img
+        src="assets/images/ysa.jpeg"
+        alt="Ysa, da Intrisica Atelier"
+        fetchpriority="high"
+      >
+
+    </div>
+
+
+    <!-- Textos da abertura -->
+    <div class="intro-content">
+
+      <span class="intro-brand">
+        INTRISICA
+      </span>
+
+      <p class="intro-collection">
+        Coleção BODAS
+      </p>
+
+      <!-- Texto animado pelo main.js -->
+      <h1
+        class="intro-welcome"
+        id="introWelcome"
+        data-text="Bem-vindas, elegantes!"
+      ></h1>
+
+
+      <!-- Botão para entrar na loja -->
+      <button
+        class="intro-enter"
+        id="introEnter"
+        type="button"
+        aria-label="Entrar na loja"
+        title="Entrar na loja"
+      >
+
+        <img
+          src="assets/logos/monograma.png"
+          alt=""
+          class="intro-monogram"
+        >
+
+      </button>
+
+
+      <!-- Descrição da abertura -->
+      <p class="intro-description">
+        Criamos experiências que valorizam a beleza,
+        a personalidade e a essência de cada ambiente.
+      </p>
+
+      <p class="intro-tagline">
+        Elegância que revela propósito.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================
+       6. BARRA DE FRETE
+
+       A faixa marrom acima do menu.
+       O botão X é controlado pelo main.js.
+  ========================================= -->
+
+  <div
+    class="announcement-bar"
+    id="announcementBar"
+  >
+
+    <p>
+      FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 499
+    </p>
+
+    <!-- Fecha a barra de frete -->
+    <button
+      type="button"
+      class="announcement-close"
+      id="closeAnnouncement"
+      aria-label="Fechar aviso"
+    >
+      &times;
+    </button>
+
+  </div>
+
+
+  <!-- ========================================
+       7. CABEÇALHO PRINCIPAL
+
+       Menu transparente sobre o carrossel.
+       O CSS controla a transparência.
+
+       Elementos:
+       - Shop
+       - Coleções
+       - Sobre
+       - Busca
+       - Minha conta
+       - Sacola
+  ========================================= -->
+
+  <header class="site-header">
+
+    <div class="header-container">
+
+
+      <!-- ====================================
+           7.1 MENU DESKTOP
+      ===================================== -->
+
+      <nav
+        class="main-nav"
+        aria-label="Menu principal"
+      >
+
+        <!-- Menu suspenso Shop -->
+        <div class="nav-dropdown">
+
+          <button
+            type="button"
+            class="nav-dropdown-trigger"
+            id="shopTrigger"
+            aria-expanded="false"
+            aria-controls="shopMenu"
+          >
+
+            Shop
+
+            <!-- Setinha do menu -->
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+
+          </button>
+
+
+          <!-- Categorias do Shop -->
+          <div
+            class="nav-dropdown-menu"
+            id="shopMenu"
+          >
+
+            <a href="categoria.html?tipo=blusas">
+              Blusas
+            </a>
+
+            <a href="categoria.html?tipo=saias">
+              Saias
+            </a>
+
+            <a href="categoria.html?tipo=blazers">
+              Blazers
+            </a>
+
+            <a href="categoria.html?tipo=vestidos">
+              Vestidos
+            </a>
+
+            <a href="categoria.html?tipo=sobretudos">
+              Sobretudos
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- Links do menu principal -->
+        <a href="#colecoes">Coleções</a>
+        <a href="#sobre">Sobre</a>
+
+      </nav>
+
+
+      <!-- ====================================
+           7.2 BOTÃO DO MENU MOBILE
+
+           Aparece apenas no celular.
+           Abre o menu de navegação.
+      ===================================== -->
+
+      <button
+        type="button"
+        class="mobile-menu-trigger"
+        id="mobileMenuTrigger"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+
+      </button>
+
+
+      <!-- ====================================
+           7.3 LOGO ORIGINAL DO CABEÇALHO
+
+           Mantida no HTML para preservar
+           a estrutura do menu.
+
+           Atualmente está oculta pelo CSS:
+           .site-header .brand
+      ===================================== -->
+
+      <a
+        href="index.html"
+        class="brand"
+        aria-label="INTRISICA - Página inicial"
+      >
+
+        <img
+          src="assets/logos/monograma.png"
+          alt=""
+          class="brand-logo"
+        >
+
+        <span class="brand-name">
+          INTRISICA
+        </span>
+
+      </a>
+
+
+      <!-- ====================================
+           7.4 ÍCONES DO CABEÇALHO
+      ===================================== -->
+
+      <div class="header-actions">
+
+
+        <!-- LUPA: abre a busca -->
+        <button
+          type="button"
+          class="header-icon"
+          id="searchTrigger"
+          aria-label="Abrir busca"
+          aria-expanded="false"
+          aria-controls="searchPanel"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+
+        </button>
+
+
+        <!-- USUÁRIO: minha conta -->
+        <button
+          type="button"
+          class="header-icon"
+          aria-label="Minha conta"
+          title="Minha conta"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+          </svg>
+
+        </button>
+
+
+        <!-- SACOLA DE COMPRAS -->
+        <button
+          type="button"
+          class="header-icon"
+          aria-label="Sacola de compras"
+          title="Sacola de compras"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 8h14l1 13H4L5 8Z"></path>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+          </svg>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ========================================
+       8. MENU MOBILE EXPANDIDO
+
+       Começa oculto.
+       O main.js controla a abertura.
+  ========================================= -->
+
+  <nav
+    class="mobile-menu"
+    id="mobileMenu"
+    aria-label="Menu mobile"
+    hidden
+  >
+
+    <a href="index.html#inicio">Início</a>
+    <a href="index.html#colecoes">Coleções</a>
+
+    <a href="categoria.html?tipo=blusas">Blusas</a>
+    <a href="categoria.html?tipo=saias">Saias</a>
+    <a href="categoria.html?tipo=blazers">Blazers</a>
+    <a href="categoria.html?tipo=vestidos">Vestidos</a>
+    <a href="categoria.html?tipo=sobretudos">Sobretudos</a>
+
+    <a href="index.html#sobre">Sobre</a>
+
+  </nav>
+
+
+  <!-- ========================================
+       9. PAINEL DE BUSCA
+
+       Abre ao clicar na lupa.
+       A busca é controlada pelo main.js.
+  ========================================= -->
+
+  <div
+    class="search-panel"
+    id="searchPanel"
+    hidden
+  >
+
+    <form id="searchForm" role="search">
+
+      <label for="productSearch">
+        O que você procura?
+      </label>
+
+      <div class="search-field">
+
+        <input
+          type="search"
+          id="productSearch"
+          placeholder="Buscar peças..."
+          required
+        >
+
+        <button type="submit">
+          Buscar
+        </button>
+
+      </div>
+
+    </form>
+
+    <!-- Mensagens de retorno da busca -->
+    <p
+      id="searchFeedback"
+      class="search-feedback"
+      role="status"
+    ></p>
+
+  </div>
+
+
+  <!-- ========================================
+       10. CONTEÚDO PRINCIPAL DA LOJA
+  ========================================= -->
+
+  <main>
+
+
+    <!-- ======================================
+         10.1 CARROSSEL PRINCIPAL
+
+         Três fotografias.
+         Troca automática pelo hero-slider.js.
+         Estilo controlado pelo hero-slider.css.
+    ======================================= -->
+
+    <section
+      class="hero hero-slider"
+      id="inicio"
+      aria-label="Destaques da Intrisica"
+    >
+
+
+      <!-- SLIDE 1: COLEÇÃO BODAS -->
+      <article
+        class="hero-slide is-active"
+        style="background-image: url('assets/images/banner-modelo-intrisica.png');"
+      >
+
+        <div class="hero-slide-content">
+
+          <span class="eyebrow">
+            COLEÇÃO BODAS
+          </span>
+
+          <h1>
+            Elegância que revela propósito.
+          </h1>
+
+          <p>
+            Uma coleção que celebra a feminilidade,
+            a modéstia e a beleza de ser quem você é.
+          </p>
+
+          <a href="#colecoes" class="btn-primary">
+            CONHEÇA A COLEÇÃO
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- SLIDE 2: MODA COM ESSÊNCIA -->
+      <article
+        class="hero-slide"
+        style="background-image: url('assets/images/banner-colecao-intrisica.png');"
+      >
+
+        <div class="hero-slide-content">
+
+          <span class="eyebrow">
+            MODA COM ESSÊNCIA
+          </span>
+
+          <h2>
+            A beleza de vestir seus valores.
+          </h2>
+
+          <p>
+            Peças que unem delicadeza, elegância
+            e autenticidade em cada detalhe.
+          </p>
+
+          <a href="#colecoes" class="btn-primary">
+            EXPLORAR PEÇAS
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- SLIDE 3: ELEGÂNCIA ATEMPORAL -->
+      <article
+        class="hero-slide"
+        style="background-image: url('assets/images/banner-modelo-terracota.png');"
+      >
+
+        <div class="hero-slide-content">
+
+          <span class="eyebrow">
+            ELEGÂNCIA ATEMPORAL
+          </span>
+
+          <h2>
+            Feminilidade em cada detalhe.
+          </h2>
+
+          <p>
+            Moda feminina pensada para mulheres
+            que encontram na elegância sua expressão.
+          </p>
+
+          <a href="#colecoes" class="btn-primary">
+            VER NOVIDADES
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- ==================================
+           CONTROLES DO CARROSSEL
+
+           Setas: avançar e voltar.
+           Pontinhos: selecionar slide.
+      =================================== -->
+
+      <div
+        class="hero-slider-controls"
+        aria-label="Controles do carrossel"
+      >
+
+        <!-- Voltar -->
+        <button
+          class="hero-prev"
+          type="button"
+          aria-label="Slide anterior"
+        >
+          ‹
+        </button>
+
+
+        <!-- Indicadores -->
+        <div class="hero-dots">
+
+          <button
+            class="hero-dot is-active"
+            type="button"
+            aria-label="Mostrar slide 1"
+          ></button>
+
+          <button
+            class="hero-dot"
+            type="button"
+            aria-label="Mostrar slide 2"
+          ></button>
+
+          <button
+            class="hero-dot"
+            type="button"
+            aria-label="Mostrar slide 3"
+          ></button>
+
+        </div>
+
+
+        <!-- Avançar -->
+        <button
+          class="hero-next"
+          type="button"
+          aria-label="Próximo slide"
+        >
+          ›
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================
+         10.2 CATEGORIAS DA LOJA
+
+         Cards que levam às páginas
+         de produtos de cada categoria.
+    ======================================= -->
+
+    <section
+      class="collections section"
+      id="colecoes"
+    >
+
+      <!-- Título da seção -->
+      <div class="section-heading">
+
+        <span class="eyebrow">
+          DESCUBRA
+        </span>
+
+        <h2>Nossas Coleções</h2>
+
+        <p>
+          Peças que traduzem elegância e autenticidade.
+        </p>
+
+      </div>
+
+
+      <!-- Grade com quatro categorias -->
+      <div class="collections-grid">
+
+
+        <!-- BLUSAS -->
+        <a
+          href="categoria.html?tipo=blusas"
+          class="collection-card collection-blusas"
+        >
+
+          <span class="collection-name">
+            BLUSAS <span aria-hidden="true">→</span>
+          </span>
+
+        </a>
+
+
+        <!-- SAIAS -->
+        <a
+          href="categoria.html?tipo=saias"
+          class="collection-card collection-saias"
+        >
+
+          <span class="collection-name">
+            SAIAS <span aria-hidden="true">→</span>
+          </span>
+
+        </a>
+
+
+        <!-- BLAZERS -->
+        <a
+          href="categoria.html?tipo=blazers"
+          class="collection-card collection-blazers"
+        >
+
+          <span class="collection-name">
+            BLAZERS <span aria-hidden="true">→</span>
+          </span>
+
+        </a>
+
+
+        <!-- VESTIDOS -->
+        <a
+          href="categoria.html?tipo=vestidos"
+          class="collection-card collection-vestidos"
+        >
+
+          <span class="collection-name">
+            VESTIDOS <span aria-hidden="true">→</span>
+          </span>
+
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================
+         10.3 SEGUNDO BANNER EDITORIAL
+
+         Fotografia e texto sobre a coleção.
+         Fica abaixo dos cards.
+    ======================================= -->
+
+    <section
+      class="editorial-banner"
+      aria-labelledby="editorial-title"
+    >
+
+
+      <!-- Fotografia do segundo banner -->
+      <div class="editorial-image">
+
+        <img
+          src="assets/images/banner-colecao-intrisica.png"
+          alt="Modelo com blusa sofisticada e calça de alfaiataria"
+          loading="lazy"
+        >
+
+      </div>
+
+
+      <!-- Textos do segundo banner -->
+      <div class="editorial-content">
+
+        <span class="editorial-eyebrow">
+          NOVA COLEÇÃO
+        </span>
+
+        <h2 id="editorial-title">
+          Clássicos<br>
+          que inspiram.
+        </h2>
+
+        <p>
+          Peças versáteis, sofisticadas e atemporais
+          para todas as ocasiões.
+        </p>
+
+        <a href="#colecoes" class="editorial-button">
+          VER A COLEÇÃO
+          <span aria-hidden="true">→</span>
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================
+         10.4 NEWSLETTER
+
+         Campo para a visitante informar
+         seu e-mail e receber novidades.
+    ======================================= -->
+
+    <section
+      class="newsletter"
+      aria-labelledby="newsletter-title"
+    >
+
+      <div class="newsletter-content">
+
+        <h2 id="newsletter-title">
+          Receba novidades e seja a primeira
+          a saber sobre nossas coleções.
+        </h2>
+
+
+        <!-- Formulário de inscrição -->
+        <form
+          class="newsletter-form"
+          id="newsletterForm"
+        >
+
+          <label
+            for="newsletterEmail"
+            class="sr-only"
+          >
+            Seu e-mail
+          </label>
+
+          <input
+            type="email"
+            id="newsletterEmail"
+            name="email"
+            placeholder="Seu e-mail"
+            autocomplete="email"
+            required
+          >
+
+          <button type="submit">
+            INSCREVER-SE
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ========================================
+       11. RODAPÉ
+
+       Informações institucionais e crédito
+       de desenvolvimento da Seven.
+  ========================================= -->
+
+  <footer
+    class="site-footer"
+    id="contato"
+  >
+
+    <div class="footer-content">
+
+      <h2>INTRISICA</h2>
+
+      <p>
+        Elegância em cada detalhe.
+      </p>
+
+      <p>
+        © 2026 INTRISICA. Todos os direitos reservados.
+      </p>
+
+      <!-- Crédito de desenvolvimento.
+           Manter somente com aprovação
+           do cliente na loja completa. -->
+      <p class="developer-credit">
+        Desenvolvido por Seven Digital Studio
+      </p>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

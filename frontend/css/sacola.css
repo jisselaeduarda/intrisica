@@ -1,0 +1,161 @@
+
+/* INTRISICA ATELIER — SACOLA */
+
+.sacola-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 24px 100px;
+  color: #7D3A26;
+}
+
+.voltar-loja {
+  display: inline-block;
+  margin-bottom: 35px;
+  color: #7D3A26;
+  text-decoration: none;
+  font: 400 13px "Montserrat", sans-serif;
+}
+
+.voltar-loja:hover {
+  text-decoration: underline;
+}
+
+.sacola-page h1 {
+  font: 500 clamp(38px, 5vw, 58px) "Cormorant Garamond", serif;
+  margin-bottom: 8px;
+}
+
+.sacola-page > p {
+  font: 300 14px "Montserrat", sans-serif;
+  margin-bottom: 45px;
+}
+
+.sacola-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  column-gap: 55px;
+  align-items: start;
+}
+
+.sacola-page > .voltar-loja,
+.sacola-page > h1,
+.sacola-page > p {
+  grid-column: 1 / -1;
+}
+
+#sacolaItens {
+  min-width: 0;
+}
+
+.sacola-item {
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  gap: 22px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(125, 58, 38, 0.2);
+}
+
+.sacola-item img {
+  width: 125px;
+  height: 165px;
+  object-fit: cover;
+}
+
+.sacola-item h3 {
+  font: 500 25px "Cormorant Garamond", serif;
+  margin-bottom: 12px;
+}
+
+.sacola-item p {
+  font: 400 13px "Montserrat", sans-serif;
+  margin: 7px 0;
+}
+
+.sacola-resumo {
+  padding: 30px;
+  background: #f4e9da;
+  border: 1px solid rgba(125, 58, 38, 0.15);
+  position: sticky;
+  top: 30px;
+}
+
+.sacola-resumo h2 {
+  font: 500 29px "Cormorant Garamond", serif;
+  margin-bottom: 25px;
+}
+
+.sacola-resumo p {
+  font: 400 13px "Montserrat", sans-serif;
+  margin-bottom: 18px;
+}
+
+#finalizarPedido {
+  width: 100%;
+  margin-top: 25px;
+  padding: 17px;
+  border: 0;
+  background: #7D3A26;
+  color: #fff;
+  font: 500 12px "Montserrat", sans-serif;
+  letter-spacing: 1px;
+}
+
+#finalizarPedido:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .sacola-page {
+    display: block;
+    padding: 30px 18px 70px;
+  }
+
+  .sacola-item {
+    grid-template-columns: 95px 1fr;
+    gap: 15px;
+  }
+
+  .sacola-item img {
+    width: 95px;
+    height: 130px;
+  }
+
+  .sacola-resumo {
+    position: static;
+    margin-top: 35px;
+  }
+}
+
+/* CONTROLES DA SACOLA */
+
+.sacola-controles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.sacola-controles button {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid rgba(125, 58, 38, 0.3);
+  background: transparent;
+  color: #7D3A26;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.sacola-controles button:hover {
+  background: #7D3A26;
+  color: white;
+}
+
+.sacola-controles .sacola-remover {
+  width: auto;
+  padding: 0 8px;
+  border: none;
+  font: 400 12px "Montserrat", sans-serif;
+  text-decoration: underline;
+}

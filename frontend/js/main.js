@@ -41,7 +41,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const introWelcome =
     document.getElementById("introWelcome");
 
-  if (introScreen && introEnter) {
+  const jaEntrouNaLoja =
+  sessionStorage.getItem("intrisicaEntrou") === "sim";
+
+if (introScreen && jaEntrouNaLoja) {
+  introScreen.remove();
+  document.body.classList.remove("intro-active");
+}
+
+if (introScreen && introEnter && !jaEntrouNaLoja) {
 
     // Identifica que a abertura está ativa.
     document.body.classList.add("intro-active");
@@ -76,8 +84,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* Entrar na loja */
+introEnter.addEventListener("click", () => {
 
-    introEnter.addEventListener("click", () => {
+  sessionStorage.setItem("intrisicaEntrou", "sim");
+
+  // Inicia a animação de saída.
+  introScreen.classList.add("intro-exiting");
 
       // Inicia a animação de saída.
       introScreen.classList.add("intro-exiting");
@@ -540,7 +552,7 @@ searchForm?.addEventListener("submit", (event) => {
 
             <a
               class="product-image-link"
-              href="produto.html"
+              href="produto.html?nome=${encodeURIComponent(produto.nome)}"
             >
 
               <img

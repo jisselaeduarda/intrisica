@@ -220,3 +220,56 @@ h1 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   INTRISICA — MOSTRAR / OCULTAR SENHA
+   ========================================= */
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 52px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #7d3a26;
+
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.password-toggle:hover {
+  opacity: 0.65;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #7d3a26;
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  width: 21px;
+  height: 21px;
+  pointer-events: none;
+}

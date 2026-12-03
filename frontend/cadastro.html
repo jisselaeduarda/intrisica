@@ -1,11 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-<script src="js/cadastro.js" defer></script>
-
-</body>
-</html>
-</body>
 
 <head>
   <meta charset="UTF-8">
@@ -104,8 +98,8 @@
             id="senha"
             name="senha"
             autocomplete="new-password"
-            minlength="12"
-            placeholder="Mínimo de 12 caracteres"
+            minlength="6"
+            placeholder="Mínimo de 6 caracteres"
             required>
         </div>
 
@@ -118,7 +112,7 @@
             id="confirmarSenha"
             name="confirmarSenha"
             autocomplete="new-password"
-            minlength="12"
+            minlength="6"
             placeholder="Digite sua senha novamente"
             required>
         </div>
@@ -153,10 +147,14 @@
 
   </main>
 
-  <script src="js/cadastro.js" defer></script>
+  <!-- Biblioteca oficial do Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+  <!-- Configuração da conexão -->
+  <script src="js/supabase-config.js"></script>
+
+  <!-- Funcionamento do cadastro -->
+  <script src="js/cadastro.js"></script>
 
 </body>
 </html>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="js/supabase-config.js"></script>
-<script src="js/cadastro.js"></script>

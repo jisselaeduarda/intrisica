@@ -100,30 +100,26 @@ if (!produto) {
     imagemPrincipal.alt = `${nome} - ${arquivo}`;
   }
 
+ 
+  // GALERIA VERTICAL — INTRISICA ATELIER
+
+  // Primeira fotografia
   trocarImagem(produto.imagens[0]);
 
-  miniaturas.innerHTML = produto.imagens.map((arquivo, indice) => `
-    <button type="button"
-            class="${indice === 0 ? "active" : ""}"
-            data-image="${arquivo}"
-            aria-label="Ver foto ${indice + 1} de ${nome}">
-      <img src="assets/images/${arquivo}"
-           alt="Foto ${indice + 1} de ${nome}"
-           loading="lazy">
-    </button>
-  `).join("");
+  // Fotografias seguintes, sem repetir a primeira
+  miniaturas.innerHTML = produto.imagens
+    .slice(1)
+    .map((arquivo, indice) => `
+      <div class="product-gallery-photo">
+        <img
+          src="assets/images/${arquivo}"
+          alt="${nome} - fotografia ${indice + 2}"
+          loading="lazy"
+        >
+      </div>
+    `)
+    .join("");
 
-  miniaturas.querySelectorAll("button").forEach((botao) => {
-    botao.addEventListener("click", () => {
-      trocarImagem(botao.dataset.image);
-
-      miniaturas.querySelectorAll("button").forEach((item) => {
-        item.classList.remove("active");
-      });
-
-      botao.classList.add("active");
-    });
-  });
 
   /* SELETOR DE CORES DEMONSTRATIVO */
 
@@ -175,6 +171,9 @@ if (!produto) {
     containerCores.appendChild(botao);
   });
 
+ 
+  /* SACOLA DE COMPRAS — INTRISICA */
+
   botaoSacola.addEventListener("click", () => {
     const tamanho = document.querySelector(
       'input[name="size"]:checked'
@@ -190,8 +189,50 @@ if (!produto) {
       return;
     }
 
-    feedback.textContent =
-      `${nome} | ${corSelecionada} | ${tamanho.value}. ` +
-      "Prévia demonstrativa: a sacola ainda não está disponível.";
+    let sacola;
+
+    try {
+      const dados = JSON.parse(
+        localStorage.getItem("intrisicaSacola") || "[]"
+      );
+      sacola = Array.isArray(dados) ? dados : [];
+    } catch {
+      sacola = [];
+    }
+
+    const itemExistente = sacola.find((item) =>
+      item.nome === nome &&
+      item.cor === corSelecionada &&
+      item.tamanho === tamanho.value
+    );
+
+    if (itemExistente) {
+      itemExistente.quantidade += 1;
+    } else {
+      sacola.push({
+        nome: nome,
+        cor: corSelecionada,
+        tamanho: tamanho.value,
+        preco: produto.preco,
+        imagem: produto.imagens[0],
+        quantidade: 1
+      });
+    }
+
+    try {
+      localStorage.setItem(
+        "intrisicaSacola",
+        JSON.stringify(sacola)
+      );
+
+      feedback.textContent =
+        `${nome} adicionado à sacola com sucesso!`;
+
+      botaoSacola.textContent = "ADICIONADO À SACOLA ✓";
+    } catch {
+      feedback.textContent =
+        "Não foi possível salvar a sacola. Tente novamente.";
+    }
   });
+
 }

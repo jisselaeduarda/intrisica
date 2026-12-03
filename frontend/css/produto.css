@@ -310,3 +310,109 @@
   line-height: 1.6;
   color: #777;
 }
+
+/* INTRISICA — GALERIA VERTICAL */
+
+.product-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 55px;
+  align-items: start;
+}
+
+.product-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-main-image {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  overflow: visible;
+  background: transparent;
+}
+
+.product-main-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.product-thumbnails {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  overflow: visible;
+}
+
+.product-thumbnails button {
+  display: block;
+  width: 100%;
+  flex: none;
+  border: 0;
+  padding: 0;
+  cursor: default;
+}
+
+.product-thumbnails img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.product-details {
+  position: sticky;
+  top: 35px;
+  align-self: start;
+}
+
+/* CELULAR */
+
+@media (max-width: 767px) {
+  .product-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .product-gallery {
+    gap: 8px;
+  }
+
+  .product-main-image {
+    max-width: none;
+    max-height: none;
+  }
+
+  .product-thumbnails {
+    max-width: none;
+    gap: 8px;
+  }
+
+  .product-details {
+    position: static;
+    max-width: 100%;
+  }
+}
+/* LINK PARA A SACOLA */
+
+.ver-sacola {
+  display: inline-block;
+  margin-top: 16px;
+  margin-bottom: 25px;
+  color: #7D3A26;
+  font: 500 12px "Montserrat", sans-serif;
+  letter-spacing: 1px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.ver-sacola:hover {
+  color: #183451;
+}

@@ -39,7 +39,10 @@
     href="https://fonts.gstatic.com"
     crossorigin
   >
-
+<link
+  href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap"
+  rel="stylesheet"
+>
   <!-- Cormorant Garamond: títulos elegantes
        Montserrat: menus, botões e textos -->
   <link
@@ -83,6 +86,11 @@
   <!-- Funções gerais da loja -->
   <link rel="stylesheet" href="css/historia.css">
 
+  <!-- Autenticação Supabase: manter esta ordem -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/auth-header.js" defer></script>
+
   <script src="js/main.js" defer></script>
 
   <!-- Animação e controles do carrossel -->
@@ -121,53 +129,55 @@
 
 
     <!-- Textos da abertura -->
-    <div class="intro-content">
+    
+<div class="intro-content">
 
-      <span class="intro-brand">
-        INTRISICA
-      </span>
+  <!-- Monograma e nome do Atelier -->
+  <div class="intro-brand intro-brand-identity">
+    <img
+      src="assets/logos/monograma.png"
+      alt="Monograma Intrisica"
+      class="intro-top-logo"
+    >
 
-      <p class="intro-collection">
-        Coleção BODAS
-      </p>
+    <span class="intro-brand-script">
+      Intrisica Atelier
+    </span>
+  </div>
 
-      <!-- Texto animado pelo main.js -->
-      <h1
-        class="intro-welcome"
-        id="introWelcome"
-        data-text="Bem-vindas, elegantes!"
-      ></h1>
+  <!-- Boas-vindas com efeito de máquina de escrever -->
+  <h1
+    class="intro-welcome"
+    id="introWelcome"
+    data-text="Bem-vindas, elegantes!"
+  ></h1>
 
+  <!-- Coleção -->
+  <p class="intro-collection">
+    Coleção BODAS
+  </p>
 
-      <!-- Botão para entrar na loja -->
-      <button
-        class="intro-enter"
-        id="introEnter"
-        type="button"
-        aria-label="Entrar na loja"
-        title="Entrar na loja"
-      >
+  <!-- Botão de entrada -->
+  <button
+    class="intro-enter intro-enter-text"
+    id="introEnter"
+    type="button"
+    aria-label="Entrar no Atelier"
+  >
+    ENTRAR NO ATELIER
+  </button>
 
-        <img
-          src="assets/logos/monograma.png"
-          alt=""
-          class="intro-monogram"
-        >
+  <!-- Descrição original -->
+  <p class="intro-description">
+    Criamos experiências que valorizam a beleza,
+    a personalidade e a essência de cada ambiente.
+  </p>
 
-      </button>
+  <p class="intro-tagline">
+    Elegância que revela propósito.
+  </p>
 
-
-      <!-- Descrição da abertura -->
-      <p class="intro-description">
-        Criamos experiências que valorizam a beleza,
-        a personalidade e a essência de cada ambiente.
-      </p>
-
-      <p class="intro-tagline">
-        Elegância que revela propósito.
-      </p>
-
-    </div>
+</div>
 
   </section>
 
@@ -389,14 +399,15 @@
         </button>
 
 
-        <!-- USUÁRIO: minha conta -->
-        <button
-          type="button"
+        
+        <!-- USUÁRIO: MINHA CONTA -->
+        <a
+          href="login.html"
+          id="linkMinhaConta"
           class="header-icon"
           aria-label="Minha conta"
           title="Minha conta"
         >
-
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -409,32 +420,30 @@
             <circle cx="12" cy="8" r="4"></circle>
             <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
           </svg>
+        </a>
 
-        </button>
 
-
-        <!-- SACOLA DE COMPRAS -->
-        <button
-          type="button"
-          class="header-icon"
-          aria-label="Sacola de compras"
-          title="Sacola de compras"
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 8h14l1 13H4L5 8Z"></path>
-            <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-          </svg>
-
-        </button>
+      
+<!-- SACOLA DE COMPRAS -->
+<a
+  href="sacola.html"
+  class="header-icon"
+  aria-label="Minha sacola"
+  title="Minha sacola"
+>
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 8h14l1 13H4L5 8Z"></path>
+    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+  </svg>
+</a>
 
       </div>
 
@@ -442,7 +451,9 @@
 
   </header>
 
-
+  <!-- ========================================
+       8. MENU MOBILE EXPANDIDO
+  ======================================== -->
   <!-- ========================================
        8. MENU MOBILE EXPANDIDO
 
@@ -812,12 +823,6 @@
        de desenvolvimento da Seven.
   ========================================= -->
 
-  <footer
-    class="site-footer"
-    id="contato"
-  >
-
-    
 <!-- =====================================
      RODAPÉ — INTRISICA ATELIER
 ===================================== -->

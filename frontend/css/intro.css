@@ -347,3 +347,106 @@ body.intro-active {
   }
 
 }
+
+/* ==========================================
+   INTRISICA — NOVA ENTRADA DO ATELIER
+========================================== */
+
+/* Identidade visual superior */
+.intro-brand.intro-brand-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 14px;
+  letter-spacing: normal;
+}
+
+/* Monograma original */
+.intro-brand-identity .intro-top-logo {
+  display: block;
+  width: 68px;
+  height: 68px;
+  max-width: 100%;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+/* Nome em letra cursiva */
+.intro-brand-identity .intro-brand-script {
+  display: block;
+  font-family: "Pinyon Script", cursive;
+  font-size: clamp(32px, 3.5vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--beige);
+}
+
+/* Boas-vindas */
+.intro-content .intro-welcome {
+  margin-bottom: 12px;
+}
+
+/* Coleção abaixo das boas-vindas */
+.intro-content .intro-collection {
+  margin: 0 0 22px;
+}
+
+/* Botão de entrada */
+.intro-content .intro-enter.intro-enter-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 200px;
+  height: auto;
+  min-height: 46px;
+  padding: 12px 24px;
+  margin: 0 auto;
+
+  background: var(--beige);
+  border: 1px solid var(--beige);
+  border-radius: 999px;
+
+  color: var(--terracotta);
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  line-height: 1.4;
+
+  cursor: pointer;
+}
+
+.intro-content .intro-enter.intro-enter-text:hover {
+  background: transparent;
+  color: var(--beige);
+  border-color: var(--beige);
+}
+
+/* Versão celular */
+@media (max-width: 768px) {
+  .intro-brand-identity .intro-top-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .intro-brand-identity .intro-brand-script {
+    font-size: 32px;
+  }
+
+  .intro-content .intro-collection {
+    margin-bottom: 16px;
+  }
+
+  .intro-content .intro-enter.intro-enter-text {
+    min-width: 190px;
+    min-height: 46px;
+    padding: 12px 18px;
+  }
+}

@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="Entre na sua conta Intrisica Atelier.">
+
+  <title>Entrar | Intrisica Atelier</title>
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+  <main class="auth-page">
+
+    <section class="auth-card"
+             aria-labelledby="auth-title">
+
+      <a href="index.html" class="brand">
+        INTRISICA ATELIER
+      </a>
+
+      <div class="ornament" aria-hidden="true">
+        <span></span>
+        <span class="ornament-dot"></span>
+        <span></span>
+      </div>
+
+      <p class="eyebrow">QUE BOM TER VOCÊ DE VOLTA</p>
+
+      <h1 id="auth-title">
+        Sua elegância continua aqui.
+      </h1>
+
+      <p class="subtitle">
+        Entre na sua conta e continue
+        sua experiência com a Intrisica.
+      </p>
+
+      <form id="loginForm">
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="seuemail@exemplo.com"
+            required>
+        </div>
+
+        <
+<div class="field">
+  <label for="senha">Senha</label>
+
+  <div class="password-wrapper">
+    <input
+      type="password"
+      id="senha"
+      name="senha"
+      autocomplete="current-password"
+      placeholder="Digite sua senha"
+      required
+    >
+
+    <button
+      type="button"
+      class="password-toggle"
+      id="toggleSenha"
+      aria-label="Mostrar senha"
+      aria-pressed="false"
+      aria-controls="senha"
+    >
+      <svg
+        id="iconeOlho"
+        viewBox="0 0 24 24"
+        width="21"
+        height="21"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+        <circle cx="12" cy="12" r="3"/>
+        <path id="riscoOlho" d="M3 3l18 18" style="display:none"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+
+        <button type="submit" class="submit-button">
+          ENTRAR NA MINHA CONTA
+        </button>
+
+        <p id="loginMensagem"
+           class="form-message"
+           role="status"
+           aria-live="polite"></p>
+
+      </form>
+
+      <p class="login-link">
+        Esqueceu sua senha?
+        <a href="recuperar-senha.html">Recuperar acesso</a>
+      </p>
+
+      <p class="login-link">
+        Ainda não possui uma conta?
+        <a href="cadastro.html">Cadastre-se</a>
+      </p>
+
+      <a href="index.html" class="back-link">
+        Voltar à loja
+      </a>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/login.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const senha = document.getElementById("senha");
+    const botao = document.getElementById("toggleSenha");
+    const risco = document.getElementById("riscoOlho");
+
+    if (!senha || !botao || !risco) return;
+
+    botao.addEventListener("click", () => {
+      const mostrando = senha.type === "password";
+
+      senha.type = mostrando ? "text" : "password";
+
+      risco.style.display = mostrando ? "block" : "none";
+
+      botao.setAttribute(
+        "aria-label",
+        mostrando ? "Ocultar senha" : "Mostrar senha"
+      );
+
+      botao.setAttribute("aria-pressed", String(mostrando));
+    });
+  });
+</script>
+
+</body>
+</html>

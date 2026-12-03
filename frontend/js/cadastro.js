@@ -22,11 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (senha.length < 12) {
-      mensagem.textContent =
-        "A senha precisa ter pelo menos 12 caracteres.";
-      return;
-    }
+    if (senha.length < 6) {
+  mensagem.textContent =
+    "A senha precisa ter pelo menos 6 caracteres.";
+  return;
+}
 
     if (typeof supabaseClient === "undefined") {
       mensagem.textContent =

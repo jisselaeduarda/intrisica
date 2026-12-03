@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Vestido Aurora | INTRISICA</title>
+  <title>Peça | INTRISICA ATELIER</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,132 +14,154 @@
 
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/produto.css">
 
   <script src="js/produto.js" defer></script>
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="header-container">
-      <nav class="main-nav" aria-label="Menu principal">
-        <a href="index.html">Início</a>
-        <a href="index.html#colecoes">Coleções</a>
-      </nav>
 
-      <a href="index.html" class="brand">
-        <img src="assets/logos/monograma.png"
-             alt="" class="brand-logo">
-        <span class="brand-name">INTRISICA</span>
-      </a>
-
-      <div class="header-actions">
-        <a href="index.html#colecoes" class="header-icon"
-           aria-label="Ver coleções">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.5">
-            <path d="M15 18l-6-6 6-6"></path>
-          </svg>
-        </a>
-      </div>
-    </div>
+  <header class="product-header">
+    <a href="index.html" class="product-brand">
+      INTRISICA
+    </a>
+    <span>ATELIER</span>
   </header>
 
   <main class="product-page">
+
     <nav class="product-breadcrumb" aria-label="Navegação">
       <a href="index.html">Início</a>
       <span>/</span>
-      <a href="categoria.html?tipo=vestidos">Vestidos</a>
-      <span>/</span>
-      <span>Vestido Aurora</span>
+      <span>Produto</span>
     </nav>
 
-    <div class="product-layout">
+    <section class="product-layout">
 
+      <!-- GALERIA DE FOTOS -->
       <div class="product-gallery">
+
         <div class="product-main-image">
-          <img id="mainProductImage"
-               src="assets/images/vestido-aurora-frente.png"
-               alt="Vestido Aurora - vista frontal">
+          <img
+            id="mainProductImage"
+            src=""
+            alt="Fotografia do produto"
+          >
         </div>
 
-        <div class="product-thumbnails" id="productThumbnails">
-          <button type="button" class="active"
-                  data-image="vestido-aurora-frente.png">
-            <img src="assets/images/vestido-aurora-frente.png"
-                 alt="Vista frontal">
-          </button>
+        <div
+          class="product-thumbnails"
+          id="productThumbnails"
+          aria-label="Fotografias do produto"
+        ></div>
 
-          <button type="button"
-                  data-image="vestido-aurora-costas.png">
-            <img src="assets/images/vestido-aurora-costas.png"
-                 alt="Vista das costas">
-          </button>
-
-          <button type="button"
-                  data-image="vestido-aurora-decote.png">
-            <img src="assets/images/vestido-aurora-decote.png"
-                 alt="Detalhe do decote">
-          </button>
-
-          <button type="button"
-                  data-image="vestido-aurora-detalhe-fenda.png">
-            <img src="assets/images/vestido-aurora-detalhe-fenda.png"
-                 alt="Detalhe da fenda">
-          </button>
-
-          <button type="button"
-                  data-image="vestido-aurora-tecido.png">
-            <img src="assets/images/vestido-aurora-tecido.png"
-                 alt="Detalhe do tecido">
-          </button>
-        </div>
       </div>
 
-      <section class="product-details">
-        <span class="product-eyebrow">INTRISICA | VESTIDOS</span>
-        <h1>Vestido Aurora</h1>
-        <p class="product-detail-price">R$ 289,90</p>
+      <!-- INFORMAÇÕES DA PEÇA -->
+      <div class="product-details">
 
-        <p class="product-description">
-          Elegância atemporal em uma peça sofisticada,
-          pensada para valorizar cada movimento.
-        </p>
+        <span class="product-eyebrow">
+          INTRISICA ATELIER
+        </span>
 
-        <div class="product-option">
-          <p>Cor: <strong>Bordô</strong></p>
-          <span class="product-color-swatch"
-                aria-label="Cor bordô"></span>
-        </div>
+        <h1>Carregando produto...</h1>
 
+        <p class="product-detail-price"></p>
+
+        <p class="product-description"></p>
+
+        <!-- CORES -->
+        <div class="product-option"></div>
+
+        <!-- TAMANHOS -->
         <fieldset class="product-sizes">
           <legend>Selecione seu tamanho</legend>
+
           <div class="size-options">
-            <label><input type="radio" name="size" value="P"><span>P</span></label>
-            <label><input type="radio" name="size" value="M"><span>M</span></label>
-            <label><input type="radio" name="size" value="G"><span>G</span></label>
-            <label><input type="radio" name="size" value="GG"><span>GG</span></label>
+            <label>
+              <input type="radio" name="size" value="PP">
+              <span>PP</span>
+            </label>
+
+            <label>
+              <input type="radio" name="size" value="P">
+              <span>P</span>
+            </label>
+
+            <label>
+              <input type="radio" name="size" value="M">
+              <span>M</span>
+            </label>
+
+            <label>
+              <input type="radio" name="size" value="G">
+              <span>G</span>
+            </label>
+
+            <label>
+              <input type="radio" name="size" value="GG">
+              <span>GG</span>
+            </label>
           </div>
         </fieldset>
 
-        <button type="button" class="product-add-button"
-                id="addToBag">
+        <button
+          class="product-add-button"
+          id="addToBag"
+          type="button"
+        >
           ADICIONAR À SACOLA
         </button>
 
-        <p class="product-feedback" id="productFeedback"
-           role="status"></p>
+      
+<p
+  class="product-feedback"
+  id="productFeedback"
+  role="status"
+  aria-live="polite"
+></p>
+
+<!-- ACESSAR SACOLA -->
+<a href="sacola.html" class="ver-sacola">
+  VER MINHA SACOLA →
+</a>
+
+<!-- INFORMAÇÕES ADICIONAIS -->
+<div class="product-extra">
+
+          <h2>Detalhes da peça</h2>
+          <p>
+            Informações sobre tecido, composição,
+            modelagem e acabamento serão adicionadas
+            após a aprovação da coleção.
+          </p>
+        </div>
 
         <div class="product-extra">
-          <h2>Detalhes da peça</h2>
-          <p>Produto demonstrativo. Composição, medidas e
-             disponibilidade serão confirmadas posteriormente.</p>
+          <h2>Guia de medidas</h2>
+          <p>
+            Em breve, medidas específicas de cada peça.
+          </p>
         </div>
-      </section>
 
-    </div>
+        <div class="product-extra">
+          <h2>Cuidados com a peça</h2>
+          <p>
+            Instruções de conservação conforme
+            a etiqueta do fabricante.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
+
+  <footer class="product-footer">
+    <p>© 2026 INTRISICA ATELIER</p>
+    <p>Elegância que revela propósito.</p>
+  </footer>
+
 </body>
 </html>
