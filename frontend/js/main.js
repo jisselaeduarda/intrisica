@@ -443,28 +443,28 @@ searchForm?.addEventListener("submit", (event) => {
     {
       nome: "Vestido Aurora",
       categoria: "Vestidos",
-      imagem: "vestido-aurora-frente.png",
+      imagem: "vestido-aurora-frente.webp",
       preco: 289.90
     },
 
     {
       nome: "Vestido Celeste Casual",
       categoria: "Vestidos",
-      imagem: "vestido-celeste-casual-frente.png",
+      imagem: "vestido-celeste-casual-frente.webp",
       preco: 219.90
     },
 
     {
       nome: "Blusa Pérola",
       categoria: "Blusas",
-      imagem: "blusa-perola-frente.png",
+      imagem: "blusa-perola-frente.webp",
       preco: 139.90
     },
 
     {
       nome: "Blusa Rubi",
       categoria: "Blusas",
-      imagem: "blusa-rubi-frente.png",
+      imagem: "blusa-rubi-frente.webp",
       preco: 149.90
     },
 
@@ -472,42 +472,42 @@ searchForm?.addEventListener("submit", (event) => {
 {
   nome: "Saia Areia",
   categoria: "Saias",
-  imagem: "saia-areia.png",
+  imagem: "saia-areia.webp",
   preco: 239.90
 },
 
 {
   nome: "Saia Chocolate",
   categoria: "Saias",
-  imagem: "saia-chocolate.png",
+  imagem: "saia-chocolate.webp",
   preco: 249.90
 },
 
     {
       nome: "Blazer Bordô",
       categoria: "Blazers",
-      imagem: "blazer-bordo-inteiro.jpg",
+      imagem: "blazer-bordo-inteiro.webp",
       preco: 329.90
     },
 
     {
       nome: "Blazer Safira",
       categoria: "Blazers",
-      imagem: "blazer-safira-inteiro.jpg",
+      imagem: "blazer-safira-inteiro.webp",
       preco: 319.90
     },
 
     {
       nome: "Sobretudo Verde-Oliva",
       categoria: "Sobretudos",
-      imagem: "sobretudo-verde-oliva-inteiro.jpg",
+      imagem: "sobretudo-verde-oliva-inteiro.webp",
       preco: 429.90
     },
 
     {
       nome: "Sobretudo Terracota",
       categoria: "Sobretudos",
-      imagem: "sobretudo-terracota-inteiro.jpg",
+      imagem: "sobretudo-terracota-inteiro.webp",
       preco: 449.90
     }
 

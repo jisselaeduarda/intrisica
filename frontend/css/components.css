@@ -483,24 +483,24 @@
 
 .collection-blusas {
   background-image:
-    url("../assets/images/card-blusas.png");
+    url("../assets/images/card-blusas.webp");
 }
 
 .collection-saias {
   background-image:
-    url("../assets/images/card-saias.png");
+    url("../assets/images/card-saias.webp");
 
   background-position: center top;
 }
 
 .collection-blazers {
   background-image:
-    url("../assets/images/card-blazers.png");
+    url("../assets/images/card-blazers.webp");
 }
 
 .collection-vestidos {
   background-image:
-    url("../assets/images/card-vestidos.png");
+    url("../assets/images/card-vestidos.webp");
 }
 
 

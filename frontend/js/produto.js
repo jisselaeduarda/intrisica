@@ -8,11 +8,11 @@ const catalogo = {
     preco: 289.90,
     descricao: "Elegância atemporal em uma peça sofisticada, pensada para valorizar cada movimento.",
     imagens: [
-      "vestido-aurora-frente.png",
-      "vestido-aurora-costas.png",
-      "vestido-aurora-decote.png",
-      "vestido-aurora-detalhe-fenda.png",
-      "vestido-aurora-tecido.png"
+      "vestido-aurora-frente.webp",
+      "vestido-aurora-costas.webp",
+      "vestido-aurora-decote.webp",
+      "vestido-aurora-detalhe-fenda.webp",
+      "vestido-aurora-tecido.webp"
     ]
   },
 
@@ -22,11 +22,11 @@ const catalogo = {
     preco: 219.90,
     descricao: "Leveza e sofisticação para acompanhar seus melhores momentos.",
     imagens: [
-      "vestido-celeste-casual-frente.png",
-      "vestido-celeste-casual-costas.png",
-      "vestido-celeste-casual-decote.png",
-      "vestido-celeste-casual-cintura.png",
-      "vestido-celeste-casual-tecido.png"
+      "vestido-celeste-casual-frente.webp",
+      "vestido-celeste-casual-costas.webp",
+      "vestido-celeste-casual-decote.webp",
+      "vestido-celeste-casual-cintura.webp",
+      "vestido-celeste-casual-tecido.webp"
     ]
   },
 
@@ -36,10 +36,10 @@ const catalogo = {
     preco: 139.90,
     descricao: "Delicadeza e versatilidade em uma peça elegante.",
     imagens: [
-      "blusa-perola-frente.png",
-      "blusa-perola-blusa.png",
-      "blusa-perola-decote.png",
-      "blusa-perola-manga.png"
+      "blusa-perola-frente.webp",
+      "blusa-perola-blusa.webp",
+      "blusa-perola-decote.webp",
+      "blusa-perola-manga.webp"
     ]
   },
 
@@ -49,10 +49,10 @@ const catalogo = {
     preco: 149.90,
     descricao: "Uma peça marcante que combina personalidade e sofisticação.",
     imagens: [
-      "blusa-rubi-frente.png",
-      "blusa-rubi-blusa.png",
-      "blusa-rubi-decote.png",
-      "blusa-rubi-manga.png"
+      "blusa-rubi-frente.webp",
+      "blusa-rubi-blusa.webp",
+      "blusa-rubi-decote.webp",
+      "blusa-rubi-manga.webp"
     ]
   }
 };

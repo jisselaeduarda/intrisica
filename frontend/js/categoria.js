@@ -36,16 +36,16 @@ if (categoria) {
   document.title = `${categoria.titulo} | INTRISICA`;
 
   const produtos = [
-    ["blusas", "Blusa Pérola", "blusa-perola-frente.jpg", 139.90],
-    ["blusas", "Blusa Rubi", "blusa-rubi-frente.jpg", 149.90],
-    ["calcas", "Calça Safira", "calca-safira-frente.png", 239.90],
-    ["calcas", "Calça Esmeralda", "calca-esmeralda-frente.png", 249.90],
-    ["blazers", "Blazer Bordô", "blazer-bordo-inteiro.jpg", 329.90],
-    ["blazers", "Blazer Safira", "blazer-safira-inteiro.jpg", 319.90],
-    ["vestidos", "Vestido Aurora", "vestido-aurora-frente.png", 289.90],
-    ["vestidos", "Vestido Celeste Casual", "vestido-celeste-casual-frente.png", 219.90],
-    ["sobretudos", "Sobretudo Verde-Oliva", "sobretudo-verde-oliva-inteiro.jpg", 429.90],
-    ["sobretudos", "Sobretudo Terracota", "sobretudo-terracota-inteiro.jpg", 449.90]
+    ["blusas", "Blusa Pérola", "blusa-perola-frente.webp", 139.90],
+    ["blusas", "Blusa Rubi", "blusa-rubi-frente.webp", 149.90],
+    ["calcas", "Calça Safira", "calca-safira-frente.webp", 239.90],
+    ["calcas", "Calça Esmeralda", "calca-esmeralda-frente.webp", 249.90],
+    ["blazers", "Blazer Bordô", "blazer-bordo-inteiro.webp", 329.90],
+    ["blazers", "Blazer Safira", "blazer-safira-inteiro.webp", 319.90],
+    ["vestidos", "Vestido Aurora", "vestido-aurora-frente.webp", 289.90],
+    ["vestidos", "Vestido Celeste Casual", "vestido-celeste-casual-frente.webp", 219.90],
+    ["sobretudos", "Sobretudo Verde-Oliva", "sobretudo-verde-oliva-inteiro.webp", 429.90],
+    ["sobretudos", "Sobretudo Terracota", "sobretudo-terracota-inteiro.webp", 449.90]
   ];
 
   const selecionados = produtos.filter(p => p[0] === tipo);
