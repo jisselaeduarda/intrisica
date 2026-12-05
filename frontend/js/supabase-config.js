@@ -18,3 +18,4 @@ const supabaseClient = window.supabase.createClient(
     }
   }
 );
+window.supabaseClient = supabaseClient;

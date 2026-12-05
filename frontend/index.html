@@ -8,9 +8,15 @@
   <!-- Descrição para mecanismos de busca -->
   <meta content="INTRISICA — moda feminina com elegância e sofisticação." name="description"/>
   <!-- Nome exibido na aba do navegador -->
-  <title>
-   INTRISICA | Moda Feminina
-  </title>
+<title>INTRISICA | Moda Feminina</title>
+
+<!-- Carregamento prioritário do primeiro banner -->
+<link
+  rel="preload"
+  as="image"
+  href="assets/images/banner-modelo-intrisica.png"
+  fetchpriority="high"
+>
   <!-- 2. FONTES DO GOOGLE -->
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -27,9 +33,20 @@
   <link href="css/components.css" rel="stylesheet"/>
   <!-- Adaptação para celulares e tablets -->
   <link href="css/responsive.css" rel="stylesheet"/>
-  <!-- Tela de abertura, carrossel e transições -->
-  <link href="css/intro.css" rel="stylesheet"/>
-  <link href="css/historia.css" rel="stylesheet"/>
+ <!-- Tela de abertura, carrossel e transições -->
+<link href="css/intro.css" rel="stylesheet"/>
+
+<script>
+  try {
+    if (sessionStorage.getItem("intrisicaEntrou") === "sim") {
+      document.documentElement.classList.add("intro-ja-visitada");
+    }
+  } catch (error) {
+    // Mantém a abertura normal se o armazenamento estiver indisponível.
+  }
+</script>
+
+<link href="css/historia.css" rel="stylesheet"/>
   <!-- Carrossel principal e menu transparente -->
   <link href="css/hero-slider.css" rel="stylesheet"/>
   <link href="css/page-transition.css" rel="stylesheet"/>
@@ -60,10 +77,10 @@
    <!-- Fotografia da Ysa -->
   <div class="intro-photo">
   <img
-    src="assets/images/ysa-nova.jpeg"
-    alt="Ysa, da Intrisica Atelier"
-    fetchpriority="high"
-  >
+  src="assets/images/ysa.2.jpeg"
+  alt="Ysa, da Intrisica Atelier"
+  fetchpriority="high"
+>
 </div>
    <!-- Textos da abertura -->
    <div class="intro-content">
@@ -334,19 +351,25 @@
     </div>
    </section>
    <!-- HISTÓRIA: fotografia da Ysa e apresentação da marca -->
-   <section aria-labelledby="story-title" class="story-section" id="sobre">
-    <div class="story-layout">
-     <div class="story-portrait reveal-story-image">
-      <div class="story-arch">
-       <img alt="Ysa — Intrisica Atelier" src="assets/images/ysa.jpeg"/>
-      </div>
-      <span class="story-photo-caption">
-       YSA · NOSSA HISTÓRIA
-      </span>
-     </div>
-     <div class="story-copy">
-      <span class="story-kicker story-fade">
-       NOSSA ESSÊNCIA
+<section aria-labelledby="story-title" class="story-section" id="sobre">
+  <div class="story-layout">
+
+   <div class="story-portrait reveal-story-image">
+  <div class="story-arch">
+    <img
+      src="assets/images/ysa-nova.jpeg"
+      alt="Ysa — Intrisica Atelier"
+    >
+  </div>
+
+  <span class="story-photo-caption">
+    YSA · NOSSA HISTÓRIA
+  </span>
+</div>
+
+<div class="story-copy">
+  <span class="story-kicker story-fade">
+    NOSSA ESSÊNCIA
       </span>
       <h2 class="story-word-reveal" id="story-title">
        Uma história que começou com retalhos e se transformou em propósito.

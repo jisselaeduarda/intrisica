@@ -36,10 +36,10 @@ const catalogo = {
     preco: 139.90,
     descricao: "Delicadeza e versatilidade em uma peça elegante.",
     imagens: [
-      "blusa-perola-frente.jpg",
-      "blusa-perola-blusa.jpg",
-      "blusa-perola-decote.jpg",
-      "blusa-perola-manga.jpg"
+      "blusa-perola-frente.png",
+      "blusa-perola-blusa.png",
+      "blusa-perola-decote.png",
+      "blusa-perola-manga.png"
     ]
   },
 
@@ -49,10 +49,10 @@ const catalogo = {
     preco: 149.90,
     descricao: "Uma peça marcante que combina personalidade e sofisticação.",
     imagens: [
-      "blusa-rubi-frente.jpg",
-      "blusa-rubi-blusa.jpg",
-      "blusa-rubi-decote.jpg",
-      "blusa-rubi-manga.jpg"
+      "blusa-rubi-frente.png",
+      "blusa-rubi-blusa.png",
+      "blusa-rubi-decote.png",
+      "blusa-rubi-manga.png"
     ]
   }
 };
@@ -218,7 +218,7 @@ if (!produto) {
         quantidade: 1
       });
     }
-
+    
     try {
       localStorage.setItem(
         "intrisicaSacola",
@@ -228,8 +228,15 @@ if (!produto) {
       feedback.textContent =
         `${nome} adicionado à sacola com sucesso!`;
 
-      botaoSacola.textContent = "ADICIONADO À SACOLA ✓";
-    } catch {
+      botaoSacola.textContent = "REDIRECIONANDO...";
+      botaoSacola.disabled = true;
+
+      // Abre a sacola automaticamente
+      window.location.href = "sacola.html";
+
+    } catch (erro) {
+      console.error("Erro ao salvar sacola:", erro);
+
       feedback.textContent =
         "Não foi possível salvar a sacola. Tente novamente.";
     }

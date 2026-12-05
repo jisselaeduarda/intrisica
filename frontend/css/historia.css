@@ -4,8 +4,14 @@
 .story-section .story-layout { max-width:1180px; margin:0 auto; display:grid; grid-template-columns:minmax(0,390px) minmax(0,1fr); align-items:center; gap:clamp(30px,6vw,80px); }
 .story-section .story-portrait { width:100%; max-width:390px; min-width:0; margin:0 auto; }
 .story-section .story-arch { width:100%; height:500px; overflow:hidden; border-radius:200px 200px 12px 12px; background:#cbb39f; }
-.story-section .story-arch img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 24%; }
-.story-section .story-photo-caption { display:block; margin-top:18px; text-align:center; font:500 11px/1.5 Montserrat,sans-serif; letter-spacing:.2em; color:#7D3A26; }
+.story-section .story-arch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+
+}.story-section .story-photo-caption { display:block; margin-top:18px; text-align:center; font:500 11px/1.5 Montserrat,sans-serif; letter-spacing:.2em; color:#7D3A26; }
 .story-section .story-copy { min-width:0; max-width:620px; }
 .story-section .story-kicker,.curation-section .story-kicker { display:block; margin-bottom:18px; color:#7D3A26; font:600 11px/1.5 Montserrat,sans-serif; letter-spacing:.2em; }
 .story-section .story-copy h2,.curation-inner h2 { font:500 clamp(35px,4vw,60px)/1.1 'Cormorant Garamond',serif; color:#7D3A26; margin:0 0 26px; }
@@ -34,4 +40,20 @@
   .story-section .story-arch { height:390px; border-radius:160px 160px 10px 10px; }
   .story-section .story-copy { max-width:100%; }
   .story-section .story-copy p { font-size:13px; }
+}
+/* VÍDEO — NOSSA HISTÓRIA */
+.story-video {
+  width: 100%;
+  max-width: 420px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 200px 200px 12px 12px;
+}
+
+.story-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 650px;
+  object-fit: contain;
 }

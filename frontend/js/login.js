@@ -33,10 +33,27 @@ document.addEventListener("DOMContentLoaded", () => {
       if (error) {
         throw error;
       }
+
 mensagem.textContent = "Login realizado com sucesso!";
 
-// Redirecionar para a área da cliente
-window.location.href = "minha-conta.html";
+// Recupera a página de origem, quando houver
+const parametros = new URLSearchParams(window.location.search);
+const retorno = parametros.get("redirect");
+
+// Permite somente páginas internas previstas
+let destino = "minha-conta.html";
+
+if (retorno === "produto.html" || retorno === "sacola.html") {
+  destino = retorno;
+} else if (
+  retorno &&
+  retorno.startsWith("produto.html?")
+) {
+  destino = retorno;
+}
+
+window.location.href = destino;
+
 
     } catch (error) {
       console.error("Erro no login:", error);

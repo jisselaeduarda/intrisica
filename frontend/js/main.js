@@ -457,14 +457,14 @@ searchForm?.addEventListener("submit", (event) => {
     {
       nome: "Blusa Pérola",
       categoria: "Blusas",
-      imagem: "blusa-perola-frente.jpg",
+      imagem: "blusa-perola-frente.png",
       preco: 139.90
     },
 
     {
       nome: "Blusa Rubi",
       categoria: "Blusas",
-      imagem: "blusa-rubi-frente.jpg",
+      imagem: "blusa-rubi-frente.png",
       preco: 149.90
     },
 
