@@ -45,7 +45,7 @@
 .story-video {
   width: 100%;
   max-width: 420px;
-  margin: 40px auto;
+  margin: 0 auto;
   overflow: hidden;
   border-radius: 200px 200px 12px 12px;
 }
@@ -55,5 +55,5 @@
   width: 100%;
   height: auto;
   max-height: 650px;
-  object-fit: contain;
+  object-fit: cover;
 }
