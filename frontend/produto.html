@@ -70,8 +70,7 @@
 
         <p class="product-description"></p>
 
-        <!-- CORES -->
-        <div class="product-option"></div>
+      
 
         <!-- TAMANHOS -->
         <fieldset class="product-sizes">
@@ -96,11 +95,6 @@
             <label>
               <input type="radio" name="size" value="G">
               <span>G</span>
-            </label>
-
-            <label>
-              <input type="radio" name="size" value="GG">
-              <span>GG</span>
             </label>
           </div>
         </fieldset>
@@ -127,22 +121,48 @@
 </a>
 
 <!-- INFORMAÇÕES ADICIONAIS -->
+
+<div class="product-extra product-extra-details" id="productExtraDetails" hidden>
+  <h2>Detalhes da peça</h2>
+
+  <div id="productDetailsContent"></div>
+      <div class="product-extra">
+ 
 <div class="product-extra">
+  <h2>Guia de medidas</h2>
 
-          <h2>Detalhes da peça</h2>
-          <p>
-            Informações sobre tecido, composição,
-            modelagem e acabamento serão adicionadas
-            após a aprovação da coleção.
-          </p>
-        </div>
+  <button
+    type="button"
+    class="size-chart-trigger"
+    id="openSizeChart"
+    aria-label="Ampliar tabela de medidas"
+  >
+    <img
+      src="assets/images/Tabela_de_Medidas_Intrisica.png"
+      alt="Tabela de medidas da Intrisica Atelier"
+      class="product-size-chart"
+      loading="lazy"
+    >
+    <span>Clique para ampliar</span>
+  </button>
+</div>
 
-        <div class="product-extra">
-          <h2>Guia de medidas</h2>
-          <p>
-            Em breve, medidas específicas de cada peça.
-          </p>
-        </div>
+<!-- TABELA AMPLIADA -->
+<dialog class="size-chart-modal" id="sizeChartModal"
+        aria-label="Tabela de medidas ampliada">
+  <button
+    type="button"
+    class="size-chart-close"
+    id="closeSizeChart"
+    aria-label="Fechar tabela de medidas"
+  >×</button>
+
+  <img
+    src="assets/images/Tabela_de_Medidas_Intrisica.png"
+    alt="Tabela de medidas da Intrisica Atelier ampliada"
+  >
+</dialog>
+
 
         <div class="product-extra">
           <h2>Cuidados com a peça</h2>

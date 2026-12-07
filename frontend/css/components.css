@@ -801,10 +801,22 @@
 .products {
   padding: 80px 5%;
 }
+/* TÍTULO DA COLEÇÃO BODAS */
+
+#products-title {
+  font-family: "Pinyon Script", cursive;
+  font-size: clamp(72px, 9vw, 116px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #7D3A26;
+}
 
 .products-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 36px 20px;
 
   max-width: 1400px;
@@ -813,6 +825,7 @@
 
 .product-card {
   min-width: 0;
+  flex: 0 0 calc((100% - 60px) / 4);
 }
 
 
@@ -838,7 +851,7 @@
 }
 
 .product-image-link:hover img {
-  transform: scale(1.05);
+  transform: none;
 }
 
 
@@ -898,11 +911,10 @@
 
 
 /* TABLET */
-
 @media (max-width: 1024px) {
 
-  .products-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .products-grid > .product-card {
+    flex-basis: calc((100% - 40px) / 3);
   }
 
 }
@@ -991,10 +1003,13 @@
   }
 
   .products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 12px;
-    margin-top: 30px;
-  }
+  gap: 24px 12px;
+  margin-top: 30px;
+}
+
+.products-grid > .product-card {
+  flex-basis: calc((100% - 12px) / 2);
+}
 
   .product-info {
     padding: 12px 2px;

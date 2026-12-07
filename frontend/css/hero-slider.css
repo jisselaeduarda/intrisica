@@ -151,20 +151,34 @@
    enquadramento específico.
 ========================================== */
 
-/* Fotografia 1 */
+/* SEGUNDO SLIDE — MODELO À ESQUERDA, TEXTO À DIREITA */
 
-.hero.hero-slider .hero-slide:nth-of-type(1) {
-  background-position: center 35%;
+.hero.hero-slider .hero-slide.hero-slide-segundo {
+  background-position: center center;
+  justify-content: flex-end;
 }
 
-
-/* Fotografia 2 */
-
-.hero.hero-slider .hero-slide:nth-of-type(2) {
-  background-position: center 35%;
+.hero-slider .hero-slide-segundo .hero-slide-content {
+  max-width: 480px;
+  text-align: left;
 }
 
+.hero.hero-slider .hero-slide.hero-slide-segundo::before {
+  background: linear-gradient(
+    270deg,
+    rgba(255, 248, 240, 0.65) 0%,
+    rgba(255, 248, 240, 0.25) 40%,
+    transparent 70%
+  );
+}
 
+/* SEGUNDO BANNER — TIPOGRAFIA TERRACOTA */
+
+.hero.hero-slider .hero-slide.hero-slide-segundo .eyebrow,
+.hero.hero-slider .hero-slide.hero-slide-segundo h2,
+.hero.hero-slider .hero-slide.hero-slide-segundo p {
+  color: #7D3A26;
+}
 /* Fotografia 3
 
    Priorizamos a parte superior para
@@ -173,19 +187,77 @@
    Como usamos cover, ainda pode haver
    cortes dependendo da proporção da foto.
 */
-/* TERCEIRA FOTO — DESKTOP */
 
-.hero.hero-slider .hero-slide:nth-of-type(3) {
-  background-size: cover !important;
-  background-position: center 25% !important;
+/* TERCEIRO BANNER — DESKTOP */
+
+/* SLIDE 3 — ELEGÂNCIA ATEMPORAL */
+
+.hero.hero-slider .hero-slide.hero-slide-terceiro {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  justify-content: flex-start;
 }
-/* TERCEIRA FOTO — CELULAR */
 
-@media (max-width: 768px) {
-  .hero.hero-slider .hero-slide:nth-of-type(3) {
-    background-size: cover !important;
-    background-position: center 25% !important;
-  }
+/* Degradê creme, sem azul */
+.hero.hero-slider .hero-slide.hero-slide-terceiro::before {
+  background: linear-gradient(
+    90deg,
+    rgba(243, 235, 221, 0.78) 0%,
+    rgba(243, 235, 221, 0.38) 32%,
+    transparent 58%
+  );
+}
+
+/* Área do texto */
+.hero.hero-slider .hero-slide-terceiro .hero-slide-content {
+  max-width: 460px;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+/* Texto superior */
+.hero.hero-slider .hero-slide-terceiro .eyebrow {
+  color: #7D3A26;
+  letter-spacing: 0.28em;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Título principal */
+.hero.hero-slider .hero-slide-terceiro h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(44px, 4.5vw, 72px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #4B2927;
+}
+
+/* Descrição */
+.hero.hero-slider .hero-slide-terceiro p {
+  color: #7D3A26;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 390px;
+}
+
+/* Botão */
+.hero.hero-slider .hero-slide-terceiro .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #7D3A26;
+  color: #FFF8F0;
+  border: 1px solid #7D3A26;
+  letter-spacing: 0.14em;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.hero.hero-slider .hero-slide-terceiro .btn-primary:hover {
+  background: #4B2927;
+  border-color: #4B2927;
+  color: #FFF8F0;
 }
 /* ==========================================
    7. DEGRADÊ PARA LEITURA
@@ -222,11 +294,9 @@
 .hero-slider .hero-slide-content {
   position: relative;
   z-index: 2;
-
   width: 100%;
-  max-width: 600px;
+  max-width: 520px;
 }
-
 
 /* Pequeno texto acima do título */
 
@@ -244,15 +314,12 @@
 
 
 /* Títulos principais */
-
 .hero-slider .hero-slide h1,
 .hero-slider .hero-slide h2 {
   margin: 0;
-
   color: #E7D7C1;
-
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(52px, 6vw, 94px);
+  font-size: clamp(48px, 5vw, 76px);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -1px;
@@ -290,6 +357,55 @@
   color: #7D3A26;
 }
 
+
+/* COLEÇÃO BODAS — TIPOGRAFIA DOURADA */
+.hero-slider .hero-slide-bodas .hero-slide-content { max-width: 600px; }
+.hero-slider .hero-slide-bodas .eyebrow {
+  color: #D4AF70;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+}
+.hero-slider .hero-slide-bodas h1 {
+  color: #D4AF70;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(76px, 9vw, 132px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 5px;
+}
+.hero-slider .hero-slide-bodas .bodas-divider {
+  display: block;
+  width: 115px;
+  height: 1px;
+  margin: 24px 0;
+  background: #D5BD8C;
+}
+.hero-slider .hero-slide-bodas .bodas-subtitle {
+  color: #E5BD86;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(30px, 3vw, 45px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.hero-slider .hero-slide-bodas p {
+  color: #F3EBDD;
+  max-width: 420px;
+  font-size: 13px;
+}
+.hero-slider .hero-slide-bodas .btn-primary {
+  background: #D5BD8C;
+  color: #183451;
+  border: 1px solid #D5BD8C;
+  letter-spacing: 2px;
+}
+.hero-slider .hero-slide-bodas .btn-primary:hover {
+  background: #E5BD86;
+  color: #183451;
+}
 
 /* ==========================================
    10. CONTROLES DO CARROSSEL
@@ -403,13 +519,6 @@
   }
 
 
-  /* Ajuste individual da foto 3 */
-
-  .hero.hero-slider .hero-slide:nth-of-type(3) {
-    background-position: center top;
-  }
-
-
   /* Degradê na parte inferior */
 
   .hero.hero-slider .hero-slide::before {
@@ -476,6 +585,58 @@
     gap: 18px;
   }
 
+
+    /* ELEGÂNCIA ATEMPORAL — MOBILE */
+  .hero.hero-slider .hero-slide.hero-slide-terceiro {
+    background-position: 56% center;
+    align-items: flex-end;
+  }
+  .hero.hero-slider .hero-slide.hero-slide-terceiro::before {
+    background: linear-gradient(
+      0deg,
+      rgba(243, 235, 221, 0.96) 0%,
+      rgba(243, 235, 221, 0.76) 35%,
+      transparent 75%
+    );
+  }
+  .hero.hero-slider .hero-slide-terceiro .hero-slide-content {
+    max-width: 100%;
+    text-align: left;
+  }
+  .hero.hero-slider .hero-slide-terceiro h2 {
+    font-size: clamp(38px, 9vw, 52px);
+  }
+  .hero.hero-slider .hero-slide-terceiro p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+/* COLEÇÃO BODAS — MOBILE */
+  
+  .hero-slider .hero-slide-bodas .eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+  }
+  
+  .hero-slider .hero-slide-bodas h1 {
+    font-size: clamp(58px, 15vw, 82px);
+    letter-spacing: 2px;
+  }
+  
+  .hero-slider .hero-slide-bodas .bodas-divider {
+    width: 80px;
+    margin: 16px 0;
+  }
+  
+  .hero-slider .hero-slide-bodas .bodas-subtitle {
+    font-size: clamp(27px, 7vw, 36px);
+  }
+  
+  .hero-slider .hero-slide-bodas p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
 }
 
 
@@ -494,6 +655,10 @@
   .hero-slider .hero-slide h1,
   .hero-slider .hero-slide h2 {
     font-size: 40px;
+  }
+
+  .hero-slider .hero-slide-bodas h1 {
+    font-size: 54px;
   }
 
   .hero-slider .hero-slide p {
@@ -556,51 +721,36 @@
     transform: translateY(-5px);
   }
 }
-/* TERCEIRA FOTO — AJUSTE DE ENQUADRAMENTO */
-
-@media (min-width: 769px) {
-  .hero.hero-slider .hero-slide:nth-of-type(3) {
-    background-position: center 10% !important;
-  }
-}
-
 /* ==========================================
-   INTRISICA — ENQUADRAMENTO MOBILE
-   Ajustes exclusivos para celular
+   INTRISICA — ENQUADRAMENTO FINAL
 ========================================== */
 
+/* AJUSTES MOBILE */
 @media (max-width: 768px) {
 
-  /* PRIMEIRO BANNER — VESTIDO VERDE */
+  /* PRIMEIRO BANNER */
   .hero.hero-slider .hero-slide:nth-of-type(1) {
-    background-position: 78% center;
+    background-size: auto 100%;
+    background-position: right center;
+    background-repeat: no-repeat;
   }
 
-  //* SEGUNDO BANNER — CORREÇÃO MOBILE */
-.hero.hero-slider .hero-slide:nth-of-type(2) {
-  background-position: 20% center;
-}
-  /* TERCEIRO BANNER */
-  .hero.hero-slider .hero-slide:nth-of-type(3) {
-    background-position: 65% 20% !important;
+  /* SEGUNDO BANNER */
+  .hero.hero-slider .hero-slide.hero-slide-segundo {
+    justify-content: flex-end;
   }
 
-}
-@media (max-width: 768px) {
-
-  /* PRIMEIRO BANNER — manter como está */
-  .hero.hero-slider .hero-slide:nth-of-type(1) {
-    background-position: 78% center;
+  .hero-slider .hero-slide-segundo .hero-slide-content {
+    max-width: 100%;
+    text-align: left;
   }
 
-  /* SEGUNDO BANNER — corrigir somente no celular */
-  .hero.hero-slider .hero-slide:nth-of-type(2) {
-    background-position: 20% center;
+  .hero.hero-slider .hero-slide.hero-slide-segundo::before {
+    background: linear-gradient(
+      0deg,
+      rgba(255, 248, 240, 0.85) 0%,
+      rgba(255, 248, 240, 0.35) 40%,
+      transparent 75%
+    );
   }
-
-  /* TERCEIRO BANNER — manter como está */
-  .hero.hero-slider .hero-slide:nth-of-type(3) {
-    background-position: 65% 20% !important;
-  }
-
 }

@@ -14,7 +14,7 @@
 <link
   rel="preload"
   as="image"
-  href="assets/images/banner-modelo-intrisica.webp"
+  href="assets/images/bodas/plenitude.jpeg"
   fetchpriority="high"
 >
   <!-- 2. FONTES DO GOOGLE -->
@@ -45,7 +45,6 @@
     // Mantém a abertura normal se o armazenamento estiver indisponível.
   }
 </script>
-
 <link href="css/historia.css" rel="stylesheet"/>
   <!-- Carrossel principal e menu transparente -->
   <link href="css/hero-slider.css" rel="stylesheet"/>
@@ -92,7 +91,7 @@
      </span>
     </div>
     <!-- Boas-vindas com efeito de máquina de escrever -->
-    <h1 class="intro-welcome" data-text="Bem-vindas, elegantes!" id="introWelcome">
+    <h1 class="intro-welcome" data-text="Bem-vindas, Elegantes!" id="introWelcome">
     </h1>
     <!-- Coleção -->
     <p class="intro-collection">
@@ -144,15 +143,6 @@
        </a>
        <a href="index.html#colecoes">
         Saias
-       </a>
-       <a href="index.html#colecoes">
-        Blazers
-       </a>
-       <a href="index.html#colecoes">
-        Vestidos
-       </a>
-       <a href="index.html#colecoes">
-        Sobretudos
        </a>
       </div>
      </div>
@@ -224,15 +214,6 @@
    <a href="index.html#colecoes">
     Saias
    </a>
-   <a href="index.html#colecoes">
-    Blazers
-   </a>
-   <a href="index.html#colecoes">
-    Vestidos
-   </a>
-   <a href="index.html#colecoes">
-    Sobretudos
-   </a>
    <a href="index.html#sobre">
     Sobre
    </a>
@@ -258,65 +239,82 @@
   <main>
    <!-- 10.1 CARROSSEL PRINCIPAL Três fotografias. Troca automática pelo hero-slider.js. Estilo controlado pelo hero-slider.css. -->
    <section aria-label="Destaques da Intrisica" class="hero hero-slider" id="inicio">
+ 
+
     <!-- SLIDE 1: COLEÇÃO BODAS -->
-    <article class="hero-slide is-active" style="background-image: url('assets/images/banner-modelo-intrisica.webp');">
-     <div class="hero-slide-content">
-      <span class="eyebrow">
-       COLEÇÃO BODAS
-      </span>
-      <h1>
-       Elegância que revela propósito.
-      </h1>
-      <p>
-       Uma coleção que celebra a feminilidade,
-            a modéstia e a beleza de ser quem você é.
-      </p>
-      <a class="btn-primary" href="#colecoes">
-       CONHEÇA A COLEÇÃO
-      </a>
-     </div>
-    </article>
-    <!-- SLIDE 2: MODA COM ESSÊNCIA -->
-    <article class="hero-slide" style="background-image: url('assets/images/banner-colecao-intrisica.webp');">
-     <div class="hero-slide-content">
-      <span class="eyebrow">
-       MODA COM ESSÊNCIA
-      </span>
-      <h2>
-       A beleza de vestir seus valores.
-      </h2>
-      <p>
-       Peças que unem delicadeza, elegância
-            e autenticidade em cada detalhe.
-      </p>
-      <a class="btn-primary" href="#colecoes">
-       EXPLORAR PEÇAS
-      </a>
-     </div>
-    </article>
-    <!-- SLIDE 3: ELEGÂNCIA ATEMPORAL -->
-    <article class="hero-slide" style="background-image: url('assets/images/banner-modelo-terracota.webp');">
-     <div class="hero-slide-content">
-      <span class="eyebrow">
-       ELEGÂNCIA ATEMPORAL
-      </span>
-      <h2>
-       Feminilidade em cada detalhe.
-      </h2>
-      <p>
-       Moda feminina pensada para mulheres
-            que encontram na elegância sua expressão.
-      </p>
-      <a class="btn-primary" href="#colecoes">
-       VER NOVIDADES
-      </a>
-     </div>
-    </article>
-    <!-- CONTROLES DO CARROSSEL Setas: avançar e voltar. Pontinhos: selecionar slide. -->
+<article
+  class="hero-slide is-active hero-slide-bodas"
+  style="background-image: url('assets/images/banner-bodas.png');"
+>
+  <div class="hero-slide-content">
+    <span class="eyebrow">COLEÇÃO</span>
+
+    <h1>BODAS</h1>
+
+    <h2 class="bodas-subtitle">
+      Elegância que revela propósito.
+    </h2>
+
+    <p>
+      Uma coleção que celebra a feminilidade,
+      a modéstia e a beleza de ser quem você é.
+    </p>
+
+    <a class="btn-primary" href="#colecoes">
+      CONHECER A COLEÇÃO
+    </a>
+  </div>
+</article>
+
+<!-- SLIDE 2: MODA COM ESSÊNCIA -->
+<article
+  class="hero-slide hero-slide-segundo"
+  style="background-image: url('assets/images/banner-segundo.png');"
+>
+  <div class="hero-slide-content">
+    <span class="eyebrow">MODA COM ESSÊNCIA</span>
+
+    <h2>A beleza de vestir seus valores.</h2>
+
+    <p>
+      Peças que unem delicadeza, elegância
+      e autenticidade em cada detalhe.
+    </p>
+
+    <a class="btn-primary" href="#colecoes">
+      EXPLORAR PEÇAS
+    </a>
+  </div>
+</article>
+
+
+<!-- SLIDE 3: ELEGÂNCIA ATEMPORAL -->
+<article
+  class="hero-slide hero-slide-terceiro"
+  style="background-image: url('assets/images/banner-modelo-terracota.png');"
+>
+  <div class="hero-slide-content">
+    <span class="eyebrow">ELEGÂNCIA ATEMPORAL</span>
+
+    <h2>Feminilidade em cada detalhe.</h2>
+
+    <p>
+      Moda feminina pensada para mulheres que encontram
+      na elegância sua expressão.
+    </p>
+
+    <a class="btn-primary" href="#colecoes">
+      VER NOVIDADES
+    </a>
+  </div>
+</article>
+
+
+<!-- CONTROLES DO CARROSSEL Setas: avançar e voltar. Pontinhos: selecionar slide. -->
     <div aria-label="Controles do carrossel" class="hero-slider-controls">
      <!-- Voltar -->
      <button aria-label="Slide anterior" class="hero-prev" type="button">
-      ‹
+      
      </button>
      <!-- Indicadores -->
      <div class="hero-dots">
@@ -329,7 +327,7 @@
      </div>
      <!-- Avançar -->
      <button aria-label="Próximo slide" class="hero-next" type="button">
-      ›
+      
      </button>
     </div>
    </section>
@@ -339,12 +337,12 @@
      <span class="eyebrow">
       INTRISICA ATELIER
      </span>
-     <h2 id="products-title">
-      Explore nossas peças
-     </h2>
-     <p>
-      Uma seleção de peças para vestir sua essência.
-     </p>
+   <h2 id="products-title" class="bodas-title">
+  Bodas
+</h2>
+<p>
+  Uma história de amor, tecida com detalhes.
+</p>
     </div>
     <!-- O JavaScript insere as fotografias e preços aqui. -->
     <div class="products-grid" id="productsGrid">

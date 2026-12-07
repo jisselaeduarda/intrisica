@@ -30,6 +30,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   let sacola = carregarSacola();
+  const precosValidos = () =>
+  sacola.length > 0 &&
+  sacola.every((item) =>
+    typeof item.preco === "number" &&
+    Number.isFinite(item.preco) &&
+    item.preco > 0
+  );
 
   function salvarSacola() {
     try {
@@ -63,8 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderizarSacola() {
-    container.replaceChildren();
-
+    container.innerHTML = "";
     if (sacola.length === 0) {
       const mensagem = document.createElement("p");
       mensagem.textContent = "Sua sacola está vazia.";
@@ -95,8 +101,10 @@ document.addEventListener("DOMContentLoaded", () => {
       artigo.className = "sacola-item";
 
       const imagem = document.createElement("img");
-      imagem.src =
-        `assets/images/${encodeURIComponent(item.imagem)}`;
+      imagem.src = `assets/images/${item.imagem
+  .split("/")
+  .map(encodeURIComponent)
+  .join("/")}`;
       imagem.alt = item.nome || "Produto";
 
       const detalhes = document.createElement("div");
@@ -105,9 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
       titulo.textContent = item.nome;
 
       const variacao = document.createElement("p");
-      variacao.textContent =
-        `Cor: ${item.cor} | Tamanho: ${item.tamanho}`;
-
+      variacao.textContent = `Tamanho: ${item.tamanho}`;
       const precoElemento = document.createElement("p");
       precoElemento.textContent = formatarPreco(preco);
 
@@ -165,14 +171,14 @@ document.addEventListener("DOMContentLoaded", () => {
     subtotalElemento.textContent = formatarPreco(subtotal);
 
     if (finalizarPedido) {
-      finalizarPedido.disabled = false;
-    }
+  finalizarPedido.disabled = !precosValidos();
+}
   }
 
   // Exigir login somente ao finalizar.
   if (finalizarPedido) {
     finalizarPedido.addEventListener("click", async () => {
-      if (sacola.length === 0) return;
+      if (!precosValidos()) return;
 
       finalizarPedido.disabled = true;
 

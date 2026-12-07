@@ -74,7 +74,8 @@
 }
 
 .product-details h1 {
-  font: 500 clamp(36px, 4vw, 56px) "Cormorant Garamond", serif;
+  font: 600 clamp(36px, 4vw, 56px) "Cormorant Garamond", serif;
+  color: #183451;
   margin: 16px 0;
 }
 
@@ -84,7 +85,12 @@
 }
 
 .product-description {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
   line-height: 1.9;
+  color: #594C46;
+  white-space: pre-line;
   margin-bottom: 32px;
 }
 
@@ -163,10 +169,71 @@
   margin-top: 12px;
 }
 
+
+/* INTRISICA — INFORMAÇÕES DAS PEÇAS */
+
 .product-extra {
-  border-top: 1px solid #ddd;
+  border-top: 1px solid #E7D7C1;
   margin-top: 35px;
-  padding-top: 20px;
+  padding-top: 24px;
+}
+
+.product-extra[hidden] {
+  display: none;
+}
+
+.product-extra h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #7D3A26;
+  margin: 0 0 22px;
+}
+
+.product-detail-section {
+  margin-bottom: 28px;
+}
+
+.product-detail-section h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #183451;
+  margin: 0 0 12px;
+}
+
+.product-detail-section p {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: #594C46;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.product-extra > p {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #594C46;
+}
+
+@media (max-width: 767px) {
+  .product-extra h2 {
+    font-size: 30px;
+  }
+
+  .product-detail-section h3 {
+    font-size: 25px;
+  }
+
+  .product-detail-section p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
 }
 
 .product-extra h2 {
@@ -415,4 +482,74 @@
 
 .ver-sacola:hover {
   color: #183451;
+}
+
+/* GUIA DE MEDIDAS INTERATIVO */
+
+.product-size-chart {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.size-chart-trigger {
+  display: block;
+  width: 100%;
+  margin: 20px auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: center;
+}
+
+.size-chart-trigger:hover .product-size-chart {
+  transform: scale(1.03);
+}
+
+.size-chart-trigger span {
+  display: block;
+  margin-top: 12px;
+  color: #7D3A26;
+  font: 500 12px "Montserrat", sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.size-chart-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 45px 20px 20px;
+  width: min(95vw, 950px);
+  max-height: 95vh;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  overflow: auto;
+}
+
+.size-chart-modal::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.size-chart-modal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.size-chart-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: #183451;
+  font-size: 32px;
+  cursor: pointer;
 }

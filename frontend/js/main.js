@@ -428,89 +428,55 @@ searchForm?.addEventListener("submit", (event) => {
   });
 
 
+  
   /* ========================================
-     8. CATÁLOGO DEMONSTRATIVO
-
-     Produtos de exemplo da Intrisica.
-
-     Atenção:
-     Estes dados ainda não representam
-     um sistema real de estoque ou vendas.
+     8. CATÁLOGO — COLEÇÃO BODAS
   ======================================== */
 
   const produtosIntrisica = [
-
     {
-      nome: "Vestido Aurora",
-      categoria: "Vestidos",
-      imagem: "vestido-aurora-frente.webp",
-      preco: 289.90
-    },
-
-    {
-      nome: "Vestido Celeste Casual",
-      categoria: "Vestidos",
-      imagem: "vestido-celeste-casual-frente.webp",
-      preco: 219.90
-    },
-
-    {
-      nome: "Blusa Pérola",
-      categoria: "Blusas",
-      imagem: "blusa-perola-frente.webp",
-      preco: 139.90
-    },
-
-    {
-      nome: "Blusa Rubi",
-      categoria: "Blusas",
-      imagem: "blusa-rubi-frente.webp",
-      preco: 149.90
-    },
-
-   
-{
-  nome: "Saia Areia",
-  categoria: "Saias",
-  imagem: "saia-areia.webp",
-  preco: 239.90
+  nome: "Aliança",
+  categoria: "Blusas",
+  imagem: "bodas/alianca.capa.png",
+  preco: null
 },
-
-{
-  nome: "Saia Chocolate",
+    {
+      nome: "Eterna",
+      categoria: "Blusas",
+      imagem:  "bodas/capaeterna.png",
+      preco: null
+    },
+    {
+      nome: "Laço",
+      categoria: "Blusas",
+      imagem: "bodas/blusinha laço.png",
+      preco: null
+    },
+    {
+      nome: "Constância",
+      categoria: "Blusas",
+      imagem: "bodas/constancia-capa.webp",
+      preco: null
+    },
+    {
+      nome: "Amada",
+      categoria: "Saias",
+      imagem: "bodas/capamada.png",
+      preco: null
+    },
+    
+      {
+  nome: "Plenitude",
   categoria: "Saias",
-  imagem: "saia-chocolate.webp",
-  preco: 249.90
+  imagem: "bodas/plenitude.webp",
+  preco: null
 },
-
     {
-      nome: "Blazer Bordô",
-      categoria: "Blazers",
-      imagem: "blazer-bordo-inteiro.webp",
-      preco: 329.90
-    },
-
-    {
-      nome: "Blazer Safira",
-      categoria: "Blazers",
-      imagem: "blazer-safira-inteiro.webp",
-      preco: 319.90
-    },
-
-    {
-      nome: "Sobretudo Verde-Oliva",
-      categoria: "Sobretudos",
-      imagem: "sobretudo-verde-oliva-inteiro.webp",
-      preco: 429.90
-    },
-
-    {
-      nome: "Sobretudo Terracota",
-      categoria: "Sobretudos",
-      imagem: "sobretudo-terracota-inteiro.webp",
-      preco: 449.90
+      nome: "Essência",
+      categoria: "Saias",
+      imagem: "bodas/essencia-capa.webp",
+      preco: null
     }
-
   ];
 
 
@@ -548,7 +514,7 @@ searchForm?.addEventListener("submit", (event) => {
       .map((produto) => {
 
         return `
-          <article class="product-card">
+          <article class="product-card ${produto.nome === "Amada" ? "product-card-amada" : ""}">
 
             <a
               class="product-image-link"
@@ -572,11 +538,12 @@ searchForm?.addEventListener("submit", (event) => {
               <h3>
                 ${produto.nome}
               </h3>
-
-              <p class="product-price">
-                ${formatarPreco(produto.preco)}
-              </p>
-
+            
+              ${produto.preco !== null ? `
+  <p class="product-price">
+    ${formatarPreco(produto.preco)}
+  </p>
+` : ""}
             </div>
 
           </article>

@@ -5,23 +5,11 @@ const tipo = parametros.get("tipo");
 const categorias = {
   blusas: {
     titulo: "Blusas",
-    descricao: "Delicadeza e sofisticação em cada detalhe."
+    descricao: "Coleção BODAS — Uma história de amor, tecida em detalhes."
   },
-  calcas: {
-    titulo: "Calças",
-    descricao: "Elegância e conforto para todas as ocasiões."
-  },
-  blazers: {
-    titulo: "Blazers",
-    descricao: "Alfaiataria contemporânea e atemporal."
-  },
-  vestidos: {
-    titulo: "Vestidos",
-    descricao: "Peças que valorizam sua autenticidade."
-  },
-  sobretudos: {
-    titulo: "Sobretudos",
-    descricao: "Sofisticação para os dias mais frios."
+  saias: {
+    titulo: "Saias",
+    descricao: "Coleção BODAS — Elegância que revela propósito."
   }
 };
 
@@ -35,18 +23,19 @@ if (categoria) {
   descricao.textContent = categoria.descricao;
   document.title = `${categoria.titulo} | INTRISICA`;
 
-  const produtos = [
-    ["blusas", "Blusa Pérola", "blusa-perola-frente.webp", 139.90],
-    ["blusas", "Blusa Rubi", "blusa-rubi-frente.webp", 149.90],
-    ["calcas", "Calça Safira", "calca-safira-frente.webp", 239.90],
-    ["calcas", "Calça Esmeralda", "calca-esmeralda-frente.webp", 249.90],
-    ["blazers", "Blazer Bordô", "blazer-bordo-inteiro.webp", 329.90],
-    ["blazers", "Blazer Safira", "blazer-safira-inteiro.webp", 319.90],
-    ["vestidos", "Vestido Aurora", "vestido-aurora-frente.webp", 289.90],
-    ["vestidos", "Vestido Celeste Casual", "vestido-celeste-casual-frente.webp", 219.90],
-    ["sobretudos", "Sobretudo Verde-Oliva", "sobretudo-verde-oliva-inteiro.webp", 429.90],
-    ["sobretudos", "Sobretudo Terracota", "sobretudo-terracota-inteiro.webp", 449.90]
-  ];
+ 
+
+// Produtos oficiais da Coleção BODAS
+const produtos = [
+  ["blusas", "Aliança", "bodas/alianca.capa.png", null],
+  ["blusas", "Eterna", "bodas/capaeterna.png", null],
+  ["blusas", "Laço", "bodas/blusa-capalaco.png", null],
+  ["blusas", "Constância", "bodas/capaconstacia.png", null],
+
+  ["saias", "Amada", "bodas/capamada.png", null],
+  ["saias", "Plenitude", "bodas/plenitude.webp", null],
+  ["saias", "Essência", "bodas/essencia-capa.webp", null]
+];
 
   const selecionados = produtos.filter(p => p[0] === tipo);
 
@@ -54,19 +43,25 @@ if (categoria) {
     <article class="product-card">
       <a class="product-image-link"
          href="produto.html?nome=${encodeURIComponent(p[1])}">
-        <img src="assets/images/${p[2]}"
-             alt="${p[1]}" loading="lazy">
+        <img
+          src="assets/images/${p[2]}"
+          alt="${p[1]}"
+          loading="lazy"
+        >
       </a>
 
       <div class="product-info">
         <span class="product-category">${categoria.titulo}</span>
         <h3>${p[1]}</h3>
-        <p class="product-price">
-          ${p[3].toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-          })}
-        </p>
+
+        ${p[3] !== null ? `
+          <p class="product-price">
+            ${p[3].toLocaleString("pt-BR", {
+              style: "currency",
+              currency: "BRL"
+            })}
+          </p>
+        ` : ""}
       </div>
     </article>
   `).join("");
