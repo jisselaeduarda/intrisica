@@ -34,7 +34,7 @@ const produtos = [
 
   ["saias", "Amada", "bodas/capamada.png", null],
   ["saias", "Plenitude", "bodas/plenitude.webp", null],
-  ["saias", "Essência", "bodas/essencia-capa.webp", null]
+  ["saias", "Essência", "bodas/essencia.lado - Copia.jpeg", null]
 ];
 
   const selecionados = produtos.filter(p => p[0] === tipo);

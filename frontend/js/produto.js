@@ -42,11 +42,11 @@ detalhes: [
   imagens: [
   "bodas/alianca-manga.webp",
   "bodas/alianca-costas.png",
-  "bodas/alianca-gola.png"
+  "bodas/alianca-gola.png",
+  "bodas/blusa-alianca-tecido.png"
 
   ]
 },
-
 
 "Eterna": {
   categoria: "Blusas",
@@ -130,7 +130,8 @@ Elegância que revela propósito.`
   imagens: [
     "bodas/eterna-frente.webp",
     "bodas/eterna-costas.webp",
-    "bodas/eterna-manga.webp"
+    "bodas/eterna-manga.webp",
+    "bodas/blusa-eterna-tecido.png"
   ]
 },
 
@@ -222,7 +223,8 @@ imagens: [
   "bodas/laco-manga.webp",
   "bodas/laco-manga1.webp",
   "bodas/detalhelaco.jpeg",
-  "bodas/detalhelaco2.jpeg"
+  "bodas/detalhelaco2.jpeg",
+  "bodas/blusa-laco-tecido.png"
 ]
 },
 
@@ -233,7 +235,8 @@ imagens: [
     descricao: "",
     imagens: [
       "bodas/contaciamanga2.jpeg",
-      "bodas/constancia-manga.webp"
+      "bodas/constancia-manga.webp",
+      "bodas/blusa-constancia-tecido.png"
     ]
   },
 
@@ -337,7 +340,8 @@ Elegância que revela propósito.`
   "bodas/amada.frente.jpeg",
   "bodas/amada.costas.jpeg",
   "bodas/amada.tecido.jpeg",
-  "bodas/amada.webp"
+  "bodas/amada.webp",
+  "bodas/saia-amada-tecido.png"
 ]
 },
 
@@ -440,7 +444,8 @@ Elegância que revela propósito.`
  imagens: [
   "bodas/plenitude.webp",
   "bodas/plenitude.lado.jpeg",
-  "bodas/plenitude.costas.jpeg"
+  "bodas/plenitude.costas.jpeg",
+  "bodas/saia-plenitude-tecido.png"
 ]
 },
 
@@ -450,12 +455,16 @@ Elegância que revela propósito.`
     tipo: "saias",
     preco: null,
     descricao: "",
-    imagens: [
-      "bodas/essencia-capa.webp",
-      "bodas/essencia-costa.webp",
-      "bodas/essencia-tecido.webp"
-    ]
-  }
+   
+  
+imagens: [
+  "bodas/essencia.tecido.jpeg",
+  "bodas/essencia.lado.JPEG",
+  "bodas/essencia.costa.jpeg",
+  "bodas/saia-essencia-tecido.png"
+
+]
+}
 };
 
 

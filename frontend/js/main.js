@@ -474,7 +474,7 @@ searchForm?.addEventListener("submit", (event) => {
     {
       nome: "Essência",
       categoria: "Saias",
-      imagem: "bodas/essencia-capa.webp",
+      imagem: "bodas/essencia.lado - Copia.jpeg",
       preco: null
     }
   ];
