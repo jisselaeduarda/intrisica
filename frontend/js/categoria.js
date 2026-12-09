@@ -28,11 +28,11 @@ if (categoria) {
 // Produtos oficiais da Coleção BODAS
 const produtos = [
   ["blusas", "Aliança", "bodas/alianca.capa.png", null],
-  ["blusas", "Eterna", "bodas/capaeterna.png", null],
-  ["blusas", "Laço", "bodas/blusa-capalaco.png", null],
-  ["blusas", "Constância", "bodas/capaconstacia.png", null],
+  ["blusas", "Eterna", "bodas/3banner(1).webp", null],
+["blusas", "Laço", "bodas/lacocapa.webp", null],
+["blusas", "Constância", "bodas/capaconstacia-otimizada.webp", null],
 
-  ["saias", "Amada", "bodas/capamada.png", null],
+["saias", "Amada", "bodas/capamada-otimizada.webp", null],
   ["saias", "Plenitude", "bodas/plenitude.webp", null],
   ["saias", "Essência", "bodas/essencia.lado - Copia.jpeg", null]
 ];

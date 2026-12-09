@@ -79,10 +79,54 @@
   margin: 16px 0;
 }
 
-.product-detail-price {
-  font: 500 20px "Montserrat", sans-serif;
-  margin-bottom: 28px;
+
+
+
+/* PREÇOS — PÁGINA INDIVIDUAL */
+
+.product-price-area {
+  margin: 28px 0 24px;
 }
+
+.product-launch-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #7D3A26;
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-style: normal;
+}
+
+.product-original-price {
+  display: block;
+  margin: 0 0 5px;
+  color: #183451;
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: line-through;
+  font-style: normal;
+}
+
+.product-detail-price {
+  display: block;
+  margin: 0;
+  color:#7D3A26;
+  font-family: "Montserrat", sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.product-launch-label[hidden],
+.product-original-price[hidden] {
+  display: none;
+}
+
 
 .product-description {
   font-family: "Montserrat", sans-serif;
@@ -552,4 +596,33 @@
   color: #183451;
   font-size: 32px;
   cursor: pointer;
+}
+
+.product-video-section {
+  width: 100%;
+  max-width: 1264px;
+  margin: 70px auto 90px;
+  padding: 0 24px;
+  text-align: left;
+}
+
+.product-video-frame {
+  width: calc((100% - 65px) * 0.575);
+  max-width: none;
+  margin: 0;
+  overflow: hidden;
+}
+
+.product-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .product-video-frame {
+    width: 100%;
+  }
 }

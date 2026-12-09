@@ -5,7 +5,7 @@
    INTRISICA ATELIER
    JAVASCRIPT PRINCIPAL
 
-   Responsável por:
+   Responsável por:Sevenpages
 
    1. Abertura da Ysa
    2. Barra de frete
@@ -433,59 +433,58 @@ searchForm?.addEventListener("submit", (event) => {
      8. CATÁLOGO — COLEÇÃO BODAS
   ======================================== */
 
-  const produtosIntrisica = [
-    {
-  nome: "Aliança",
-  categoria: "Blusas",
-  imagem: "bodas/alianca.capa.png",
-  preco: null
-},
-    {
-      nome: "Eterna",
-      categoria: "Blusas",
-      imagem:  "bodas/capaeterna.png",
-      preco: null
-    },
-    {
-      nome: "Laço",
-      categoria: "Blusas",
-      imagem: "bodas/blusinha laço.png",
-      preco: null
-    },
-    {
-      nome: "Constância",
-      categoria: "Blusas",
-      imagem: "bodas/constancia-capa.webp",
-      preco: null
-    },
-    {
-      nome: "Amada",
-      categoria: "Saias",
-      imagem: "bodas/capamada.png",
-      preco: null
-    },
-    
-      {
-  nome: "Plenitude",
-  categoria: "Saias",
-  imagem: "bodas/plenitude.webp",
-  preco: null
-},
-    {
-      nome: "Essência",
-      categoria: "Saias",
-      imagem: "bodas/essencia.lado - Copia.jpeg",
-      preco: null
-    }
-  ];
-
-
-  /* ========================================
-     9. FORMATAÇÃO DOS PREÇOS
-
-     Exemplo:
-     289.90 -> R$ 289,90
-  ======================================== */
+  
+const produtosIntrisica = [
+  {
+    nome: "Aliança",
+    categoria: "Blusas",
+    imagem: "bodas/alianca.capa.png",
+    precoOriginal: 195.00,
+    preco: 178.62
+  },
+  {
+    nome: "Eterna",
+    categoria: "Blusas",
+    imagem: "bodas/3banner(1).webp",
+    precoOriginal: 180.00,
+    preco: 147.90
+  },
+  {
+    nome: "Laço",
+    categoria: "Blusas",
+    imagem: "bodas/lacocapa.webp",
+    precoOriginal: 195.00,
+    preco: 170.91
+  },
+  {
+    nome: "Constância",
+    categoria: "Blusas",
+    imagem: "bodas/capaconstacia-otimizada.webp",
+    precoOriginal: 185.90,
+    preco: 178.57
+  },
+  {
+    nome: "Amada",
+    categoria: "Saias",
+    imagem: "bodas/capamada-otimizada.webp",
+    precoOriginal: 330.00,
+    preco: 273.99
+  },
+  {
+    nome: "Plenitude",
+    categoria: "Saias",
+    imagem: "bodas/plenitude.webp",
+    precoOriginal: 350.00,
+    preco: 280.97
+  },
+  {
+    nome: "Essência",
+    categoria: "Saias",
+    imagem: "bodas/essencia.lado - Copia.jpeg",
+    precoOriginal: 257.58,
+    preco: 254.20
+  }
+];
 
   const formatarPreco = (valor) => {
 
@@ -504,54 +503,84 @@ searchForm?.addEventListener("submit", (event) => {
      quando existe uma grade de produtos.
   ======================================== */
 
-  const productsGrid =
-    document.getElementById("productsGrid");
 
+const parametros = new URLSearchParams(window.location.search);
+const categoriaSelecionada = parametros.get("categoria");
 
-  if (productsGrid) {
+const produtosFiltrados = categoriaSelecionada
+  ? produtosIntrisica.filter(
+      (produto) =>
+        produto.categoria.toLowerCase() ===
+        categoriaSelecionada.toLowerCase()
+    )
+  : produtosIntrisica;
 
-    productsGrid.innerHTML = produtosIntrisica
-      .map((produto) => {
+ 
+const productsGrid =
+  document.getElementById("productsGrid");
 
-        return `
-          <article class="product-card ${produto.nome === "Amada" ? "product-card-amada" : ""}">
+if (productsGrid) {
 
-            <a
-              class="product-image-link"
-              href="produto.html?nome=${encodeURIComponent(produto.nome)}"
+productsGrid.innerHTML = produtosFiltrados
+    .map((produto) => {
+
+      const temPreco = typeof produto.preco === "number";
+
+      const temPromocao =
+        temPreco &&
+        typeof produto.precoOriginal === "number" &&
+        produto.precoOriginal > produto.preco;
+
+      return `
+        <article class="product-card ${produto.nome === "Amada" ? "product-card-amada" : ""}">
+
+          <a
+            class="product-image-link"
+            href="produto.html?nome=${encodeURIComponent(produto.nome)}"
+          >
+            <img
+              src="assets/images/${produto.imagem}"
+              alt="${produto.nome}"
+              loading="lazy"
             >
+          </a>
 
-              <img
-                src="assets/images/${produto.imagem}"
-                alt="${produto.nome}"
-                loading="lazy"
-              >
+          <div class="product-info">
 
-            </a>
+            <span class="product-category">
+              ${produto.categoria}
+            </span>
 
-            <div class="product-info">
+            <h3>${produto.nome}</h3>
 
-              <span class="product-category">
-                ${produto.categoria}
-              </span>
+            ${temPreco ? `
+              <div class="product-price-area">
 
-              <h3>
-                ${produto.nome}
-              </h3>
-            
-              ${produto.preco !== null ? `
-  <p class="product-price">
-    ${formatarPreco(produto.preco)}
-  </p>
-` : ""}
-            </div>
+                ${temPromocao ? `
+                  <span class="product-launch-label">
+                    PREÇO ESPECIAL DE LANÇAMENTO
+                  </span>
 
-          </article>
-        `;
+                  <p class="product-original-price">
+                    ${formatarPreco(produto.precoOriginal)}
+                  </p>
+                ` : ""}
 
-      })
-      .join("");
+                <p class="product-price">
+                  ${formatarPreco(produto.preco)}
+                </p>
 
-  }
+              </div>
+            ` : ""}
+
+          </div>
+
+        </article>
+      `;
+
+    })
+    .join("");
+
+}
 
 });

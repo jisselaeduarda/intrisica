@@ -66,11 +66,19 @@
 
         <h1>Carregando produto...</h1>
 
-        <p class="product-detail-price"></p>
-
+        <!-- DESCRIÇÃO -->
         <p class="product-description"></p>
 
-      
+        <!-- PREÇO ACIMA DOS TAMANHOS -->
+        <div class="product-price-area">
+  <span class="product-launch-label" hidden>
+    PREÇO ESPECIAL DE LANÇAMENTO
+  </span>
+
+  <p class="product-original-price" hidden></p>
+
+  <p class="product-detail-price"></p>
+</div>
 
         <!-- TAMANHOS -->
         <fieldset class="product-sizes">
@@ -99,84 +107,114 @@
           </div>
         </fieldset>
 
+        <!-- BOTÃO DE COMPRA -->
         <button
           class="product-add-button"
           id="addToBag"
           type="button"
         >
-          ADICIONAR À SACOLA
+          COMPRAR
         </button>
 
-      
-<p
-  class="product-feedback"
-  id="productFeedback"
-  role="status"
-  aria-live="polite"
-></p>
+        <p
+          class="product-feedback"
+          id="productFeedback"
+          role="status"
+          aria-live="polite"
+        ></p>
 
-<!-- ACESSAR SACOLA -->
-<a href="sacola.html" class="ver-sacola">
-  VER MINHA SACOLA →
-</a>
+        <!-- ACESSAR SACOLA -->
+        <a href="sacola.html" class="ver-sacola">
+          VER MINHA SACOLA →
+        </a>
 
-<!-- INFORMAÇÕES ADICIONAIS -->
+        <!-- INFORMAÇÕES ADICIONAIS -->
+        <div
+          class="product-extra product-extra-details"
+          id="productExtraDetails"
+          hidden
+        >
+          <h2>Detalhes da peça</h2>
+          <div id="productDetailsContent"></div>
+        </div>
 
-<div class="product-extra product-extra-details" id="productExtraDetails" hidden>
-  <h2>Detalhes da peça</h2>
+        <!-- GUIA DE MEDIDAS -->
+        <div class="product-extra">
+          <h2>Guia de medidas</h2>
 
-  <div id="productDetailsContent"></div>
-      <div class="product-extra">
- 
-<div class="product-extra">
-  <h2>Guia de medidas</h2>
+          <button
+            type="button"
+            class="size-chart-trigger"
+            id="openSizeChart"
+            aria-label="Ampliar tabela de medidas"
+          >
+            <img
+              src="assets/images/Tabela_de_Medidas_Intrisica.png"
+              alt="Tabela de medidas da Intrisica Atelier"
+              class="product-size-chart"
+              loading="lazy"
+            >
+            <span>Clique para ampliar</span>
+          </button>
+        </div>
 
-  <button
-    type="button"
-    class="size-chart-trigger"
-    id="openSizeChart"
-    aria-label="Ampliar tabela de medidas"
-  >
-    <img
-      src="assets/images/Tabela_de_Medidas_Intrisica.png"
-      alt="Tabela de medidas da Intrisica Atelier"
-      class="product-size-chart"
-      loading="lazy"
-    >
-    <span>Clique para ampliar</span>
-  </button>
-</div>
+        <!-- TABELA AMPLIADA -->
+        <dialog
+          class="size-chart-modal"
+          id="sizeChartModal"
+          aria-label="Tabela de medidas ampliada"
+        >
+          <button
+            type="button"
+            class="size-chart-close"
+            id="closeSizeChart"
+            aria-label="Fechar tabela de medidas"
+          >×</button>
 
-<!-- TABELA AMPLIADA -->
-<dialog class="size-chart-modal" id="sizeChartModal"
-        aria-label="Tabela de medidas ampliada">
-  <button
-    type="button"
-    class="size-chart-close"
-    id="closeSizeChart"
-    aria-label="Fechar tabela de medidas"
-  >×</button>
+          <img
+            src="assets/images/Tabela_de_Medidas_Intrisica.png"
+            alt="Tabela de medidas da Intrisica Atelier ampliada"
+          >
+        </dialog>
 
-  <img
-    src="assets/images/Tabela_de_Medidas_Intrisica.png"
-    alt="Tabela de medidas da Intrisica Atelier ampliada"
-  >
-</dialog>
-
-
+        <!-- CUIDADOS -->
         <div class="product-extra">
           <h2>Cuidados com a peça</h2>
           <p>
             Instruções de conservação conforme
             a etiqueta do fabricante.
-          </p>
-        </div>
+      
+      </div>
 
+    </section>
+
+    <!-- VÍDEO INDIVIDUAL DA PEÇA -->
+    <section
+      class="product-video-section"
+      id="productVideoSection"
+      hidden
+    >
+
+      <div class="product-video-heading">
+        <span>INTRISICA ATELIER</span>
+        <h2>A beleza está nos detalhes</h2>
+        <p>Conheça o movimento e os detalhes desta peça.</p>
+      </div>
+
+      <div class="product-video-frame">
+        <video
+          id="productVideo"
+          controls
+          muted
+          playsinline
+          preload="metadata"
+        ></video>
       </div>
 
     </section>
 
   </main>
+
 
   <footer class="product-footer">
     <p>© 2026 INTRISICA ATELIER</p>

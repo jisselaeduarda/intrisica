@@ -6,7 +6,8 @@ const catalogo = {
 "Aliança": {
   categoria: "Blusas",
   tipo: "blusas",
-  preco: null,
+  precoOriginal: 195.00,
+  preco: 178.62,
   
 descricao: `A elegância não precisa de excessos. Ela está na escolha de cada detalhe.
 
@@ -51,8 +52,8 @@ detalhes: [
 "Eterna": {
   categoria: "Blusas",
   tipo: "blusas",
-  preco: null,
-
+  precoOriginal: 180.00,
+  preco: 147.90,
   descricao: `A beleza de uma peça atemporal está na sua capacidade de permanecer elegante em qualquer ocasião.
 
 Existem peças que conquistam pela simplicidade, mas permanecem na memória pelos detalhes. A Blusa Eterna foi pensada para mulheres que valorizam a elegância natural, aliando sofisticação, conforto e versatilidade.
@@ -131,6 +132,7 @@ Elegância que revela propósito.`
     "bodas/eterna-frente.webp",
     "bodas/eterna-costas.webp",
     "bodas/eterna-manga.webp",
+    "bodas/capa.eterna.webp",
     "bodas/blusa-eterna-tecido.png"
   ]
 },
@@ -140,7 +142,8 @@ Elegância que revela propósito.`
 "Laço": {
   categoria: "Blusas",
   tipo: "blusas",
-  preco: null,
+  precoOriginal: 195.00,
+  preco: 170.91,
 
   descricao: `A elegância está nos detalhes. E a sua presença começa na escolha.
 
@@ -224,27 +227,76 @@ imagens: [
   "bodas/laco-manga1.webp",
   "bodas/detalhelaco.jpeg",
   "bodas/detalhelaco2.jpeg",
-  "bodas/blusa-laco-tecido.png"
+  "bodas/tecidolaco.webp"
 ]
 },
 
-  "Constância": {
-    categoria: "Blusas",
-    tipo: "blusas",
-    preco: null,
-    descricao: "",
-    imagens: [
-      "bodas/contaciamanga2.jpeg",
-      "bodas/constancia-manga.webp",
-      "bodas/blusa-constancia-tecido.png"
-    ]
-  },
+"Constância": {
+  categoria: "Blusas",
+  tipo: "blusas",
+  precoOriginal: 185.90,
+  preco: 178.57,
+
+  
+descricao: "Clássica em sua essência. Marcante em cada detalhe. A Blusa Constância une sofisticação, delicadeza e personalidade em Satin Louise, com acabamento acetinado, gola clássica e pregas delicadas nos ombros.",
+
+detalhes: `
+  <h3>CONSTÂNCIA | COLEÇÃO BODAS</h3>
+
+  <p>A Blusa Constância traduz a elegância atemporal em uma peça que une sofisticação, delicadeza e personalidade.</p>
+
+  <h4>01. COMPOSIÇÃO DO TECIDO</h4>
+  <p><strong>100% poliéster | Satin Louise</strong></p>
+  <p>Tecido de aparência acetinada, com boa resistência, secagem rápida e facilidade de conservação.</p>
+
+  <h4>02. QUALIDADE E CARACTERÍSTICAS</h4>
+  <p><strong>Acabamento:</strong> aparência acetinada e toque refinado.</p>
+  <p><strong>Resistência:</strong> durabilidade para o uso cotidiano.</p>
+  <p><strong>Praticidade:</strong> secagem rápida e menor tendência à formação de vincos.</p>
+  <p><strong>Conforto térmico:</strong> menor respirabilidade que fibras naturais, podendo reter calor em temperaturas elevadas.</p>
+
+  <h4>03. ACABAMENTOS E DETALHES ESPECIAIS</h4>
+  <ul>
+    <li><strong>Gola clássica:</strong> elegância atemporal.</li>
+    <li><strong>Pregas nos ombros:</strong> volume delicado e sofisticado.</li>
+    <li><strong>Fechamento frontal:</strong> botões que complementam o visual.</li>
+    <li><strong>Mangas longas:</strong> versatilidade para diferentes ocasiões.</li>
+    <li><strong>Punhos estruturados:</strong> acabamento refinado.</li>
+  </ul>
+
+  <h4>04. INDICAÇÃO CLIMÁTICA</h4>
+  <p>Indicada para outono, inverno, primavera e ambientes climatizados. Também pode ser utilizada em dias amenos de verão.</p>
+
+  <h4>05. COMO USAR</h4>
+  <p><strong>Elegância executiva:</strong> combine com saias de alfaiataria, calças retas e scarpin.</p>
+  <p><strong>Ocasiões especiais:</strong> aposte em saias midi, acessórios dourados e sapatos de salto.</p>
+  <p><strong>Composição contemporânea:</strong> harmonize com peças em bege, off-white, marrom ou cinza.</p>
+  <p><em>Dica de estilo:</em> utilize a blusa por dentro da saia ou da calça para valorizar a cintura.</p>
+
+  <h4>06. POR QUE ESCOLHER A CONSTÂNCIA?</h4>
+  <p>Porque a verdadeira elegância está nos detalhes. Uma escolha versátil e atemporal para mulheres que valorizam a feminilidade e a autenticidade.</p>
+
+  <p><strong>INTRISICA ATELIER</strong></p>
+  <p><em>Elegância que revela propósito.</em></p>
+`,
+
+
+  imagens: [
+    "bodas/contaciamanga2.jpeg",
+    "bodas/constancia-manga.webp",
+     "bodas/constacia.webp",
+     "bodas/blusa-constancia-tecido.png",
+   
+  ]
+},
 
  
 "Amada": {
   categoria: "Saias",
   tipo: "saias",
-  preco: null,
+precoOriginal: 330.00,
+preco: 273.99,
+
 
   descricao: `SAIA AMADA | MARROM
 
@@ -340,8 +392,8 @@ Elegância que revela propósito.`
   "bodas/amada.frente.jpeg",
   "bodas/amada.costas.jpeg",
   "bodas/amada.tecido.jpeg",
-  "bodas/amada.webp",
-  "bodas/saia-amada-tecido.png"
+  "bodas/.webp",
+  "bodas/tecidoamada.webp"
 ]
 },
 
@@ -350,7 +402,9 @@ Elegância que revela propósito.`
 "Plenitude": {
   categoria: "Saias",
   tipo: "saias",
-  preco: null,
+  precoOriginal: 350.00,
+  preco: 280.97,
+
 
   descricao: `SAIA PLENITUDE | OFF-WHITE
 
@@ -449,206 +503,583 @@ Elegância que revela propósito.`
 ]
 },
 
+"Essência": {
+  categoria: "Saias",
+  tipo: "saias",
+ precoOriginal: 257.58,
+ preco: 254.20,
 
-  "Essência": {
-    categoria: "Saias",
-    tipo: "saias",
-    preco: null,
-    descricao: "",
-   
-  
-imagens: [
-  "bodas/essencia.tecido.jpeg",
-  "bodas/essencia.lado.JPEG",
-  "bodas/essencia.costa.jpeg",
-  "bodas/saia-essencia-tecido.png"
 
-]
+  descricao: `Movimento, feminilidade e elegância em uma única peça.
+
+Existem peças que encantam pelo movimento e conquistam pelos detalhes. A Saia Essência foi pensada para mulheres que apreciam uma elegância feminina, com personalidade e sofisticação em cada composição.
+
+Sua modelagem apresenta cintura alta, comprimento midi e abertura gradual em direção à barra, criando um caimento amplo e um movimento delicado ao caminhar.
+
+O grande destaque está na aplicação lateral em camadas, com babados assimétricos que acrescentam volume e personalidade à peça.
+
+A cintura estruturada complementa o desenho da peça, proporcionando uma composição equilibrada entre feminilidade e elegância.
+
+Na tonalidade lilás, a Essência traz suavidade e personalidade ao guarda-roupa, permitindo produções delicadas e sofisticadas.`,
+
+  detalhes: [
+    {
+      titulo: "01. COMPOSIÇÃO DO TECIDO",
+      texto: `81% viscose | 19% poliamida
+
+Tecido Piquet — referência de cor Fig & Lotus.
+
+Sua composição reúne duas fibras com características complementares.
+
+Viscose (81%): contribui para o toque agradável, a absorção de umidade e as características de caimento do tecido.
+
+Poliamida (19%): acrescenta resistência, contribuindo para a durabilidade e a resistência à abrasão.
+
+A construção piquet é conhecida por sua textura característica, proporcionando uma superfície diferenciada em relação aos tecidos lisos convencionais.`
+    },
+
+    {
+      titulo: "02. QUALIDADE E CARACTERÍSTICAS",
+      texto: `Conhecer o tecido é entender o que torna a peça especial.
+
+Toque: a viscose é reconhecida pela maciez e pelo contato agradável com a pele.
+
+Absorção de umidade: a viscose apresenta boa capacidade de absorver umidade, contribuindo para o conforto durante o uso.
+
+Resistência: a poliamida contribui para a resistência ao desgaste e à abrasão.
+
+Textura: a construção piquet apresenta uma superfície com relevo característico, acrescentando identidade ao tecido.
+
+Caimento: a composição pode favorecer um caimento agradável, enquanto a construção da peça determina seu volume e movimento.
+
+Ponto de atenção: tecidos com viscose podem apresentar tendência a amassar e exigir cuidados específicos na lavagem e secagem. A poliamida contribui para a resistência, mas não elimina essa característica.`
+    },
+
+    {
+      titulo: "03. ACABAMENTOS E DETALHES ESPECIAIS",
+      texto: `A personalidade desta saia está na construção de sua modelagem.
+
+Cintura alta e estruturada: valoriza a região da cintura e permite composições elegantes com blusas por dentro da saia.
+
+Modelagem evasê: proporciona abertura gradual em direção à barra, criando uma silhueta feminina e movimento ao caminhar.
+
+Aplicação lateral em camadas: o detalhe de babados assimétricos acrescenta volume e movimento, tornando a peça visualmente marcante.
+
+Comprimento midi: uma escolha atemporal que combina feminilidade e sofisticação.`
+    },
+
+    {
+      titulo: "04. INDICAÇÃO CLIMÁTICA",
+      texto: `A composição com predominância de viscose é interessante para primavera e verão, além de temperaturas amenas.
+
+Também pode ser utilizada durante o outono, especialmente em ambientes de temperatura moderada.
+
+A viscose favorece a absorção de umidade, enquanto a poliamida contribui para a resistência do tecido.
+
+O conforto térmico também depende da gramatura e da construção do piquet. Em dias muito quentes, é importante considerar essas características.`
+    },
+
+    {
+      titulo: "05. COMO USAR",
+      texto: `Uma peça que permite criar composições delicadas e sofisticadas.
+
+Para o ambiente profissional: combine com blusas de alfaiataria em tons de off-white, branco ou bege.
+
+Para ocasiões especiais: aposte em blusas de tecidos fluidos e acessórios delicados.
+
+Para uma produção feminina: combine com camisas de tonalidades claras e sapatos de salto.
+
+Para um visual contemporâneo: experimente combinações com tons de marrom, chocolate, off-white e azul-marinho.
+
+Uma dica de estilo: escolha blusas mais ajustadas ou com pouco volume para equilibrar a amplitude da saia e valorizar sua aplicação lateral.`
+    },
+
+    {
+      titulo: "06. POR QUE ESCOLHER A ESSÊNCIA?",
+      texto: `Porque a elegância também está na maneira como uma peça se movimenta com você.
+
+A combinação da modelagem evasê, da aplicação lateral em camadas e da textura característica do piquet cria uma saia com personalidade própria.
+
+É uma escolha para mulheres que gostam de peças femininas, valorizam os detalhes e desejam ampliar as possibilidades de composição do guarda-roupa.
+
+UMA PEÇA QUE TRANSFORMA O MOVIMENTO EM ELEGÂNCIA.
+
+INTRISICA ATELIER
+Elegância que revela propósito.`
+    }
+  ],
+
+
+  imagens: [
+    "bodas/essencia.tecido.jpeg",
+    "bodas/essencia.lado.JPEG",
+    "bodas/essencia.costa.jpeg",
+    "bodas/saia-essencia-tecido.png"
+  ]
 }
 };
 
 
+/* VÍDEOS INDIVIDUAIS — COLEÇÃO BODAS */
+
+const videosDasPecas = {
+  "Aliança": "alianca.MP4",
+  "Eterna": "eterna.MP4",
+  "Constância": "constancia.MP4",
+  "Laço": "laço.MP4",
+  "Amada": "amada.MP4",
+  "Plenitude": "plenitude.MP4",
+  "Essência": "essencia.MP4"
+};
+
+Object.entries(videosDasPecas).forEach(([nome, arquivo]) => {
+  if (catalogo[nome]) {
+    catalogo[nome].video = `assets/images/videopecas/${arquivo}`;
+  }
+});
+
+Object.entries(videosDasPecas).forEach(([nome, arquivo]) => {
+  if (catalogo[nome]) {
+    catalogo[nome].video = `assets/images/videopecas/${arquivo}`;
+  }
+});
+
+
+/* ==========================================
+   INTRISICA ATELIER
+   EXIBIÇÃO DOS PRODUTOS
+========================================== */
+
+// IDENTIFICAR O PRODUTO PELA URL
+
 const parametros = new URLSearchParams(window.location.search);
+
 const nome = parametros.get("nome");
+
 const produto = catalogo[nome];
 
+// ELEMENTOS DA PÁGINA
+
 const imagemPrincipal = document.getElementById("mainProductImage");
+
 const miniaturas = document.getElementById("productThumbnails");
+
 const botaoSacola = document.getElementById("addToBag");
+
 const feedback = document.getElementById("productFeedback");
 
-if (!produto) {
-  document.querySelector(".product-layout").innerHTML =
-    "<p>Produto não encontrado. Volte às coleções.</p>";
-} else {
-  document.title = `${nome} | INTRISICA`;
+const elementoPreco = document.querySelector(".product-detail-price");
 
-  document.querySelector(".product-eyebrow").textContent =
-    `INTRISICA | ${produto.categoria.toUpperCase()}`;
+const elementoPrecoOriginal = document.querySelector(
+  ".product-original-price"
+);
 
-  document.querySelector(".product-details h1").textContent = nome;
+const etiquetaLancamento = document.querySelector(
+  ".product-launch-label"
+);
 
-  const elementoPreco = document.querySelector(".product-detail-price");
+// FORMATAR VALORES EM REAIS
 
-  elementoPreco.textContent = produto.preco === null
-    ? ""
-    : produto.preco.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-      });
-
-  botaoSacola.disabled = produto.preco === null;
-  botaoSacola.textContent = produto.preco === null
-    ? "AGUARDANDO PREÇO"
-    : "ADICIONAR À SACOLA";
-
-  document.querySelector(".product-description").textContent =
-    produto.descricao;
-    const detalhesContainer = document.getElementById("productDetailsContent");
-const detalhesSecao = document.getElementById("productExtraDetails");
-
-if (detalhesContainer && detalhesSecao) {
-  detalhesContainer.replaceChildren();
-
-  if (Array.isArray(produto.detalhes) && produto.detalhes.length > 0) {
-    produto.detalhes.forEach((detalhe) => {
-      const bloco = document.createElement("section");
-      bloco.className = "product-detail-section";
-
-      const titulo = document.createElement("h3");
-      titulo.textContent = detalhe.titulo;
-
-      const texto = document.createElement("p");
-      texto.textContent = detalhe.texto;
-
-      bloco.append(titulo, texto);
-      detalhesContainer.appendChild(bloco);
-    });
-
-    detalhesSecao.hidden = false;
-  }
-}
-
-  const breadcrumb = document.querySelector(".product-breadcrumb");
-
-  breadcrumb.innerHTML = `
-    <a href="index.html">Início</a>
-    <span>/</span>
-    <a href="categoria.html?tipo=${produto.tipo}">${produto.categoria}</a>
-    <span>/</span>
-    <span>${nome}</span>
-  `;
-
-  function trocarImagem(arquivo) {
-    imagemPrincipal.src = `assets/images/${arquivo}`;
-    imagemPrincipal.alt = `${nome} - ${arquivo}`;
-  }
-
-  // GALERIA VERTICAL — INTRISICA ATELIER
-
-  // Primeira fotografia
-  trocarImagem(produto.imagens[0]);
-
-  // Fotografias seguintes, sem repetir a primeira
-  miniaturas.innerHTML = produto.imagens
-    .slice(1)
-    .map((arquivo, indice) => `
-      <div class="product-gallery-photo">
-        <img
-          src="assets/images/${arquivo}"
-          alt="${nome} - fotografia ${indice + 2}"
-          loading="lazy"
-        >
-      </div>
-    `)
-    .join("");
- 
-  
-  /* SACOLA DE COMPRAS — INTRISICA */
-
-  botaoSacola.addEventListener("click", () => {
-    if (produto.preco === null) {
-      feedback.textContent = "Produto aguardando preço.";
-      return;
-    }
-
-    const tamanho = document.querySelector(
-      'input[name="size"]:checked'
-    );
-
-    if (!tamanho) {
-      feedback.textContent = "Selecione um tamanho para continuar.";
-      return;
-    }
-
-    let sacola;
-
-    try {
-      const dados = JSON.parse(
-        localStorage.getItem("intrisicaSacola") || "[]"
-      );
-
-      sacola = Array.isArray(dados) ? dados : [];
-    } catch {
-      sacola = [];
-    }
-
-    const itemExistente = sacola.find((item) =>
-      item.nome === nome &&
-      item.tamanho === tamanho.value
-    );
-
-    if (itemExistente) {
-      itemExistente.quantidade += 1;
-    } else {
-      sacola.push({
-        nome: nome,
-        tamanho: tamanho.value,
-        preco: produto.preco,
-        imagem: produto.imagens[0],
-        quantidade: 1
-      });
-    }
-
-    try {
-      localStorage.setItem(
-        "intrisicaSacola",
-        JSON.stringify(sacola)
-      );
-
-      feedback.textContent =
-        `${nome} adicionado à sacola com sucesso!`;
-
-      botaoSacola.textContent = "REDIRECIONANDO...";
-      botaoSacola.disabled = true;
-
-      window.location.href = "sacola.html";
-
-    } catch (erro) {
-      console.error("Erro ao salvar sacola:", erro);
-
-      feedback.textContent =
-        "Não foi possível salvar a sacola. Tente novamente.";
-    }
+function formatarPreco(valor) {
+  return Number(valor).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
   });
 }
 
-// AMPLIAR TABELA DE MEDIDAS
+// TROCAR IMAGEM PRINCIPAL
+
+function trocarImagem(arquivo) {
+  if (!imagemPrincipal || !arquivo) return;
+
+  imagemPrincipal.src = `assets/images/${arquivo}`;
+
+  imagemPrincipal.alt = `${nome} - INTRISICA ATELIER`;
+}
+
+// VERIFICAR SE O PRODUTO EXISTE
+
+if (!produto) {
+
+  const layout = document.querySelector(".product-layout");
+
+  if (layout) {
+    layout.innerHTML = `
+      <div class="product-not-found">
+        <h2>Produto não encontrado</h2>
+        <p>Não foi possível localizar esta peça.</p>
+        <a href="index.html">Voltar para a loja</a>
+      </div>
+    `;
+  }
+
+} else {
+
+/* ==========================================
+   VÍDEO INDIVIDUAL DA PEÇA
+========================================== */
+
+const secaoVideo = document.getElementById(
+  "productVideoSection"
+);
+
+const videoProduto = document.getElementById(
+  "productVideo"
+);
+
+if (secaoVideo && videoProduto && produto.video) {
+
+  videoProduto.src = produto.video;
+
+  videoProduto.muted = true;
+  videoProduto.loop = true;
+  videoProduto.playsInline = true;
+
+  videoProduto.setAttribute(
+    "aria-label",
+    `Vídeo da peça ${nome}`
+  );
+
+  secaoVideo.hidden = false;
+
+  videoProduto.addEventListener("error", () => {
+    secaoVideo.hidden = true;
+  });
+
+  videoProduto.load();
+
+}
+
+  /* ==========================================
+     NOME E DESCRIÇÃO
+  ========================================== */
+
+  document.title = `${nome} | INTRISICA ATELIER`;
+
+  const tituloProduto = document.querySelector(
+    ".product-details h1"
+  );
+
+  const descricaoProduto = document.querySelector(
+    ".product-description"
+  );
+
+  if (tituloProduto) {
+    tituloProduto.textContent = nome;
+  }
+if (descricaoProduto) {
+  if (nome === "Constância") {
+    descricaoProduto.innerHTML = produto.descricao || "";
+  } else {
+    descricaoProduto.textContent = produto.descricao || "";
+  }
+}
+
+  /* ==========================================
+     PREÇO ORIGINAL E PROMOCIONAL
+  ========================================== */
+
+  const temPreco =
+    typeof produto.preco === "number" &&
+    Number.isFinite(produto.preco);
+
+  const temPromocao =
+    temPreco &&
+    typeof produto.precoOriginal === "number" &&
+    Number.isFinite(produto.precoOriginal) &&
+    produto.precoOriginal > produto.preco;
+
+  // PREÇO ATUAL
+
+  if (elementoPreco) {
+    elementoPreco.textContent = temPreco
+      ? formatarPreco(produto.preco)
+      : "Preço em breve";
+  }
+
+  // PREÇO ORIGINAL RISCADO
+
+  if (elementoPrecoOriginal) {
+
+    elementoPrecoOriginal.textContent = temPromocao
+      ? formatarPreco(produto.precoOriginal)
+      : "";
+
+    elementoPrecoOriginal.hidden = !temPromocao;
+  }
+
+  // ETIQUETA DE LANÇAMENTO
+
+  if (etiquetaLancamento) {
+    etiquetaLancamento.hidden = !temPromocao;
+  }
+
+  /* ==========================================
+     BOTÃO DE COMPRA
+  ========================================== */
+
+  if (botaoSacola) {
+
+    botaoSacola.disabled = !temPreco;
+
+    botaoSacola.textContent = temPreco
+      ? "COMPRAR"
+      : "AGUARDANDO PREÇO";
+  }
+
+  /* ==========================================
+     GALERIA DE FOTOGRAFIAS
+  ========================================== */
+
+  const imagens = Array.isArray(produto.imagens)
+    ? produto.imagens
+    : [];
+
+  if (imagens.length > 0) {
+
+    // PRIMEIRA FOTOGRAFIA
+
+    trocarImagem(imagens[0]);
+
+    // FOTOGRAFIAS SEGUINTES
+
+    if (miniaturas) {
+
+      miniaturas.innerHTML = "";
+
+      imagens.slice(1).forEach((arquivo, indice) => {
+
+        const bloco = document.createElement("div");
+
+        bloco.className = "product-gallery-photo";
+
+        const imagem = document.createElement("img");
+
+        imagem.src = `assets/images/${arquivo}`;
+
+        imagem.alt = `${nome} - fotografia ${indice + 2}`;
+
+        imagem.loading = "lazy";
+
+        bloco.appendChild(imagem);
+
+        miniaturas.appendChild(bloco);
+      });
+    }
+  }
+
+  /* ==========================================
+     DETALHES DA PEÇA
+  ========================================== */
+
+  const secaoDetalhes = document.getElementById(
+    "productExtraDetails"
+  );
+
+  const conteudoDetalhes = document.getElementById(
+    "productDetailsContent"
+  );
+
+  if (secaoDetalhes && conteudoDetalhes) {
+
+    const detalhes = produto.detalhes;
+
+    conteudoDetalhes.innerHTML = "";
+
+    if (typeof detalhes === "string" && detalhes.trim()) {
+
+      conteudoDetalhes.innerHTML = detalhes;
+
+      secaoDetalhes.hidden = false;
+
+    } else if (Array.isArray(detalhes) && detalhes.length > 0) {
+
+      detalhes.forEach((detalhe) => {
+
+        const bloco = document.createElement("div");
+
+        bloco.className = "product-detail-block";
+
+        if (typeof detalhe === "string") {
+
+          const paragrafo = document.createElement("p");
+
+          paragrafo.textContent = detalhe;
+
+          bloco.appendChild(paragrafo);
+
+        } else if (detalhe && typeof detalhe === "object") {
+
+          if (detalhe.titulo) {
+
+            const titulo = document.createElement("h3");
+
+            titulo.textContent = detalhe.titulo;
+
+            bloco.appendChild(titulo);
+          }
+
+          if (detalhe.texto) {
+
+            const texto = document.createElement("p");
+
+            texto.textContent = detalhe.texto;
+
+            bloco.appendChild(texto);
+          }
+        }
+
+        conteudoDetalhes.appendChild(bloco);
+      });
+
+      secaoDetalhes.hidden = false;
+
+    } else {
+
+      secaoDetalhes.hidden = true;
+    }
+  }
+
+  /* ==========================================
+     SACOLA DE COMPRAS
+  ========================================== */
+
+  if (botaoSacola) {
+
+    botaoSacola.addEventListener("click", () => {
+
+      if (!temPreco) {
+
+        if (feedback) {
+          feedback.textContent = "Produto aguardando preço.";
+        }
+
+        return;
+      }
+
+      // VERIFICAR TAMANHO
+
+      const tamanho = document.querySelector(
+        'input[name="size"]:checked'
+      );
+
+      if (!tamanho) {
+
+        if (feedback) {
+          feedback.textContent =
+            "Selecione um tamanho para continuar.";
+        }
+
+        return;
+      }
+
+      // RECUPERAR SACOLA
+
+      let sacola = [];
+
+      try {
+
+        const dados = JSON.parse(
+          localStorage.getItem("intrisicaSacola") || "[]"
+        );
+
+        sacola = Array.isArray(dados) ? dados : [];
+
+      } catch (erro) {
+
+        console.error("Erro ao carregar sacola:", erro);
+
+        sacola = [];
+      }
+
+      // VERIFICAR ITEM EXISTENTE
+
+      const itemExistente = sacola.find((item) =>
+        item.nome === nome &&
+        item.tamanho === tamanho.value
+      );
+
+      if (itemExistente) {
+
+        itemExistente.quantidade =
+          (Number(itemExistente.quantidade) || 0) + 1;
+
+      } else {
+
+        sacola.push({
+          nome: nome,
+          tamanho: tamanho.value,
+          preco: produto.preco,
+          imagem: imagens[0] || "",
+          quantidade: 1
+        });
+      }
+
+      // SALVAR SACOLA
+
+      try {
+
+        localStorage.setItem(
+          "intrisicaSacola",
+          JSON.stringify(sacola)
+        );
+
+        if (feedback) {
+          feedback.textContent =
+            `${nome} adicionado à sacola com sucesso!`;
+        }
+
+        botaoSacola.textContent = "REDIRECIONANDO...";
+
+        botaoSacola.disabled = true;
+
+        window.location.href = "sacola.html";
+
+      } catch (erro) {
+
+        console.error("Erro ao salvar sacola:", erro);
+
+        if (feedback) {
+          feedback.textContent =
+            "Não foi possível salvar a sacola. Tente novamente.";
+        }
+      }
+    });
+  }
+}
+
+/* ==========================================
+   TABELA DE MEDIDAS
+========================================== */
 
 const openSizeChart = document.getElementById("openSizeChart");
+
 const closeSizeChart = document.getElementById("closeSizeChart");
+
 const sizeChartModal = document.getElementById("sizeChartModal");
 
 if (openSizeChart && closeSizeChart && sizeChartModal) {
+
+  // ABRIR TABELA
+
   openSizeChart.addEventListener("click", () => {
-    sizeChartModal.showModal();
+
+    if (typeof sizeChartModal.showModal === "function") {
+      sizeChartModal.showModal();
+    }
   });
 
+  // FECHAR TABELA
+
   closeSizeChart.addEventListener("click", () => {
+
     sizeChartModal.close();
   });
 
+  // FECHAR CLICANDO FORA
+
   sizeChartModal.addEventListener("click", (event) => {
+
     if (event.target === sizeChartModal) {
       sizeChartModal.close();
     }

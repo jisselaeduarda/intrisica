@@ -1,0 +1,198 @@
+
+/* LOOKS QUE INSPIRAM — INTRISICA ATELIER */
+
+.look-page {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.look-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: start;
+  margin: 35px 0 80px;
+}
+
+.look-gallery {
+  position: sticky;
+  top: 30px;
+}
+
+.look-gallery > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.look-details h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 500;
+  color: #183451;
+  line-height: 1.1;
+  margin: 12px 0 18px;
+}
+
+.look-details > p {
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #6B625E;
+}
+
+.look-details > h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: #7D3A26;
+  margin: 35px 0 18px;
+}
+
+.look-total {
+  background: #F8F2EB;
+  padding: 25px;
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.look-total > span {
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #7D3A26;
+}
+
+.look-total del {
+  color: #94847B;
+  font-size: 15px;
+}
+
+.look-total strong {
+  color: #7D3A26;
+  font-family: "Montserrat", sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.look-total p {
+  font-size: 11px;
+  color: #6B625E;
+}
+
+.look-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.look-item {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #E7D7C1;
+  background: #FFFDF9;
+}
+
+.look-item-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  margin-bottom: 15px;
+}
+
+.look-item h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  font-weight: 600;
+  color: #183451;
+  margin-bottom: 12px;
+}
+
+.look-item label {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.look-item select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #D8C6B6;
+  background: #FFFFFF;
+  color: #183451;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+}
+
+.look-item-link {
+  display: block;
+  margin-top: 16px;
+  color: #7D3A26;
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.look-details .product-add-button {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.look-details .product-add-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.look-notice {
+  margin-top: 12px;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .look-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin: 20px 0 50px;
+  }
+
+  .look-gallery {
+    position: static;
+  }
+
+  .look-gallery > img {
+    aspect-ratio: 3 / 4;
+    object-position: center top;
+  }
+
+  .look-details h1 {
+    font-size: 38px;
+  }
+
+  .look-items {
+    gap: 10px;
+  }
+
+  .look-item {
+    padding: 8px;
+  }
+
+  .look-item h3 {
+    font-size: 21px;
+  }
+
+  .look-item-link {
+    font-size: 9px;
+  }
+}
