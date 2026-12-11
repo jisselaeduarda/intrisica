@@ -132,7 +132,6 @@ Elegância que revela propósito.`
     "bodas/eterna-frente.webp",
     "bodas/eterna-costas.webp",
     "bodas/eterna-manga.webp",
-    "bodas/capa.eterna.webp",
     "bodas/blusa-eterna-tecido.png"
   ]
 },
