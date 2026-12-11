@@ -1,6 +1,6 @@
 
 /* ==========================================
-   INTRISICA — ANIMAÇÃO DAS PEÇAS
+   INTRINSICA — ANIMAÇÃO DAS PEÇAS
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {

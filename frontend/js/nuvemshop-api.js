@@ -1,7 +1,7 @@
 
 "use strict";
 
-/* INTRISICA — CATÁLOGO NUVEMSHOP */
+/* INTRINSICA — CATÁLOGO NUVEMSHOP */
 
 window.IntrisicaNuvemshop = (() => {
   const BASE_URL =

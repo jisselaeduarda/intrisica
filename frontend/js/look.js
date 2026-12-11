@@ -1,7 +1,7 @@
 
 "use strict";
 
-/* LOOKS QUE INSPIRAM — INTRISICA ATELIER */
+/* LOOKS QUE INSPIRAM — INTRINSICA ATELIER */
 
 const looks = {
   "laco-plenitude": {
@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  document.title = `${look.titulo} | INTRISICA ATELIER`;
+  document.title = `${look.titulo} | INTRINSICA ATELIER`;
   titulo.textContent = look.titulo;
 
   // IMAGEM PRINCIPAL

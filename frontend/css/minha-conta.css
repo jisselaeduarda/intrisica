@@ -1,4 +1,4 @@
-/* INTRISICA ATELIER — Minha Conta | estilo exclusivo */
+/* INTRINSICA ATELIER — Minha Conta | estilo exclusivo */
 body.account-luxury { margin:0; background:#f3e4d5; color:#6b3023; font-family:'DM Sans',sans-serif; }
 .account-luxury .account-topbar { min-height:82px; padding:14px clamp(22px,5vw,84px); display:flex; align-items:center; justify-content:space-between; gap:22px; background:#713422; border-bottom:2px solid #cfa66d; }
 .account-luxury .account-logo { display:flex; align-items:center; gap:13px; color:#f5dfb9; text-decoration:none; font-family:'Cormorant Garamond',serif; font-size:clamp(17px,2vw,26px); letter-spacing:3px; line-height:0.92; }
@@ -37,7 +37,7 @@ body.account-luxury { margin:0; background:#f3e4d5; color:#6b3023; font-family:'
 @media(prefers-reduced-motion:reduce) { .account-luxury .account-content { animation:none; } }
 
 /* ========================================
-   INTRISICA — MINHA CONTA
+   INTRINSICA — MINHA CONTA
    Ajustes finais de proporção e imagem
 ======================================== */
 
@@ -164,7 +164,7 @@ body.account-luxury { margin:0; background:#f3e4d5; color:#6b3023; font-family:'
 }
 
 /* =====================================
-   INTRISICA — REFINAMENTO DELICADO
+   INTRINSICA — REFINAMENTO DELICADO
 ===================================== */
 
 /* Cabeçalho mais leve */
@@ -283,7 +283,7 @@ body.account-luxury { margin:0; background:#f3e4d5; color:#6b3023; font-family:'
   box-shadow: none;
 }
 /* =========================================
-   INTRISICA — AJUSTES MOBILE
+   INTRINSICA — AJUSTES MOBILE
    ========================================= */
 
 @media (max-width: 650px) {
@@ -362,7 +362,7 @@ body.account-luxury { margin:0; background:#f3e4d5; color:#6b3023; font-family:'
   }
 }
 
-/* MENU HAMBÚRGUER — INTRISICA */
+/* MENU HAMBÚRGUER — INTRINSICA */
 
 .account-luxury .account-menu-toggle {
   display: none;
@@ -433,7 +433,7 @@ body.account-luxury { margin:0; background:#f3e4d5; color:#6b3023; font-family:'
   }
 }
 
-/* INTRISICA — FOTOGRAFIA MOBILE */
+/* INTRINSICA — FOTOGRAFIA MOBILE */
 
 @media (max-width: 650px) {
 

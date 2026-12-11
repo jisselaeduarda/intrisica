@@ -1,6 +1,6 @@
 
 /* ==========================================
-   INTRISICA ATELIER
+   INTRINSICA ATELIER
    COMPONENTES GERAIS DA LOJA
 
    Este arquivo controla:
@@ -1063,7 +1063,7 @@
 }
 
 /* ==========================================
-   CORREÇÃO DO RODAPÉ — INTRISICA ATELIER
+   CORREÇÃO DO RODAPÉ — INTRINSICA ATELIER
 ========================================== */
 
 body .site-footer {
@@ -1261,7 +1261,7 @@ body .site-footer .footer-bottom a {
 }
 
 /* ==========================================
-   INTRISICA — REVELAÇÃO DO CATÁLOGO
+   INTRINSICA — REVELAÇÃO DO CATÁLOGO
 ========================================== */
 
 #productsGrid > * {
@@ -1302,7 +1302,7 @@ body .site-footer .footer-bottom a {
 }
 
 /* ========================================
-   PESQUISA DE PRODUTOS — INTRISICA
+   PESQUISA DE PRODUTOS — INTRINSICA
 ======================================== */
 
 /* Esconde produtos que não correspondem */
@@ -1451,7 +1451,7 @@ body .site-footer .footer-bottom a {
   }
 }
 
-/* WHATSAPP FLUTUANTE — INTRISICA */
+/* WHATSAPP FLUTUANTE — INTRINSICA */
 
 .whatsapp-widget {
   position: fixed;

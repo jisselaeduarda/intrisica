@@ -1,7 +1,7 @@
 
 "use strict";
 
-// INTRISICA ATELIER — AUTENTICAÇÃO DO CABEÇALHO
+// INTRINSICA ATELIER — AUTENTICAÇÃO DO CABEÇALHO
 
 document.addEventListener("DOMContentLoaded", async () => {
   const linkConta = document.getElementById("linkMinhaConta");

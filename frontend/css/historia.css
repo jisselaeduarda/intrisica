@@ -1,4 +1,4 @@
-/* INTRISICA — HISTÓRIA DA YSA (página inicial) */
+/* INTRINSICA — HISTÓRIA DA YSA (página inicial) */
 /* O conteúdo fica visível mesmo se o JavaScript não carregar. */
 .story-section { background:#E7D7C1; padding:clamp(65px,8vw,110px) 6%; overflow:hidden; }
 .story-section .story-layout { max-width:1180px; margin:0 auto; display:grid; grid-template-columns:minmax(0,390px) minmax(0,1fr); align-items:center; gap:clamp(30px,6vw,80px); }
@@ -29,7 +29,7 @@
   .story-section .story-fade { transition:opacity .65s ease,transform .65s ease; transition-delay:var(--fade-delay,0ms); }
 }
 
-/* CURADORIA — INTRISICA ATELIER */
+/* CURADORIA — INTRINSICA ATELIER */
 
 .curation-section {
   position: relative;

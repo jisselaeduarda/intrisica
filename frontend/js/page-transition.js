@@ -1,6 +1,6 @@
 
 /* ==========================================
-   INTRISICA — TRANSIÇÃO ENTRE PÁGINAS
+   INTRINSICA — TRANSIÇÃO ENTRE PÁGINAS
    Somente ao clicar em links internos
 ========================================== */
 

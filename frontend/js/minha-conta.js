@@ -1,7 +1,7 @@
 
 "use strict";
 
-/* INTRISICA ATELIER — MINHA CONTA */
+/* INTRINSICA ATELIER — MINHA CONTA */
 
 document.addEventListener("DOMContentLoaded", async () => {
   const boasVindas = document.getElementById("boasVindas");

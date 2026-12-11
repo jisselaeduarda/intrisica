@@ -2,7 +2,7 @@
 "use strict";
 
 /* ==========================================
-   INTRISICA ATELIER
+   INTRINSICA ATELIER
    CARROSSEL EDITORIAL
 
    Funcionalidades:

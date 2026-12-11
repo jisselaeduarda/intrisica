@@ -21,7 +21,7 @@ const grid = document.getElementById("categoryGrid");
 if (categoria) {
   titulo.textContent = categoria.titulo;
   descricao.textContent = categoria.descricao;
-  document.title = `${categoria.titulo} | INTRISICA`;
+  document.title = `${categoria.titulo} | INTRINSICA`;
 
  
 

@@ -1,5 +1,5 @@
 
-/* INTRISICA | PÁGINAS DE PRODUTOS */
+/* INTRINSICA | PÁGINAS DE PRODUTOS */
 
 const catalogo = {
   
@@ -36,7 +36,7 @@ detalhes: [
   },
   {
     titulo: "Por que escolher a Blusa Aliança?",
-    texto: "Sua tonalidade versátil, os detalhes dourados e a construção feminina permitem diferentes combinações. Uma peça para vestir com confiança, expressar personalidade e fazer da elegância parte da rotina.\n\nINTRISICA ATELIER — Elegância que revela propósito."
+    texto: "Sua tonalidade versátil, os detalhes dourados e a construção feminina permitem diferentes combinações. Uma peça para vestir com confiança, expressar personalidade e fazer da elegância parte da rotina.\n\nINTRINSICA ATELIER — Elegância que revela propósito."
   }
 ],
 
@@ -123,7 +123,7 @@ Sua tonalidade neutra, o acabamento diferenciado no decote e a composição de v
 
 Uma peça para acompanhar diferentes momentos, criar novas combinações e permanecer presente no seu guarda-roupa muito além de uma estação.
 
-INTRISICA ATELIER
+INTRINSICA ATELIER
 Elegância que revela propósito.`
     }
   ],
@@ -218,7 +218,7 @@ Ideal para reuniões, compromissos profissionais, encontros e ocasiões especiai
       titulo: "Uma peça, diferentes composições",
       texto: `A mesma elegância em cada ocasião.
 
-INTRISICA ATELIER
+INTRINSICA ATELIER
 Elegância que revela propósito.`
     }
   ],
@@ -276,7 +276,7 @@ detalhes: `
   <h4>06. POR QUE ESCOLHER A CONSTÂNCIA?</h4>
   <p>Porque a verdadeira elegância está nos detalhes. Uma escolha versátil e atemporal para mulheres que valorizam a feminilidade e a autenticidade.</p>
 
-  <p><strong>INTRISICA ATELIER</strong></p>
+  <p><strong>INTRINSICA ATELIER</strong></p>
   <p><em>Elegância que revela propósito.</em></p>
 `,
 
@@ -381,7 +381,7 @@ A sobreposição assimétrica, o detalhe dourado, a tonalidade marrom e a compos
 
 Uma peça para acompanhar sua rotina profissional, seus encontros e ocasiões em que você deseja se apresentar com elegância.
 
-INTRISICA ATELIER
+INTRINSICA ATELIER
 
 Elegância que revela propósito.`
     }
@@ -489,7 +489,7 @@ A sobreposição assimétrica, o detalhe dourado na cintura, o forro interno e a
 
 Uma escolha para acompanhar compromissos profissionais, encontros e ocasiões em que sua presença merece ser lembrada.
 
-INTRISICA ATELIER
+INTRINSICA ATELIER
 
 Elegância que revela propósito.`
     }
@@ -604,7 +604,7 @@ A combinação da modelagem evasê, da aplicação lateral em camadas e da textu
 
 UMA PEÇA QUE TRANSFORMA O MOVIMENTO EM ELEGÂNCIA.
 
-INTRISICA ATELIER
+INTRINSICA ATELIER
 Elegância que revela propósito.`
     }
   ],
@@ -646,7 +646,7 @@ Object.entries(videosDasPecas).forEach(([nome, arquivo]) => {
 
 
 /* ==========================================
-   INTRISICA ATELIER
+   INTRINSICA ATELIER
    EXIBIÇÃO DOS PRODUTOS
 ========================================== */
 
@@ -707,7 +707,7 @@ function trocarImagem(arquivo) {
 
   imagemPrincipal.src = `assets/images/${arquivo}`;
 
-  imagemPrincipal.alt = `${nome} - INTRISICA ATELIER`;
+  imagemPrincipal.alt = `${nome} - INTRINSICA ATELIER`;
 }
 
 // VERIFICAR SE O PRODUTO EXISTE
@@ -767,7 +767,7 @@ if (secaoVideo && videoProduto && produto.video) {
      NOME E DESCRIÇÃO
   ========================================== */
 
-  document.title = `${nome} | INTRISICA ATELIER`;
+  document.title = `${nome} | INTRINSICA ATELIER`;
 
   const tituloProduto = document.querySelector(
     ".product-details h1"

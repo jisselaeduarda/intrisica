@@ -2,7 +2,7 @@
 "use strict";
 
 /* ==========================================
-   INTRISICA ATELIER
+   INTRINSICA ATELIER
    JAVASCRIPT PRINCIPAL
 
    Responsável por:Sevenpages
@@ -516,7 +516,7 @@ const produtosFiltrados = categoriaSelecionada
 
 const productsGrid = document.getElementById("productsGrid");
 
-// Mantém a aparência original dos cards da Intrisica.
+// Mantém a aparência original dos cards da Intrinsica.
 function exibirProdutos() {
   if (!productsGrid) return;
 
@@ -637,7 +637,7 @@ async function carregarPrecosNuvemshop() {
 
     exibirProdutos();
 
-    console.log("Preços da Intrisica atualizados pela Nuvemshop.");
+    console.log("Preços da Intrinsica atualizados pela Nuvemshop.");
 
   } catch (erro) {
     console.error("Erro ao carregar preços da Nuvemshop:", erro);

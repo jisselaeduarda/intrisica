@@ -1,7 +1,7 @@
 
 "use strict";
 
-/* INTRISICA ATELIER — SACOLA DE COMPRAS */
+/* INTRINSICA ATELIER — SACOLA DE COMPRAS */
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("sacolaItens");
