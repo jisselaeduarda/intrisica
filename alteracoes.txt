@@ -1,0 +1,783 @@
+diff --git a/frontend/css/historia.css b/frontend/css/historia.css
+index da672f7..4e164b2 100644
+--- a/frontend/css/historia.css
++++ b/frontend/css/historia.css
+@@ -4,8 +4,14 @@
+ .story-section .story-layout { max-width:1180px; margin:0 auto; display:grid; grid-template-columns:minmax(0,390px) minmax(0,1fr); align-items:center; gap:clamp(30px,6vw,80px); }
+ .story-section .story-portrait { width:100%; max-width:390px; min-width:0; margin:0 auto; }
+ .story-section .story-arch { width:100%; height:500px; overflow:hidden; border-radius:200px 200px 12px 12px; background:#cbb39f; }
+-.story-section .story-arch img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 24%; }
+-.story-section .story-photo-caption { display:block; margin-top:18px; text-align:center; font:500 11px/1.5 Montserrat,sans-serif; letter-spacing:.2em; color:#7D3A26; }
++.story-section .story-arch video {
++  display: block;
++  width: 100%;
++  height: 100%;
++  object-fit: cover;
++  object-position: center;
++  background: #183451;
++}.story-section .story-photo-caption { display:block; margin-top:18px; text-align:center; font:500 11px/1.5 Montserrat,sans-serif; letter-spacing:.2em; color:#7D3A26; }
+ .story-section .story-copy { min-width:0; max-width:620px; }
+ .story-section .story-kicker,.curation-section .story-kicker { display:block; margin-bottom:18px; color:#7D3A26; font:600 11px/1.5 Montserrat,sans-serif; letter-spacing:.2em; }
+ .story-section .story-copy h2,.curation-inner h2 { font:500 clamp(35px,4vw,60px)/1.1 'Cormorant Garamond',serif; color:#7D3A26; margin:0 0 26px; }
+diff --git a/frontend/css/intro.css b/frontend/css/intro.css
+index 7ddff1d..5121ebf 100644
+--- a/frontend/css/intro.css
++++ b/frontend/css/intro.css
+@@ -1,25 +1,40 @@
+ 
+ /* ==========================================
+-   INTRISICA ATELIER — ABERTURA
+-   Paleta oficial da marca
++   INTRISICA ATELIER — TELA DE ABERTURA
++   Desktop e mobile
+ ========================================== */
+ 
++/* 1. BLOQUEIO DA ROLAGEM */
++
+ body.intro-active {
+   overflow: hidden;
+ }
+ 
++/* 2. ESTRUTURA PRINCIPAL */
++
+ .intro-screen {
+   position: fixed;
+   inset: 0;
+   z-index: 9999;
++
+   display: grid;
+   grid-template-columns: 48% 52%;
+-  min-height: 100vh;
+-  min-height: 100dvh;
+-  background: var(--beige);
++
++  width: 100%;
++  height: 100vh;
++  height: 100dvh;
++
++  background: var(--terracotta);
+   overflow: hidden;
+-  transition: opacity 0.8s ease, visibility 0.8s ease;
++
++  transition:
++    opacity 0.8s ease,
++    visibility 0.8s ease;
+ }
++html.intro-ja-visitada .intro-screen {
++  display: none;
++}
++/* Saída da abertura */
+ 
+ .intro-screen.intro-exiting {
+   opacity: 0;
+@@ -27,141 +42,209 @@ body.intro-active {
+   pointer-events: none;
+ }
+ 
+-/* FOTO ORIGINAL DA YSA */
++/* ==========================================
++   3. FOTOGRAFIA DA YSA — DESKTOP
++========================================== */
+ 
+ .intro-photo {
+   position: relative;
++  min-width: 0;
++  min-height: 0;
+   overflow: hidden;
+   background: var(--terracotta);
+ }
+ 
+ .intro-photo img {
++  display: block;
+   width: 100%;
+   height: 100%;
+-  display: block;
+   object-fit: cover;
+-  object-position: center top;
++  object-position: center 50%;
++
+   animation: introPhoto 1.6s ease both;
+ }
+ 
+-/* ÁREA DE CONTEÚDO */
++/* ==========================================
++   4. ÁREA DE CONTEÚDO
++========================================== */
+ 
+ .intro-content {
+   position: relative;
+   isolation: isolate;
++
+   display: flex;
+   flex-direction: column;
+-  justify-content: center;
+   align-items: center;
+-  padding: 65px 8%;
++  justify-content: center;
++
++  min-width: 0;
++  min-height: 0;
++  padding: 40px 8%;
++
+   text-align: center;
+-  background: var(--beige);
+-  color: var(--navy);
+-}
++  background: var(--terracotta);
++  color: var(--beige);
+ 
+-/* CURVAS DECORATIVAS */
+-
+-.intro-content::before {
+-  content: "";
+-  position: absolute;
+-  z-index: -1;
+-  width: 65%;
+-  aspect-ratio: 1;
+-  top: -35%;
+-  right: -25%;
+-  border: 1px solid var(--blue-soft);
+-  border-radius: 50%;
+-  opacity: 0.65;
++  overflow: hidden;
+ }
+ 
+-.intro-content::after {
+-  content: "";
+-  position: absolute;
+-  z-index: -1;
+-  width: 75%;
+-  aspect-ratio: 1;
+-  bottom: -50%;
+-  left: -35%;
+-  border: 1px solid var(--terracotta);
+-  border-radius: 50%;
+-  opacity: 0.35;
+-}
+ 
+-.intro-brand {
+-  font-family: var(--font-heading);
+-  font-size: clamp(25px, 3vw, 43px);
+-  letter-spacing: 0.15em;
+-  color: var(--terracotta);
++/* ==========================================
++   6. IDENTIDADE VISUAL
++========================================== */
++
++.intro-brand.intro-brand-identity {
++  display: flex;
++  flex-direction: column;
++  align-items: center;
++  justify-content: center;
++
++  gap: 5px;
++  width: 100%;
++  margin: 0 auto 14px;
++
++  letter-spacing: normal;
+   animation: introFade 1s ease both;
+ }
+ 
+-.intro-collection {
+-  margin: 18px 0 38px;
+-  font-family: var(--font-heading);
+-  font-size: clamp(22px, 2.5vw, 35px);
+-  font-style: italic;
+-  color: var(--terracotta);
+-  animation: introFade 1.2s ease 0.3s both;
++/* Monograma superior */
++
++.intro-brand-identity .intro-top-logo {
++  display: block;
++  width: 68px;
++  height: 68px;
++
++  object-fit: contain;
++  flex-shrink: 0;
++}
++
++/* Nome cursivo */
++
++.intro-brand-identity .intro-brand-script {
++  display: block;
++
++  font-family: "Pinyon Script", cursive;
++  font-size: clamp(32px, 3.5vw, 44px);
++  font-weight: 400;
++  line-height: 1.15;
++
++  color: var(--beige);
+ }
+ 
++/* ==========================================
++   7. BOAS-VINDAS E COLEÇÃO
++========================================== */
++
+ .intro-welcome {
+-  min-height: 2.5em;
+-  margin: 0 0 25px;
+-  font-family: var(--font-heading);
++  min-height: 2.2em;
++  margin: 0 0 12px;
++
++  font-family: "Cormorant Garamond", serif;
+   font-size: clamp(36px, 4vw, 65px);
+   font-weight: 500;
+   line-height: 1.1;
+-  color: var(--navy);
++
++  color: var(--beige);
++}
++
++.intro-collection {
++  margin: 0 0 22px;
++
++  font-family: "Cormorant Garamond", serif;
++  font-size: clamp(22px, 2.5vw, 35px);
++  font-style: italic;
++
++  color: var(--beige);
++  animation: introFade 1.2s ease 0.3s both;
+ }
+ 
+-/* MONOGRAMA COMO BOTÃO */
++/* ==========================================
++   8. BOTÃO ENTRAR NO ATELIER
++========================================== */
+ 
+-.intro-enter {
++.intro-content .intro-enter.intro-enter-text {
+   display: flex;
+-  justify-content: center;
+   align-items: center;
+-  width: 150px;
+-  height: 150px;
+-  padding: 12px;
+-  border: 1px solid transparent;
+-  border-radius: 50%;
+-  background: transparent;
+-  transition: transform 0.4s ease, border-color 0.4s ease;
++  justify-content: center;
++
++  width: auto;
++  min-width: 200px;
++  min-height: 46px;
++
++  margin: 0 auto;
++  padding: 12px 24px;
++
++  border: 1px solid var(--beige);
++  border-radius: 999px;
++
++  background: var(--beige);
++  color: var(--terracotta);
++
++  font-family: "Montserrat", sans-serif;
++  font-size: 10px;
++  font-weight: 500;
++  letter-spacing: 0.17em;
++
++  cursor: pointer;
++
++  transition:
++    background 0.4s ease,
++    color 0.4s ease,
++    transform 0.4s ease;
++
+   animation: introFade 1.2s ease 0.7s both;
+ }
+ 
+-.intro-enter:hover {
+-  transform: scale(1.07);
+-  border-color: var(--blue-soft);
++.intro-content .intro-enter.intro-enter-text:hover {
++  background: transparent;
++  color: var(--beige);
++  transform: scale(1.04);
+ }
+ 
+ .intro-enter:focus-visible {
+-  outline: 2px solid var(--navy);
++  outline: 2px solid var(--beige);
+   outline-offset: 5px;
+ }
+ 
+-.intro-monogram {
+-  display: block;
+-  width: 100%;
+-  height: 100%;
+-  object-fit: contain;
++/* ==========================================
++   9. TEXTOS INFERIORES
++========================================== */
++
++.intro-description {
++  max-width: 390px;
++  margin: 12px auto 0;
++
++  font-family: "Montserrat", sans-serif;
++  font-size: 12px;
++  font-weight: 300;
++  line-height: 1.9;
++  letter-spacing: 0.025em;
++
++  text-align: center;
++  color: var(--beige);
+ }
+ 
+ .intro-tagline {
+   margin: 22px 0 0;
++
++  font-family: "Montserrat", sans-serif;
+   font-size: 11px;
+   letter-spacing: 0.15em;
+-  color: var(--terracotta);
++
++  color: var(--beige);
+   animation: introFade 1.2s ease 1s both;
+ }
+ 
+-/* ANIMAÇÕES */
++/* ==========================================
++   10. ANIMAÇÕES
++========================================== */
+ 
+ @keyframes introFade {
+   from {
+     opacity: 0;
+     transform: translateY(16px);
+   }
++
+   to {
+     opacity: 1;
+     transform: translateY(0);
+@@ -170,281 +253,122 @@ body.intro-active {
+ 
+ @keyframes introPhoto {
+   from {
+-    opacity: 0.5;
++    opacity: 1;
+     transform: scale(1.06);
+   }
++
+   to {
+     opacity: 1;
+     transform: scale(1);
+   }
+ }
+ 
+-/* VERSÃO MOBILE */
++/* ==========================================
++   11. VERSÃO MOBILE
++   Não altera o desktop
++========================================== */
+ 
+ @media (max-width: 768px) {
++
++  /* Abertura em duas áreas verticais */
++
+   .intro-screen {
+     grid-template-columns: 1fr;
+-    grid-template-rows: 40dvh minmax(0, 1fr);
++    grid-template-rows: 32dvh minmax(0, 1fr);
+     overflow-y: auto;
+   }
+ 
++  /* Fotografia */
++
++  .intro-photo {
++    height: 32dvh;
++    min-height: 0;
++    overflow: hidden;
++  }
++
+   .intro-photo img {
+-    object-position: center 25%;
++    width: 100%;
++    height: 100%;
++
++    object-fit: cover;
++    object-position: center 50%;
+   }
+ 
++  /* Conteúdo */
++
+   .intro-content {
+-    min-height: 60dvh;
++    min-height: 68dvh;
+     padding: 25px 22px 35px;
++    overflow: visible;
+   }
+ 
+-  .intro-brand {
+-    font-size: clamp(23px, 6vw, 32px);
++  /* Monograma */
++
++  .intro-brand-identity .intro-top-logo {
++    width: 52px;
++    height: 52px;
+   }
+ 
+-  .intro-collection {
+-    margin: 8px 0 18px;
+-    font-size: 25px;
++  /* Nome da marca */
++
++  .intro-brand-identity .intro-brand-script {
++    font-size: 32px;
+   }
+ 
++  /* Boas-vindas */
++
+   .intro-welcome {
+     min-height: 2.2em;
+     margin-bottom: 10px;
+-    font-size: clamp(32px, 8vw, 46px);
+-  }
+ 
+-  .intro-enter {
+-    width: 105px;
+-    height: 105px;
++    font-size: clamp(32px, 8vw, 46px);
+   }
+ 
+-  .intro-tagline {
+-    margin-top: 12px;
+-    font-size: 10px;
+-  }
+-}
++  /* Coleção */
+ 
+-@media (prefers-reduced-motion: reduce) {
+-  .intro-screen,
+-  .intro-photo img,
+-  .intro-brand,
+-  .intro-collection,
+-  .intro-enter,
+-  .intro-tagline {
+-    animation: none;
+-    transition: none;
++  .intro-collection {
++    margin-bottom: 16px;
++    font-size: 25px;
+   }
+-}
+-
+-/* AJUSTES VISUAIS — ABERTURA INTRISICA */
+-
+-.intro-screen {
+-  background: var(--terracotta);
+-}
+-
+-.intro-content {
+-  background: var(--terracotta);
+-  color: var(--beige);
+-}
+-
+-.intro-brand,
+-.intro-collection,
+-.intro-welcome,
+-.intro-tagline {
+-  color: var(--beige);
+-}
+-
+-.intro-content::before {
+-  border-color: var(--blue-soft);
+-}
+-
+-.intro-content::after {
+-  border-color: var(--beige);
+-}
+-
+-.intro-enter {
+-  width: 145px;
+-  height: 145px;
+-  flex-shrink: 0;
+-  border-color: transparent;
+-}
+-
+-.intro-enter:hover {
+-  border-color: var(--beige);
+-}
+-
+-.intro-monogram {
+-  width: 100%;
+-  height: 100%;
+-  object-fit: contain;
+-}
+-
+-/* TEXTO ABAIXO DA LOGO */
+ 
+-.intro-description {
+-  max-width: 390px;
+-  margin: 12px auto 0;
+-  color: var(--beige);
+-  font-family: "Montserrat", sans-serif;
+-  font-size: 12px;
+-  font-weight: 300;
+-  line-height: 1.9;
+-  letter-spacing: 0.025em;
+-  text-align: center;
+-}
++  /* Botão */
+ 
+-@media (max-width: 768px) {
+-  .intro-enter {
+-    width: 110px;
+-    height: 110px;
++  .intro-content .intro-enter.intro-enter-text {
++    min-width: 190px;
++    min-height: 46px;
++    padding: 12px 18px;
+   }
+ 
++  /* Descrição */
++
+   .intro-description {
+     max-width: 310px;
+     font-size: 11px;
+     line-height: 1.7;
+   }
+-}
+-/* TÍTULO PRINCIPAL — INTRISICA */
+ 
+-.intro-brand {
+-  font-family: "Cormorant Garamond", serif;
+-  font-size: clamp(30px, 3.2vw, 46px);
+-  font-weight: 500;
+-  letter-spacing: 0.12em;
+-  line-height: 1.1;
+-  color: var(--beige);
+-}
++  /* Frase final */
+ 
+-@media (max-width: 768px) {
+-  .intro-brand {
+-    font-size: 34px;
+-    letter-spacing: 0.09em;
++  .intro-tagline {
++    margin-top: 12px;
++    font-size: 10px;
+   }
+ }
+ 
+ /* ==========================================
+-   CORREÇÃO MOBILE — FOTO DA YSA
+-   Preserva o layout desktop
++   12. ACESSIBILIDADE
++   Reduz animações quando solicitado
+ ========================================== */
+ 
+-@media (max-width: 768px) {
+-  .intro-screen {
+-    grid-template-rows: 40dvh minmax(0, 1fr);
+-  }
+-
+-  .intro-photo {
+-    height: 40dvh;
+-    min-height: 0;
+-    overflow: hidden;
+-  }
++@media (prefers-reduced-motion: reduce) {
+ 
+-  .intro-photo img {
+-    width: 100%;
+-    height: 100%;
+-    object-fit: cover;
+-    object-position: center 25%;
++  .intro-screen,
++  .intro-photo img,
++  .intro-brand,
++  .intro-collection,
++  .intro-enter,
++  .intro-tagline {
++    animation: none;
++    transition: none;
+   }
+ }
+-
+-/* ==========================================
+-   INTRISICA — NOVA ENTRADA DO ATELIER
+-========================================== */
+-
+-/* Identidade visual superior */
+-.intro-brand.intro-brand-identity {
+-  display: flex;
+-  flex-direction: column;
+-  align-items: center;
+-  justify-content: center;
+-  gap: 5px;
+-  width: 100%;
+-  max-width: 100%;
+-  margin: 0 auto 14px;
+-  letter-spacing: normal;
+-}
+-
+-/* Monograma original */
+-.intro-brand-identity .intro-top-logo {
+-  display: block;
+-  width: 68px;
+-  height: 68px;
+-  max-width: 100%;
+-  object-fit: contain;
+-  flex: 0 0 auto;
+-}
+-
+-/* Nome em letra cursiva */
+-.intro-brand-identity .intro-brand-script {
+-  display: block;
+-  font-family: "Pinyon Script", cursive;
+-  font-size: clamp(32px, 3.5vw, 44px);
+-  font-weight: 400;
+-  line-height: 1.15;
+-  letter-spacing: 0;
+-  text-transform: none;
+-  color: var(--beige);
+-}
+-
+-/* Boas-vindas */
+-.intro-content .intro-welcome {
+-  margin-bottom: 12px;
+-}
+-
+-/* Coleção abaixo das boas-vindas */
+-.intro-content .intro-collection {
+-  margin: 0 0 22px;
+-}
+-
+-/* Botão de entrada */
+-.intro-content .intro-enter.intro-enter-text {
+-  display: flex;
+-  align-items: center;
+-  justify-content: center;
+-  width: auto;
+-  min-width: 200px;
+-  height: auto;
+-  min-height: 46px;
+-  padding: 12px 24px;
+-  margin: 0 auto;
+-
+-  background: var(--beige);
+-  border: 1px solid var(--beige);
+-  border-radius: 999px;
+-
+-  color: var(--terracotta);
+-  font-family: "Montserrat", sans-serif;
+-  font-size: 10px;
+-  font-weight: 500;
+-  letter-spacing: 0.17em;
+-  line-height: 1.4;
+-
+-  cursor: pointer;
+-}
+-
+-.intro-content .intro-enter.intro-enter-text:hover {
+-  background: transparent;
+-  color: var(--beige);
+-  border-color: var(--beige);
+-}
+-
+-/* Versão celular */
+-@media (max-width: 768px) {
+-  .intro-brand-identity .intro-top-logo {
+-    width: 52px;
+-    height: 52px;
+-  }
+-
+-  .intro-brand-identity .intro-brand-script {
+-    font-size: 32px;
+-  }
+-
+-  .intro-content .intro-collection {
+-    margin-bottom: 16px;
+-  }
+-
+-  .intro-content .intro-enter.intro-enter-text {
+-    min-width: 190px;
+-    min-height: 46px;
+-    padding: 12px 18px;
+-  }
+-}
+\ No newline at end of file
+diff --git a/frontend/index.html b/frontend/index.html
+index 485271a..96b7174 100644
+--- a/frontend/index.html
++++ b/frontend/index.html
+@@ -27,9 +27,20 @@
+   <link href="css/components.css" rel="stylesheet"/>
+   <!-- Adaptação para celulares e tablets -->
+   <link href="css/responsive.css" rel="stylesheet"/>
+-  <!-- Tela de abertura, carrossel e transições -->
+-  <link href="css/intro.css" rel="stylesheet"/>
+-  <link href="css/historia.css" rel="stylesheet"/>
++ <!-- Tela de abertura, carrossel e transições -->
++<link href="css/intro.css" rel="stylesheet"/>
++
++<script>
++  try {
++    if (sessionStorage.getItem("intrisicaEntrou") === "sim") {
++      document.documentElement.classList.add("intro-ja-visitada");
++    }
++  } catch (error) {
++    // Mantém a abertura normal se o armazenamento estiver indisponível.
++  }
++</script>
++
++<link href="css/historia.css" rel="stylesheet"/>
+   <!-- Carrossel principal e menu transparente -->
+   <link href="css/hero-slider.css" rel="stylesheet"/>
+   <link href="css/page-transition.css" rel="stylesheet"/>
+@@ -60,10 +71,10 @@
+    <!-- Fotografia da Ysa -->
+   <div class="intro-photo">
+   <img
+-    src="assets/images/ysa-nova.jpeg"
+-    alt="Ysa, da Intrisica Atelier"
+-    fetchpriority="high"
+-  >
++  src="assets/images/ysa.2.jpeg"
++  alt="Ysa, da Intrisica Atelier"
++  fetchpriority="high"
++>
+ </div>
+    <!-- Textos da abertura -->
+    <div class="intro-content">
+@@ -334,19 +345,25 @@
+     </div>
+    </section>
+    <!-- HISTÓRIA: fotografia da Ysa e apresentação da marca -->
+-   <section aria-labelledby="story-title" class="story-section" id="sobre">
+-    <div class="story-layout">
+-     <div class="story-portrait reveal-story-image">
+-      <div class="story-arch">
+-       <img alt="Ysa — Intrisica Atelier" src="assets/images/ysa.jpeg"/>
+-      </div>
+-      <span class="story-photo-caption">
+-       YSA · NOSSA HISTÓRIA
+-      </span>
+-     </div>
+-     <div class="story-copy">
+-      <span class="story-kicker story-fade">
+-       NOSSA ESSÊNCIA
++<section aria-labelledby="story-title" class="story-section" id="sobre">
++  <div class="story-layout">
++
++   <div class="story-portrait reveal-story-image">
++  <div class="story-arch">
++    <img
++      src="assets/images/ysa-nova.jpeg"
++      alt="Ysa — Intrisica Atelier"
++    >
++  </div>
++
++  <span class="story-photo-caption">
++    YSA · NOSSA HISTÓRIA
++  </span>
++</div>
++
++<div class="story-copy">
++  <span class="story-kicker story-fade">
++    NOSSA ESSÊNCIA
+       </span>
+       <h2 class="story-word-reveal" id="story-title">
+        Uma história que começou com retalhos e se transformou em propósito.

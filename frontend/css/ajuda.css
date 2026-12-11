@@ -1,0 +1,228 @@
+
+/* INTRISICA — PÁGINAS DE AJUDA */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(125,58,38,.10), transparent 42%),
+    radial-gradient(ellipse at 92% 70%, rgba(145,175,182,.19), transparent 42%),
+    #FFFDF8;
+  color: #183451;
+  font: 14px/1.9 Montserrat, sans-serif;
+}
+
+header {
+  padding: 24px 6%;
+  background: #E7D7C1;
+  border-bottom: 1px solid rgba(125,58,38,.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+header a {
+  color: #7D3A26;
+  text-decoration: none;
+}
+
+header strong {
+  font: 500 27px "Cormorant Garamond", serif;
+  letter-spacing: .12em;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 70px 24px 110px;
+}
+
+.subtitle {
+  color: #7D3A26;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+h1, h2 {
+  color: #7D3A26;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 75px);
+  line-height: 1.08;
+  margin: 10px 0 25px;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 75px;
+  height: 2px;
+  margin-top: 25px;
+  background: #91AFB6;
+}
+
+h2 {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.intro {
+  margin-bottom: 35px;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 35px 0;
+}
+
+.payment-card {
+  padding: 32px 25px;
+  border: 1px solid #E7D7C1;
+  border-radius: 10px;
+  background: rgba(255,253,248,.88);
+  box-shadow: 0 12px 35px rgba(24,52,81,.06);
+}
+
+.payment-icon {
+  color: #7D3A26;
+  width: 34px;
+  height: 34px;
+}
+
+.payment-card h2 {
+  margin: 15px 0 10px;
+}
+
+.payment-card p {
+  margin: 0;
+}
+
+.security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 25px;
+  margin: 35px 0;
+  background: #E7D7C1;
+  border-radius: 8px;
+}
+
+.security-note svg {
+  flex-shrink: 0;
+  color: #7D3A26;
+}
+
+.security-note p {
+  margin: 5px 0 0;
+}
+
+.faq-list {
+  margin: 35px 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid #E7D7C1;
+}
+
+.faq-item summary {
+  padding: 23px 35px 23px 0;
+  color: #7D3A26;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 5px;
+  top: 17px;
+  font: 30px "Cormorant Garamond", serif;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 0 0 23px;
+}
+
+.faq-item a,
+.text-link {
+  color: #7D3A26;
+  text-underline-offset: 3px;
+}
+
+.contact-section {
+  text-align: center;
+  margin-top: 55px;
+}
+
+.contact-section h2 {
+  margin-bottom: 12px;
+}
+
+.contact-link {
+  display: inline-block;
+  padding: 12px 24px;
+  margin-top: 15px;
+  background: #7D3A26;
+  color: #FFFDF8;
+  text-decoration: none;
+  border-radius: 3px;
+  font-weight: 500;
+  transition: background .2s ease;
+}
+
+.contact-link:hover {
+  background: #183451;
+}
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  background: #183451;
+  color: #E7D7C1;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-wrap: wrap;
+  }
+
+  main {
+    padding: 55px 22px 80px;
+  }
+
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-card {
+    padding: 26px 22px;
+  }
+
+  .security-note {
+    padding: 20px;
+  }
+}

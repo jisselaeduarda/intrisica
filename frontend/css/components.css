@@ -701,9 +701,10 @@
 
    Área de inscrição para novidades.
 ========================================== */
-
 .newsletter {
-  padding: 45px 7%;
+  position: relative;
+  padding: 35px 7%;
+  margin-top: 0;
   background: #F0E2D4;
 }
 
@@ -1127,6 +1128,74 @@ body .site-footer .footer-column a:hover {
   color: #91AFB6;
 }
 
+
+/* FORMAS DE PAGAMENTO E SEGURANÇA DO RODAPÉ */
+
+body .site-footer .footer-trust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1250px;
+  margin: 45px auto 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(231, 215, 193, .3);
+}
+
+body .site-footer .footer-trust h3,
+body .site-footer .footer-security strong {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #E7D7C1;
+}
+
+body .site-footer .footer-payment-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+body .site-footer .footer-payment-methods span {
+  padding: 5px 10px;
+  background: #FFFDF8;
+  color: #183451;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+body .site-footer .footer-trust p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #E7D7C1;
+}
+
+body .site-footer .footer-security {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #E7D7C1;
+}
+
+body .site-footer .footer-security strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 600px) {
+  body .site-footer .footer-trust {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+}
+
+
 body .site-footer .footer-bottom {
   display: flex;
   flex-direction: row;
@@ -1279,7 +1348,7 @@ body .site-footer .footer-bottom a {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #FFFDF8;
+  background: transparent;
   text-decoration: none;
 }
 
@@ -1301,7 +1370,7 @@ body .site-footer .footer-bottom a {
   position: static;
   padding: 16px 12px 20px;
   text-align: center;
-  color: #183451;
+  color: #183451; 
   background: transparent;
 }
 
@@ -1379,5 +1448,71 @@ body .site-footer .footer-bottom a {
 
   .look-sale-price {
     font-size: 18px;
+  }
+}
+
+/* WHATSAPP FLUTUANTE — INTRISICA */
+
+.whatsapp-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 26px;
+  z-index: 900;
+}
+
+.whatsapp-float {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #7D3A26;
+  color: #FFFDF8;
+  box-shadow: 0 6px 22px rgba(24,52,81,.22);
+  transition: transform .25s ease, background .25s ease;
+}
+
+.whatsapp-float:hover {
+  background: #183451;
+  transform: translateY(-3px);
+}
+
+.whatsapp-float svg {
+  width: 31px;
+  height: 31px;
+}
+
+.whatsapp-close {
+  position: absolute;
+  top: -10px;
+  right: -9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid #E7D7C1;
+  border-radius: 50%;
+  background: #FFFDF8;
+  color: #7D3A26;
+  font: 20px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.whatsapp-widget.is-hidden {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .whatsapp-widget {
+    right: 16px;
+    bottom: 85px;
+  }
+
+  .whatsapp-float {
+    width: 54px;
+    height: 54px;
   }
 }

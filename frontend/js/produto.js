@@ -392,7 +392,7 @@ Elegância que revela propósito.`
   "bodas/amada.frente.jpeg",
   "bodas/amada.costas.jpeg",
   "bodas/amada.tecido.jpeg",
-  "bodas/.webp",
+  "bodas/bolso amada.jpeg",
   "bodas/tecidoamada.webp"
 ]
 },
@@ -658,6 +658,19 @@ const nome = parametros.get("nome");
 
 const produto = catalogo[nome];
 
+const nomesNuvemshop = {
+  "Aliança": "Aliança",
+  "Eterna": "Eterna",
+  "Laço": "Laço",
+  "Constância": "Constâcia",
+  "Amada": "Saia Amada",
+  "Plenitude": "Plenitude",
+  "Essência": "Essencia"
+};
+
+let produtoNuvemshop = null;
+
+
 // ELEMENTOS DA PÁGINA
 
 const imagemPrincipal = document.getElementById("mainProductImage");
@@ -779,6 +792,9 @@ if (descricaoProduto) {
      PREÇO ORIGINAL E PROMOCIONAL
   ========================================== */
 
+/* PREÇOS ATUALIZADOS PELA NUVEMSHOP */
+
+function atualizarPrecos() {
   const temPreco =
     typeof produto.preco === "number" &&
     Number.isFinite(produto.preco);
@@ -786,21 +802,15 @@ if (descricaoProduto) {
   const temPromocao =
     temPreco &&
     typeof produto.precoOriginal === "number" &&
-    Number.isFinite(produto.precoOriginal) &&
     produto.precoOriginal > produto.preco;
-
-  // PREÇO ATUAL
 
   if (elementoPreco) {
     elementoPreco.textContent = temPreco
       ? formatarPreco(produto.preco)
-      : "Preço em breve";
+      : "Preço indisponível";
   }
 
-  // PREÇO ORIGINAL RISCADO
-
   if (elementoPrecoOriginal) {
-
     elementoPrecoOriginal.textContent = temPromocao
       ? formatarPreco(produto.precoOriginal)
       : "";
@@ -808,25 +818,76 @@ if (descricaoProduto) {
     elementoPrecoOriginal.hidden = !temPromocao;
   }
 
-  // ETIQUETA DE LANÇAMENTO
-
   if (etiquetaLancamento) {
     etiquetaLancamento.hidden = !temPromocao;
   }
 
-  /* ==========================================
-     BOTÃO DE COMPRA
-  ========================================== */
-
   if (botaoSacola) {
-
     botaoSacola.disabled = !temPreco;
-
     botaoSacola.textContent = temPreco
       ? "COMPRAR"
       : "AGUARDANDO PREÇO";
   }
+}
 
+async function carregarPrecoNuvemshop() {
+  if (!produto) return;
+
+  // Evita utilizar preços antigos enquanto a API carrega.
+  produto.preco = null;
+  produto.precoOriginal = null;
+  atualizarPrecos();
+
+  try {
+    const api = window.IntrisicaNuvemshop;
+
+    if (!api) {
+      throw new Error("nuvemshop-api.js não carregado.");
+    }
+
+    const produtos = await api.listarProdutos();
+
+    const produtoEncontrado = produtos.find(
+      (item) => String(item.name).normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim() === String(nomesNuvemshop[nome]).normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+    );
+
+    if (!produtoEncontrado) {
+      throw new Error(`Produto não encontrado: ${nome}`);
+    }
+
+    const variante = produtoEncontrado.variants?.[0];
+
+    if (!variante) {
+      throw new Error("Produto sem variantes cadastradas.");
+    }
+
+    const precos = api.precoDaVariante(variante);
+
+    produtoNuvemshop = produtoEncontrado;
+    produto.preco = precos.atual;
+    produto.precoOriginal = precos.normal;
+
+    atualizarPrecos();
+
+    console.log("Preço atualizado pela Nuvemshop:", nome);
+
+  } catch (erro) {
+    console.error("Erro ao carregar preço:", erro);
+
+    if (feedback) {
+      feedback.textContent =
+        "Não foi possível consultar o preço. Atualize a página.";
+    }
+  }
+}
+
+carregarPrecoNuvemshop();
   /* ==========================================
      GALERIA DE FOTOGRAFIAS
   ========================================== */
@@ -947,8 +1008,11 @@ if (descricaoProduto) {
   if (botaoSacola) {
 
     botaoSacola.addEventListener("click", () => {
-
-      if (!temPreco) {
+if (
+  typeof produto.preco !== "number" ||
+  !Number.isFinite(produto.preco) ||
+  !produtoNuvemshop
+) {
 
         if (feedback) {
           feedback.textContent = "Produto aguardando preço.";
@@ -972,6 +1036,40 @@ if (descricaoProduto) {
 
         return;
       }
+      const api = window.IntrisicaNuvemshop;
+
+const varianteSelecionada = api.encontrarVariante(
+  produtoNuvemshop,
+  tamanho.value
+);
+
+if (!varianteSelecionada || !api.disponivel(varianteSelecionada)) {
+  if (feedback) {
+    feedback.textContent =
+      "Este tamanho está indisponível no momento.";
+  }
+  return;
+}
+// PREÇO DA VARIANTE SELECIONADA
+
+const precosVariante = api.precoDaVariante(varianteSelecionada);
+
+if (
+  typeof precosVariante.atual !== "number" ||
+  !Number.isFinite(precosVariante.atual) ||
+  precosVariante.atual <= 0
+) {
+  if (feedback) {
+    feedback.textContent =
+      "Não foi possível consultar o preço deste tamanho.";
+  }
+  return;
+}
+
+produto.preco = precosVariante.atual;
+produto.precoOriginal = precosVariante.normal;
+
+atualizarPrecos();
 
       // RECUPERAR SACOLA
 
@@ -1001,20 +1099,25 @@ if (descricaoProduto) {
 
       if (itemExistente) {
 
-        itemExistente.quantidade =
-          (Number(itemExistente.quantidade) || 0) + 1;
+  itemExistente.quantidade =
+    (Number(itemExistente.quantidade) || 0) + 1;
 
-      } else {
+  itemExistente.preco = produto.preco;
+  itemExistente.idNuvemshop = produtoNuvemshop.id;
+  itemExistente.idVarianteNuvemshop = varianteSelecionada.id;
 
-        sacola.push({
-          nome: nome,
-          tamanho: tamanho.value,
-          preco: produto.preco,
-          imagem: imagens[0] || "",
-          quantidade: 1
-        });
-      }
+} else {
 
+  sacola.push({
+    nome: nome,
+    tamanho: tamanho.value,
+    preco: produto.preco,
+    imagem: imagens[0] || "",
+    quantidade: 1,
+    idNuvemshop: produtoNuvemshop.id,
+    idVarianteNuvemshop: varianteSelecionada.id
+  });
+}
       // SALVAR SACOLA
 
       try {

@@ -4,7 +4,9 @@
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("cadastroForm");
   const mensagem = document.getElementById("cadastroMensagem");
-  const botao = form.querySelector('button[type="submit"]');
+  const botao = form?.querySelector('button[type="submit"]');
+
+  if (!form || !mensagem || !botao) return;
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -23,14 +25,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (senha.length < 6) {
-  mensagem.textContent =
-    "A senha precisa ter pelo menos 6 caracteres.";
-  return;
-}
+      mensagem.textContent =
+        "A senha precisa ter pelo menos 6 caracteres.";
+      return;
+    }
 
     if (typeof supabaseClient === "undefined") {
       mensagem.textContent =
-        "Erro de conexão. Verifique a configuração do Supabase.";
+        "Não foi possível conectar ao serviço de cadastro.";
       return;
     }
 
@@ -38,25 +40,25 @@ document.addEventListener("DOMContentLoaded", () => {
     botao.textContent = "CRIANDO CONTA...";
 
     try {
-      const { error } = await supabaseClient.auth.signUp({
+      const { data, error } = await supabaseClient.auth.signUp({
         email,
         password: senha,
         options: {
-          data: {
-            nome,
-            telefone
-          }
+          data: { nome, telefone }
         }
       });
 
-      if (error) {
-        throw error;
+      if (error) throw error;
+
+      if (!data.session) {
+        mensagem.textContent =
+          "Não foi possível iniciar sua sessão. Tente entrar com seu e-mail e senha.";
+        return;
       }
 
-      mensagem.textContent =
-        "Solicitação recebida! Verifique seu e-mail para confirmar a conta.";
+      mensagem.textContent = "Conta criada com sucesso!";
 
-      form.reset();
+      window.location.assign("minha-conta.html");
 
     } catch (error) {
       console.error("Erro no cadastro:", error);

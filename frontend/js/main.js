@@ -429,72 +429,71 @@ searchForm?.addEventListener("submit", (event) => {
 
 
   
-  /* ========================================
-     8. CATÁLOGO — COLEÇÃO BODAS
-  ======================================== */
-
-  
 const produtosIntrisica = [
   {
     nome: "Aliança",
+    nomeNuvemshop: "Aliança",
     categoria: "Blusas",
     imagem: "bodas/alianca.capa.png",
-    precoOriginal: 195.00,
-    preco: 178.62
+    precoOriginal: null,
+    preco: null
   },
   {
     nome: "Eterna",
+    nomeNuvemshop: "Eterna",
     categoria: "Blusas",
     imagem: "bodas/3banner(1).webp",
-    precoOriginal: 180.00,
-    preco: 147.90
+    precoOriginal: null,
+    preco: null
   },
   {
     nome: "Laço",
+    nomeNuvemshop: "Laço",
     categoria: "Blusas",
-    imagem: "bodas/lacocapa.webp",
-    precoOriginal: 195.00,
-    preco: 170.91
+    imagem: "bodas/maolacos.jpeg",
+    precoOriginal: null,
+    preco: null
   },
   {
     nome: "Constância",
+    nomeNuvemshop: "Constâcia",
     categoria: "Blusas",
     imagem: "bodas/capaconstacia-otimizada.webp",
-    precoOriginal: 185.90,
-    preco: 178.57
+    precoOriginal: null,
+    preco: null
   },
   {
     nome: "Amada",
+    nomeNuvemshop: "Saia Amada",
     categoria: "Saias",
     imagem: "bodas/capamada-otimizada.webp",
-    precoOriginal: 330.00,
-    preco: 273.99
+    precoOriginal: null,
+    preco: null
   },
   {
     nome: "Plenitude",
+    nomeNuvemshop: "Plenitude",
     categoria: "Saias",
     imagem: "bodas/plenitude.webp",
-    precoOriginal: 350.00,
-    preco: 280.97
+    precoOriginal: null,
+    preco: null
   },
   {
     nome: "Essência",
+    nomeNuvemshop: "Essencia",
     categoria: "Saias",
     imagem: "bodas/essencia.lado - Copia.jpeg",
-    precoOriginal: 257.58,
-    preco: 254.20
+    precoOriginal: null,
+    preco: null
   }
 ];
 
-  const formatarPreco = (valor) => {
-
-    return valor.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL"
-    });
-
-  };
-
+const formatarPreco = (valor) => {
+  return valor.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+};
 
   /* ========================================
      10. EXIBIR PRODUTOS
@@ -515,15 +514,14 @@ const produtosFiltrados = categoriaSelecionada
     )
   : produtosIntrisica;
 
- 
-const productsGrid =
-  document.getElementById("productsGrid");
+const productsGrid = document.getElementById("productsGrid");
 
-if (productsGrid) {
+// Mantém a aparência original dos cards da Intrisica.
+function exibirProdutos() {
+  if (!productsGrid) return;
 
-productsGrid.innerHTML = produtosFiltrados
+  productsGrid.innerHTML = produtosFiltrados
     .map((produto) => {
-
       const temPreco = typeof produto.preco === "number";
 
       const temPromocao =
@@ -565,22 +563,92 @@ productsGrid.innerHTML = produtosFiltrados
                     ${formatarPreco(produto.precoOriginal)}
                   </p>
                 ` : ""}
+<p class="product-price">
+  10x de ${formatarPreco(produto.preco / 10)}
+  <span>sem juros</span>
+</p>
 
-                <p class="product-price">
-                  ${formatarPreco(produto.preco)}
-                </p>
+<p class="product-cash-price">
+  à vista ${formatarPreco(produto.preco)}
+</p>
 
-              </div>
-            ` : ""}
-
+</div>
+` : ""}
           </div>
 
         </article>
       `;
-
     })
     .join("");
 
+  // Mantém o filtro de busca após atualizar os cards.
+  if (searchInput?.value.trim()) {
+    filtrarProdutos();
+  }
 }
+
+// Consulta os preços reais cadastrados na Nuvemshop.
+async function carregarPrecosNuvemshop() {
+  if (!productsGrid) return;
+
+  try {
+    const api = window.IntrisicaNuvemshop;
+
+    if (!api) {
+      throw new Error("Arquivo nuvemshop-api.js não carregado.");
+    }
+
+    const produtosNuvemshop = await api.listarProdutos();
+
+    // Associa cada produto pelo nome cadastrado na Nuvemshop.
+    const normalizarNome = (nome) =>
+      String(nome || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("pt-BR")
+        .trim();
+
+    produtosIntrisica.forEach((produto) => {
+      const produtoApi = produtosNuvemshop.find(
+        (item) =>
+          normalizarNome(item.name) ===
+          normalizarNome(produto.nomeNuvemshop)
+      );
+
+      if (!produtoApi) {
+        console.warn("Produto não encontrado:", produto.nome);
+        return;
+      }
+
+      // Utiliza a primeira variante para o preço da vitrine.
+      const variante = produtoApi.variants?.[0];
+
+      if (!variante) {
+        console.warn("Produto sem variante:", produto.nome);
+        return;
+      }
+
+      const precos = api.precoDaVariante(variante);
+
+      produto.precoOriginal = precos.normal;
+      produto.preco = precos.atual;
+      produto.idNuvemshop = produtoApi.id;
+    });
+
+    exibirProdutos();
+
+    console.log("Preços da Intrisica atualizados pela Nuvemshop.");
+
+  } catch (erro) {
+    console.error("Erro ao carregar preços da Nuvemshop:", erro);
+
+    // Preserva os cards e suas imagens caso a API falhe.
+    exibirProdutos();
+  }
+}
+
+// Exibe a vitrine e depois atualiza os valores.
+exibirProdutos();
+carregarPrecosNuvemshop();
 
 });

@@ -20,17 +20,19 @@ document.addEventListener("DOMContentLoaded", () => {
       currency: "BRL"
     });
 
-  function carregarSacola() {
-    try {
-      const dados = JSON.parse(localStorage.getItem(CHAVE) || "[]");
-      return Array.isArray(dados) ? dados : [];
-    } catch {
-      return [];
-    }
+function carregarSacola() {
+  try {
+    const dados = JSON.parse(localStorage.getItem(CHAVE) || "[]");
+    return Array.isArray(dados) ? dados : [];
+  } catch {
+    return [];
   }
+}
 
-  let sacola = carregarSacola();
-  const precosValidos = () =>
+// Carregar os produtos salvos na sacola.
+let sacola = carregarSacola();
+
+const precosValidos = () =>
   sacola.length > 0 &&
   sacola.every((item) =>
     typeof item.preco === "number" &&
@@ -175,39 +177,136 @@ document.addEventListener("DOMContentLoaded", () => {
 }
   }
 
-  // Exigir login somente ao finalizar.
+  // Finalizar compra pelo checkout oficial da Nuvemshop.
   if (finalizarPedido) {
     finalizarPedido.addEventListener("click", async () => {
       if (!precosValidos()) return;
 
+      const BASE =
+        "https://intrinsicaatelier2.lojavirtualnuvem.com.br/api/2026-11";
+
+      const textoOriginal = finalizarPedido.textContent;
+
       finalizarPedido.disabled = true;
+      finalizarPedido.textContent = "PREPARANDO PAGAMENTO...";
 
       try {
-        if (!window.supabaseClient) {
-          throw new Error("Supabase não disponível");
+        // Verificar se todos os produtos possuem IDs da Nuvemshop.
+        const itens = sacola.map((item) => {
+          const productId = Number(item.idNuvemshop);
+          const variantId = Number(item.idVarianteNuvemshop);
+          const quantity = Number(item.quantidade);
+
+          if (
+            !Number.isSafeInteger(productId) ||
+            productId <= 0 ||
+            !Number.isSafeInteger(variantId) ||
+            variantId <= 0 ||
+            !Number.isSafeInteger(quantity) ||
+            quantity < 1
+          ) {
+            throw new Error(
+              `O produto "${item.nome}" precisa ser atualizado na sacola. ` +
+              "Remova-o e adicione novamente pelo catálogo."
+            );
+          }
+
+          return {
+            product_id: productId,
+            variant_id: variantId,
+            quantity
+          };
+        });
+
+        // Criar carrinho na Nuvemshop.
+        const criacao = await fetch(`${BASE}/carts`, {
+          method: "POST",
+          headers: {
+            Accept: "application/json"
+          }
+        });
+
+        const carrinhoCriado = await criacao.json();
+
+        if (!criacao.ok || !carrinhoCriado.cart?.id) {
+          throw new Error("Não foi possível criar o carrinho.");
         }
 
-        const { data, error } =
-          await window.supabaseClient.auth.getUser();
-
-        if (error || !data?.user) {
-          window.location.href =
-            "login.html?redirect=" +
-            encodeURIComponent("checkout.html");
-          return;
-        }
-
-        // Cliente autenticada: avançar ao checkout.
-        window.location.href = "checkout.html";
-
-      } catch (erro) {
-        console.error("Erro ao verificar login:", erro);
-
-        alert(
-          "Não foi possível verificar sua conta. Tente novamente."
+        const carrinhoId = encodeURIComponent(
+          carrinhoCriado.cart.id
         );
 
-        finalizarPedido.disabled = false;
+        // Enviar cada produto, variante e quantidade.
+        for (const item of itens) {
+          const resposta = await fetch(
+            `${BASE}/carts/${carrinhoId}/line-items`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+              },
+              body: JSON.stringify(item)
+            }
+          );
+
+          const dados = await resposta.json();
+
+          if (!resposta.ok) {
+            console.error("Produto rejeitado:", item, dados);
+
+            throw new Error(
+              "Não foi possível adicionar um dos produtos. " +
+              "Confira o estoque e tente novamente."
+            );
+          }
+        }
+
+        // Solicitar a URL do checkout nativo.
+        const respostaCheckout = await fetch(
+          `${BASE}/carts/${carrinhoId}/checkout`,
+          {
+            method: "POST",
+            headers: {
+              Accept: "application/json"
+            }
+          }
+        );
+
+        const checkout = await respostaCheckout.json();
+
+        if (!respostaCheckout.ok || !checkout.checkout_url) {
+          console.error("Erro no checkout:", checkout);
+
+          throw new Error(
+            "Não foi possível abrir o pagamento da Nuvemshop."
+          );
+        }
+
+        const urlCheckout = new URL(checkout.checkout_url);
+
+        // Aceitar apenas checkout HTTPS da loja Nuvemshop.
+        if (
+          urlCheckout.protocol !== "https:" ||
+          urlCheckout.hostname !==
+            "intrinsicaatelier2.lojavirtualnuvem.com.br"
+        ) {
+          throw new Error("Endereço de pagamento inválido.");
+        }
+
+        // Redirecionar na mesma aba.
+        window.location.assign(urlCheckout.href);
+
+      } catch (erro) {
+        console.error("Erro ao finalizar pedido:", erro);
+
+        alert(
+          erro.message ||
+          "Não foi possível finalizar o pedido. Tente novamente."
+        );
+
+        finalizarPedido.disabled = !precosValidos();
+        finalizarPedido.textContent = textoOriginal;
       }
     });
   }

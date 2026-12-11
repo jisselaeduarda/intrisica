@@ -33,11 +33,7 @@
   </script>
   <script defer="" src="js/catalog-motion.js">
   </script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js">
-  </script>
-  <script defer="" src="js/supabase-config.js">
-  </script>
-  <script defer="" src="js/auth-header.js">
+  <script defer="" src="js/nuvemshop-api.js">
   </script>
   <script defer="" src="js/main.js">
   </script>
@@ -93,28 +89,24 @@
         </path>
        </svg>
       </button>
-     
-
-<div class="nav-dropdown-menu" id="shopMenu">
-  <a href="index.html?categoria=Blusas#colecoes">
-    Blusas
-  </a>
-
-  <a href="index.html?categoria=Saias#colecoes">
-    Saias
-  </a>
-
-  <a href="index.html#looks-inspiram">
-    Looks que Inspiram
-  </a>
-</div>
-
-     <a href="#colecoes">
-      Cole&ccedil;&otilde;es
-     </a>
-     <a href="#sobre">
-      Sobre
-     </a>
+      <div class="nav-dropdown-menu" id="shopMenu">
+       <a href="index.html?categoria=Blusas#colecoes">
+        Blusas
+       </a>
+       <a href="index.html?categoria=Saias#colecoes">
+        Saias
+       </a>
+       <a href="index.html#looks-inspiram">
+        Looks que Inspiram
+       </a>
+      </div>
+      <a href="#colecoes">
+       Cole&ccedil;&otilde;es
+      </a>
+      <a href="#sobre">
+       Sobre
+      </a>
+     </div>
     </nav>
     <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu" class="mobile-menu-trigger" id="mobileMenuTrigger" type="button">
      <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewbox="0 0 24 24">
@@ -233,7 +225,6 @@
      </div>
     </article>
     <article class="hero-slide hero-slide-terceiro" style="background-image: url('assets/images/banner3.png');">
-     </div>
     </article>
     <div aria-label="Controles do carrossel" class="hero-slider-controls">
      <button aria-label="Slide anterior" class="hero-prev" type="button">
@@ -267,75 +258,100 @@
     <div class="products-grid" id="productsGrid">
     </div>
    </section>
-
-<!-- LOOKS QUE INSPIRAM -->
-<section class="category-section" id="looks-inspiram">
-  <div class="section-heading">
-    <h2 class="bodas-title">Looks que Inspiram</h2>
- 
-<div class="category-grid">
-
-  <!-- LOOK 01 -->
-  <a href="look.html?look=laco-plenitude" class="category-card">
-    <img src="assets/images/looks/laço+plenitude.jpeg"
-         alt="Blusa Laço e Saia Plenitude"
-         loading="lazy">
-
-    <div class="category-card-content">
-      <h3>Blusa Laço</h3>
-      <h3>Saia Plenitude</h3>
-
-      <div class="look-prices">
-        <span class="look-original-price">R$ 454,90</span>
-        <strong class="look-sale-price">R$ 437,90</strong>
-      </div>
+   <!-- LOOKS QUE INSPIRAM -->
+   <section class="category-section" id="looks-inspiram">
+    <div class="section-heading">
+     <h2 class="bodas-title">
+      Looks que Inspiram
+     </h2>
     </div>
-  </a>
-
-  <!-- LOOK 02 -->
-<a href="look.html?look=eterna-amada" class="category-card">
-    <img src="assets/images/looks/eterna+amada.jpeg"
-         alt="Blusa Eterna e Saia Amada"
-         loading="lazy">
-
-    <div class="category-card-content">
-      <h3>Blusa Eterna</h3>
-      <h3>Saia Amada</h3>
-
-      <div class="look-prices">
-        <span class="look-original-price">R$ 449,61</span>
-        <strong class="look-sale-price">R$ 432,54</strong>
+    <div class="category-grid">
+     <!-- LOOK 01 — LAÇO + PLENITUDE -->
+     <a class="category-card" href="look.html?look=laco-plenitude">
+      <img alt="Blusa La&ccedil;o e Saia Plenitude" loading="lazy" src="assets/images/looks/la&ccedil;o+plenitude.jpeg"/>
+      <div class="category-card-content">
+       <h3>
+        Blusa La&ccedil;o
+       </h3>
+       <h3>
+        Saia Plenitude
+       </h3>
+       <div class="look-prices">
+        <span class="look-launch-label">
+         PRE&Ccedil;O ESPECIAL DE LAN&Ccedil;AMENTO
+        </span>
+        <span class="look-original-price">
+         R$ 564,40
+        </span>
+        <strong class="look-sale-price">
+         10x de R$ 50,80 sem juros
+        </strong>
+        <span class="look-cash-price">
+         &agrave; vista R$ 507,96
+        </span>
+       </div>
       </div>
-    </div>
-  </a>
-
-  <!-- LOOK 03 -->
-  <a href="look.html?look=eterna-essencia" class="category-card look-card-essencial">
-    <img src="assets/images/looks/eterna+essencia.jpeg"
-         alt="Blusa Eterna e Saia Essencial"
-         loading="lazy">
-
-    <div class="category-card-content">
-      <h3>Blusa Eterna</h3>
-      <h3>Saia Essencial</h3>
-
-      <div class="look-prices">
-        <span class="look-original-price">R$ 421,90</span>
-        <strong class="look-sale-price">R$ 387,99</strong>
+     </a>
+     <!-- LOOK 02 — ETERNA + AMADA -->
+     <a class="category-card" href="look.html?look=eterna-amada">
+      <img alt="Blusa Eterna e Saia Amada" loading="lazy" src="assets/images/looks/eterna+amada.jpeg"/>
+      <div class="category-card-content">
+       <h3>
+        Blusa Eterna
+       </h3>
+       <h3>
+        Saia Amada
+       </h3>
+       <div class="look-prices">
+        <span class="look-launch-label">
+         PRE&Ccedil;O ESPECIAL DE LAN&Ccedil;AMENTO
+        </span>
+        <span class="look-original-price">
+         R$ 498,70
+        </span>
+        <strong class="look-sale-price">
+         10x de R$ 48,48 sem juros
+        </strong>
+        <span class="look-cash-price">
+         &agrave; vista R$ 484,83
+        </span>
+       </div>
       </div>
+     </a>
+     <!-- LOOK 03 — ETERNA + ESSÊNCIA -->
+     <a class="category-card look-card-essencia" href="look.html?look=eterna-essencia">
+      <img alt="Blusa Eterna e Saia Ess&ecirc;ncia" loading="lazy" src="assets/images/looks/eterna+essencia.jpeg"/>
+      <div class="category-card-content">
+       <h3>
+        Blusa Eterna
+       </h3>
+       <h3>
+        Saia Ess&ecirc;ncia
+       </h3>
+       <div class="look-prices">
+        <span class="look-launch-label">
+         PRE&Ccedil;O ESPECIAL DE LAN&Ccedil;AMENTO
+        </span>
+        <span class="look-original-price">
+         R$ 537,40
+        </span>
+        <strong class="look-sale-price">
+         10x de R$ 51,97 sem juros
+        </strong>
+        <span class="look-cash-price">
+         &agrave; vista R$ 519,66
+        </span>
+       </div>
+      </div>
+     </a>
     </div>
-  </a>
-
-</div>
-
-</section>
-
-
+   </section>
    <section aria-labelledby="story-title" class="story-section" id="sobre">
     <div class="story-layout">
      <div class="story-portrait reveal-story-image">
       <div class="story-arch">
-       <img alt="Ysa &mdash; Intrisica Atelier" src="assets/images/bodas/capa.eterna.webp"/>
+       <img alt="Ysa &mdash; Intrisica Atelier" src="assets/images/historia.png">
+       </img>
       </div>
       <span class="story-photo-caption">
        YSA &middot; NOSSA HIST&Oacute;RIA
@@ -358,6 +374,7 @@
     </div>
    </section>
    <section aria-labelledby="curation-title" class="curation-section" id="curadoria">
+    <img alt="" aria-hidden="true" class="curation-model curation-model-left" loading="lazy" src="assets/images/intrisica-mulher-esquerda.webp"/>
     <div class="curation-inner">
      <span class="story-kicker">
       ESCOLHAS COM INTEN&Ccedil;&Atilde;O
@@ -366,19 +383,24 @@
       Nossa curadoria
      </h2>
      <p>
-      Na Intrisica Atelier, cada escolha &eacute; feita com inten&ccedil;&atilde;o. Selecionamos pe&ccedil;as que unem eleg&acirc;ncia, conforto e personalidade, valorizando tecidos, acabamentos e a individualidade de cada mulher.
+      Na Intrisica Atelier, cada escolha &eacute; feita com inten&ccedil;&atilde;o.
+  Selecionamos pe&ccedil;as que unem eleg&acirc;ncia, conforto e
+  personalidade, valorizando tecidos, acabamentos e a
+  individualidade de cada mulher.
      </p>
      <p class="curation-signature">
-      Mais do que selecionar roupas, buscamos encontrar pe&ccedil;as que tenham significado para quem as veste.
+      Mais do que selecionar roupas, buscamos encontrar pe&ccedil;as
+  que tenham significado para quem as veste.
      </p>
     </div>
-   </section>
-   <section aria-labelledby="newsletter-title" class="newsletter">
-    <div class="newsletter-content">
-     <h2 id="newsletter-title">
-      Receba novidades e seja a primeira
-          a saber sobre nossas cole&ccedil;&otilde;es.
-     </h2>
+    <div class="curation-newsletter">
+     <h3>
+      Fa&ccedil;a parte do nosso universo
+     </h3>
+     <p>
+      Receba novidades e seja a primeira a saber
+    sobre nossas cole&ccedil;&otilde;es.
+     </p>
      <form class="newsletter-form" id="newsletterForm">
       <label class="sr-only" for="newsletterEmail">
        Seu e-mail
@@ -389,74 +411,142 @@
       </button>
      </form>
     </div>
+    <img alt="" aria-hidden="true" class="curation-model curation-model-right" loading="lazy" src="assets/images/intrisica-mulher-direita.webp"/>
    </section>
   </main>
-  <footer class="site-footer" id="contato">
-   <div class="footer-content footer-layout">
+  
+<footer class="site-footer" id="contato">
+  <div class="footer-content footer-layout">
+
     <div class="footer-column footer-brand">
-     <h2>
-      INTRISICA
-     </h2>
-     <p>
-      Eleg&acirc;ncia que revela prop&oacute;sito.
-     </p>
+      <h2>INTRISICA</h2>
+      <p>Elegância que revela propósito.</p>
     </div>
+
     <div class="footer-column">
-     <h3>
-      INSTITUCIONAL
-     </h3>
-     <a href="historia.html">
-      Nossa hist&oacute;ria
-     </a>
-     <a href="index.html#curadoria">
-      Nossa curadoria
-     </a>
-     <p class="footer-pending">
-      Informa&ccedil;&otilde;es institucionais em atualiza&ccedil;&atilde;o
-     </p>
+      <h3>INSTITUCIONAL</h3>
+
+      <a href="historia.html">Nossa história</a>
+      <a href="index.html#curadoria">Nossa curadoria</a>
+      <a href="politica-privacidade.html">Política de privacidade</a>
     </div>
+
     <div class="footer-column">
-     <h3>
-      PRECISA DE AJUDA?
-     </h3>
-     <p>
-      Guia de medidas
-     </p>
-     <p>
-      Trocas e devolu&ccedil;&otilde;es
-     </p>
-     <p>
-      Formas de pagamento
-     </p>
-     <p>
-      D&uacute;vidas frequentes
-     </p>
+      <h3>PRECISA DE AJUDA?</h3>
+
+      <a href="trocas-devolucoes.html">Trocas e devoluções</a>
+      <a href="entregas-prazos.html">Entregas e prazos</a>
+
+      <a href="guia-medidas.html">Guia de medidas</a>
+      <a href="formas-pagamento.html">Formas de pagamento</a>
+      <a href="duvidas-frequentes.html">Dúvidas frequentes</a>
     </div>
+
     <div class="footer-column">
-     <h3>
-      ENTRE EM CONTATO
-     </h3>
-     <p>
-      Atendimento e redes sociais
-     </p>
-     <p class="footer-pending">
-      Canais oficiais em atualiza&ccedil;&atilde;o
-     </p>
+      <h3>ENTRE EM CONTATO</h3>
+
+      <a
+        href="https://wa.me/5511928297694"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp: (11) 92829-7694
+      </a>
+
+      <!-- Adicionar Instagram oficial após confirmação -->
     </div>
-   </div>
-   <div class="footer-bottom">
+
+  </div>
+
+<div class="footer-trust">
+  <div class="footer-payment">
+    <h3>FORMAS DE PAGAMENTO</h3>
+
+    <div class="footer-payment-methods"
+         aria-label="Formas de pagamento: Pix e cartão de crédito">
+      <span>PIX</span>
+      <span>VISA</span>
+      <span>Mastercard</span>
+      <span>Elo</span>
+    </div>
+
+    <p>Parcele suas compras em até 10x sem juros.</p>
+  </div>
+
+  <div class="footer-security">
+    <svg aria-hidden="true" width="28" height="28"
+         viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="10" width="14" height="11" rx="2"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+    </svg>
+
+    <div>
+      <strong>COMPRA SEGURA</strong>
+      <p>Pagamento finalizado no ambiente da Nuvemshop.</p>
+    </div>
+  </div>
+</div>
+
+
+  <div class="footer-bottom">
     <p>
-     &copy; 2026 INTRISICA ATELIER.
+      &copy; 2026 INTRISICA ATELIER.
       Todos os direitos reservados.
     </p>
+
     <p class="developer-credit">
-     Desenvolvido por
-     <a href="https://www.sevenpages.com.br/" rel="noopener noreferrer" target="_blank">
-      Seven Digital Studio
-     </a>
+      Desenvolvido por
+      <a
+        href="https://www.sevenpages.com.br/"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Seven Digital Studio
+      </a>
     </p>
-   </div>
-  </footer>
+  </div>
+</footer>
+
+  <!-- AUTENTICAÇÃO INTRISICA -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js">
+  </script>
+  <script src="js/supabase-config.js">
+  </script>
+  <script src="js/auth-header.js">
+  </script>
+
+
+<!-- WHATSAPP FLUTUANTE — INTRISICA -->
+<div class="whatsapp-widget" id="whatsappWidget">
+
+  <button
+    class="whatsapp-close"
+    id="whatsappClose"
+    type="button"
+    aria-label="Fechar botão do WhatsApp"
+    title="Fechar">
+    &times;
+  </button>
+
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/5511928297694?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Intrisica%20e%20gostaria%20de%20ajuda."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Conversar com a Intrisica pelo WhatsApp"
+    title="Fale conosco pelo WhatsApp">
+
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="currentColor" d="M16 .8A15.1 15.1 0 0 0 3 23.6L.9 31l7.6-2A15.2 15.2 0 1 0 16 .8Zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.5 1.2 1.2-4.4-.3-.5a12.4 12.4 0 1 1 10.4 5.7Zm6.8-9.3c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1a10 10 0 0 1-3-1.9 11 11 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.2 0-.5 0-.7l-1.2-2.9c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.4 3.6 1.6 3.8 4 5.2 5.6 1.9 3.5 2 4.7 1.7c1.5-.2 2.2-1.1 2.5-2.1.3-.9.3-1.7.2-1.9-.1-.2-.3-.3-.7-.5Z"/>
+    </svg>
+  </a>
+</div>
+
+<script src="js/whatsapp-widget.js" defer></script>
+
+
  </body>
 </html>
 

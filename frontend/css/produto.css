@@ -1,4 +1,21 @@
+/* INTRISICA — ÍCONE MINHA CONTA */
 
+.product-header .header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.product-header .header-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
 .product-page {
   max-width: 1400px;
   margin: 0 auto;
