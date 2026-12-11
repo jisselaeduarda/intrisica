@@ -21,7 +21,7 @@ const looks = {
 
   "eterna-amada": {
     titulo: "Blusa Eterna + Saia Amada",
-    imagem: "assets/images/looks/eterna+amada.jpeg",
+    imagem: "assets/images/looks/amadaeterna.png",
     blusa: {
       nome: "Blusa Eterna",
       imagem: "assets/images/bodas/eterna-frente.webp",
@@ -67,11 +67,17 @@ document.addEventListener("DOMContentLoaded", () => {
   document.title = `${look.titulo} | INTRINSICA ATELIER`;
   titulo.textContent = look.titulo;
 
-  // IMAGEM PRINCIPAL
-  const mainImage = document.querySelector("#lookMainImage");
+// IMAGEM PRINCIPAL
+const mainImage = document.querySelector("#lookMainImage");
+
+if (mainImage) {
+  mainImage.onload = () => {
+    mainImage.style.visibility = "visible";
+  };
+
   mainImage.src = look.imagem;
   mainImage.alt = look.titulo;
-
+}
   // NOMES DAS PEÇAS
   document.querySelector("#lookBlouseName").textContent =
     look.blusa.nome;

@@ -224,11 +224,14 @@
   cursor: pointer;
 }
 
+
 .product-feedback {
   min-height: 24px;
   font-size: 13px;
   margin-top: 12px;
+  color: #B42318;
 }
+
 
 
 /* INTRINSICA — INFORMAÇÕES DAS PEÇAS */

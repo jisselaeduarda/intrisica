@@ -389,6 +389,13 @@
   max-width: 520px;
 }
 
+@media (min-width: 769px) {
+  .hero.hero-slider .hero-slide-bodas .hero-slide-content {
+    position: static;
+  }
+}
+
+
 /* Pequeno texto acima do título */
 
 .hero-slider .hero-slide .eyebrow {
@@ -437,8 +444,8 @@
 
 /* BOTÃO PADRÃO */
 .hero-slider .hero-slide .btn-primary {
-  background: #E7D7C1;
-  color: #7D3A26;
+  background: #7D3A26;
+  color: #E7D7C1;
 }
 
 .hero-slider .hero-slide .btn-primary:hover {
@@ -449,7 +456,7 @@
 /* PRIMEIRO BANNER — CONHECER A COLEÇÃO */
 .hero.hero-slider .hero-slide-bodas .btn-primary {
   position: absolute;
-  top: 72%;
+  top: 82% !important;
   left: 5%;
   margin: 0;
   padding: 8px 14px;
@@ -458,6 +465,7 @@
   z-index: 3;
   border-radius: 30px;
 }
+
 /* SEGUNDO BANNER — BOTÃO TERRACOTA */
 .hero.hero-slider .hero-slide-segundo .btn-primary {
   background: #7D3A26;
@@ -635,9 +643,9 @@
   margin: 0;
   transform: none;
   z-index: 10;
-  min-height: 34px;
-  padding: 8px 14px;
-  font-size: 9px;
+min-height: 26px;
+padding: 5px 8px;
+font-size: 7px;
 }
 
   .hero-slider .hero-slide-content {
@@ -662,12 +670,13 @@
     line-height: 1.4;
   }
 
-  .hero-slider .hero-slide .btn-primary {
-    min-height: 34px;
-    padding: 8px 14px;
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
+  /* SEGUNDO BANNER — BOTÃO MOBILE */
+.hero.hero-slider .hero-slide-segundo .btn-primary {
+  min-height: 30px;
+  padding: 6px 10px;
+  font-size: 5px;
+  letter-spacing: 1px;
+}
   /* BOTÃO DO PRIMEIRO BANNER */
 .hero.hero-slider .hero-slide-bodas .hero-slide-content {
   position: static;
@@ -682,9 +691,9 @@
   margin: 0;
   transform: none;
   z-index: 10;
-  min-height: 34px;
-  padding: 8px 14px;
-  font-size: 9px;
+ min-height: 30px;
+padding: 6px 10px;
+font-size: 8px;
 }
 
   /* Banner 2: conteúdo compacto, alinhado à direita */

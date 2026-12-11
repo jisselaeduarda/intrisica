@@ -24,18 +24,18 @@ if (categoria) {
   document.title = `${categoria.titulo} | INTRINSICA`;
 
  
-
-// Produtos oficiais da Coleção BODAS
+ // Produtos oficiais da Coleção BODAS
 const produtos = [
   ["blusas", "Aliança", "bodas/alianca.capa.png", null],
-  ["blusas", "Eterna", "bodas/3banner(1).webp", null],
-["blusas", "Laço", "bodas/lacocapa.webp", null],
-["blusas", "Constância", "bodas/capaconstacia-otimizada.webp", null],
+  ["blusas", "Eterna", "bodas/historia.png", null],
+  ["blusas", "Laço", "bodas/maolacos.jpeg", null],
+  ["blusas", "Constância", "bodas/constasia.jpeg", null],
 
-["saias", "Amada", "bodas/capamada-otimizada.webp", null],
-  ["saias", "Plenitude", "bodas/plenitude.webp", null],
-  ["saias", "Essência", "bodas/essencia.lado - Copia.jpeg", null]
+  ["saias", "Amada", "bodas/amada..png", null],
+  ["saias", "Plenitude", "bodas/plenitude.png", null],
+  ["saias", "Essência", "bodas/essencia.png", null]
 ];
+
 
   const selecionados = produtos.filter(p => p[0] === tipo);
 

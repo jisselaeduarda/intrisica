@@ -442,7 +442,7 @@ const produtosIntrisica = [
     nome: "Eterna",
     nomeNuvemshop: "Eterna",
     categoria: "Blusas",
-    imagem: "bodas/3banner(1).webp",
+    imagem: "bodas/historia.png",
     precoOriginal: null,
     preco: null
   },
@@ -458,7 +458,7 @@ const produtosIntrisica = [
     nome: "Constância",
     nomeNuvemshop: "Constâcia",
     categoria: "Blusas",
-    imagem: "bodas/capaconstacia-otimizada.webp",
+    imagem: "bodas/constasia.jpeg",
     precoOriginal: null,
     preco: null
   },
@@ -466,7 +466,7 @@ const produtosIntrisica = [
     nome: "Amada",
     nomeNuvemshop: "Saia Amada",
     categoria: "Saias",
-    imagem: "bodas/capamada-otimizada.webp",
+    imagem: "bodas/amada..png",
     precoOriginal: null,
     preco: null
   },
@@ -474,7 +474,7 @@ const produtosIntrisica = [
     nome: "Plenitude",
     nomeNuvemshop: "Plenitude",
     categoria: "Saias",
-    imagem: "bodas/plenitude.webp",
+    imagem: "bodas/plenitude.png",
     precoOriginal: null,
     preco: null
   },
@@ -482,7 +482,7 @@ const produtosIntrisica = [
     nome: "Essência",
     nomeNuvemshop: "Essencia",
     categoria: "Saias",
-    imagem: "bodas/essencia.lado - Copia.jpeg",
+    imagem: "bodas/essencia.png",
     precoOriginal: null,
     preco: null
   }

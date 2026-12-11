@@ -734,11 +734,13 @@
 
 .newsletter-form {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 14px;
+  align-items: center;
 }
 
-.newsletter-form input {
+/* Campo de e-mail */
+.newsletter-form input[type="email"] {
   width: 100%;
   min-width: 0;
   min-height: 48px;
@@ -754,7 +756,11 @@
   font-size: 12px;
 }
 
+/* Botão */
 .newsletter-form button {
+  grid-column: 2;
+  grid-row: 1;
+
   min-height: 48px;
   padding: 14px 28px;
 
@@ -772,6 +778,43 @@
 
 .newsletter-form button:hover {
   background: #99513B;
+}
+
+/* Autorização para receber novidades */
+.newsletter-form .newsletter-consent {
+  grid-column: 1 / -1;
+  grid-row: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #7D3A26;
+  cursor: pointer;
+}
+
+.newsletter-form input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  min-height: 15px;
+  margin: 0;
+  padding: 0;
+
+  accent-color: #7D3A26;
+  cursor: pointer;
+}
+
+/* Mensagem de confirmação */
+.newsletter-form #newsletterMessage {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
 }
 
 
@@ -1155,17 +1198,20 @@ body .site-footer .footer-security strong {
 body .site-footer .footer-payment-methods {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-bottom: 12px;
 }
 
-body .site-footer .footer-payment-methods span {
-  padding: 5px 10px;
+body .site-footer .footer-payment-methods img {
+  display: block;
+  width: 54px;
+  height: 34px;
+  padding: 5px;
+  object-fit: contain;
   background: #FFFDF8;
-  color: #183451;
+  border: 1px solid #E7D7C1;
   border-radius: 4px;
-  font-size: 11px;
-  font-weight: 600;
 }
 
 body .site-footer .footer-trust p {

@@ -7,7 +7,7 @@
   <title>
    INTRINSICA | Moda Feminina
   </title>
-  <link as="image" fetchpriority="high" href="assets/images/banner2-otimizado.webp" rel="preload"/>
+  <link as="image" fetchpriority="high" href="assets/images/banner2.png" rel="preload"/>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap" rel="stylesheet"/>
@@ -41,6 +41,16 @@
   </script>
   <script defer="" src="js/historia.js">
   </script>
+  <style>
+    #contato .footer-column > a { overflow-wrap: anywhere; }
+    #contato .footer-column > a svg { vertical-align: middle; margin-right: 4px; }
+    #contato .footer-response-time { font-size: 11px; font-style: italic; }
+    #contato .footer-social-title { margin: 10px 0 0; }
+    #contato .footer-social { display: flex; flex-wrap: wrap; gap: 4px; }
+    #contato .footer-social a { display: grid; place-items: center; width: 36px; height: 36px; }
+    #contato .footer-social a:focus-visible { outline: 2px solid currentColor; }
+    #contato .footer-trust { justify-content: center; }
+  </style>
  </head>
  <body>
   <section aria-label="Boas-vindas &agrave; Intrinsica Atelier" class="intro-screen" id="introScreen">
@@ -90,12 +100,15 @@
        </svg>
       </button>
       <div class="nav-dropdown-menu" id="shopMenu">
-       <a href="index.html?categoria=Blusas#colecoes">
-        Blusas
-       </a>
-       <a href="index.html?categoria=Saias#colecoes">
-        Saias
-       </a>
+       
+<a href="categoria.html?tipo=blusas">
+  Blusas
+</a>
+
+<a href="categoria.html?tipo=saias">
+  Saias
+</a>
+
        <a href="index.html#looks-inspiram">
         Looks que Inspiram
        </a>
@@ -182,14 +195,14 @@
   </div>
   <main>
    <section aria-label="Destaques da Intrinsica" class="hero hero-slider" id="inicio">
-    <article class="hero-slide is-active hero-slide-bodas" style="background-image: url('assets/images/banner2-otimizado.webp');">
+    <article class="hero-slide is-active hero-slide-bodas" style="background-image: url('assets/images/banner2.png');">
      <div class="hero-slide-content">
       <a class="btn-primary" href="#colecoes">
        CONHECER A COLE&Ccedil;&Atilde;O
       </a>
      </div>
     </article>
-    <article class="hero-slide hero-slide-segundo" style="background-image: url('assets/images/bodas/segundobanner.webp');">
+    <article class="hero-slide hero-slide-segundo" style="background-image: url('assets/images/bodas/banner22.jpeg');">
      <div class="hero-slide-content">
       <div aria-hidden="true" class="bodas-ornamento-superior">
        <span>
@@ -268,7 +281,7 @@
     <div class="category-grid">
      <!-- LOOK 01 — LAÇO + PLENITUDE -->
      <a class="category-card" href="look.html?look=laco-plenitude">
-      <img alt="Blusa La&ccedil;o e Saia Plenitude" loading="lazy" src="assets/images/looks/la&ccedil;o+plenitude.jpeg"/>
+      <img alt="Blusa La&ccedil;o e Saia Plenitude" loading="lazy" src="assets/images/looks/plenitude.png"/>
       <div class="category-card-content">
        <h3>
         Blusa La&ccedil;o
@@ -294,7 +307,7 @@
      </a>
      <!-- LOOK 02 — ETERNA + AMADA -->
      <a class="category-card" href="look.html?look=eterna-amada">
-      <img alt="Blusa Eterna e Saia Amada" loading="lazy" src="assets/images/looks/eterna+amada.jpeg"/>
+      <img alt="Blusa Eterna e Saia Amada" loading="lazy" src="assets/images/looks/amadaeterna.png"/>
       <div class="category-card-content">
        <h3>
         Blusa Eterna
@@ -320,7 +333,7 @@
      </a>
      <!-- LOOK 03 — ETERNA + ESSÊNCIA -->
      <a class="category-card look-card-essencia" href="look.html?look=eterna-essencia">
-      <img alt="Blusa Eterna e Saia Ess&ecirc;ncia" loading="lazy" src="assets/images/looks/eterna+essencia.jpeg"/>
+      <img alt="Blusa Eterna e Saia Ess&ecirc;ncia" loading="lazy" src="assets/images/looks/eternaessencia.png"/>
       <div class="category-card-content">
        <h3>
         Blusa Eterna
@@ -401,15 +414,43 @@
       Receba novidades e seja a primeira a saber
     sobre nossas cole&ccedil;&otilde;es.
      </p>
-     <form class="newsletter-form" id="newsletterForm">
-      <label class="sr-only" for="newsletterEmail">
-       Seu e-mail
-      </label>
-      <input autocomplete="email" id="newsletterEmail" name="email" placeholder="Seu e-mail" required="" type="email"/>
-      <button type="submit">
-       INSCREVER-SE
-      </button>
-     </form>
+    
+<form class="newsletter-form" id="newsletterForm">
+  <label class="sr-only" for="newsletterEmail">
+    Seu e-mail
+  </label>
+
+  <input
+    autocomplete="email"
+    id="newsletterEmail"
+    name="email"
+    placeholder="Seu e-mail"
+    type="email"
+    maxlength="254"
+    required
+  />
+
+  <label class="newsletter-consent">
+    <input
+      type="checkbox"
+      id="newsletterConsent"
+      required
+    />
+    Aceito receber novidades e ofertas da INTRINSICA
+    por e-mail.
+  </label>
+
+  <button type="submit">
+    INSCREVER-SE
+  </button>
+
+  <p
+    id="newsletterMessage"
+    role="status"
+    aria-live="polite"
+  ></p>
+</form>
+
     </div>
     <img alt="" aria-hidden="true" class="curation-model curation-model-right" loading="lazy" src="assets/images/intrisica-mulher-direita.webp"/>
    </section>
@@ -444,50 +485,110 @@
 
     <div class="footer-column">
       <h3>ENTRE EM CONTATO</h3>
-
+      <!-- WhatsApp -->
       <a
         href="https://wa.me/5511928297694"
         target="_blank"
         rel="noopener noreferrer"
       >
-        WhatsApp: (11) 92829-7694
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 17a10 10 0 1 1 3 3L2 22Z"/><path d="M7 7q-2 3 3 8t8 1l-4-3-1.5 1.5q-3-2-3.5-4L11 9 9 6Z"/></svg>
+        (11) 92829-7694
       </a>
 
-      <!-- Adicionar Instagram oficial após confirmação -->
-    </div>
+      <!-- E-mail -->
+      <a
+        href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contato@intrinsicaatelier.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M3 6l9 7 9-7"/></g></svg>
+        contato@intrinsicaatelier.com
+      </a>
 
+      <p class="footer-response-time">
+        Respondemos em até 1 dia útil.
+      </p>
+
+      <!-- Redes sociais -->
+      <h3 class="footer-social-title">ACOMPANHE-NOS</h3>
+
+      <div class="footer-social">
+
+        <a href="https://www.instagram.com/intrinsica_atelier/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/></g><circle cx="18" cy="6" r="1.3"/></svg>
+        </a>
+
+        <a href="https://www.facebook.com/share/1F2sCLcUSp/?mibextid=wwXIfr"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Facebook">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M14 23V13h3.5l.6-4H14V6q0-2 2-2h2V1h-4q-4 0-4 5v3H7v4h3v10Z"/></svg>
+        </a>
+
+        <a href="https://pin.it/5IbTU9Two"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Pinterest">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9 23H7l2-10C6 5 15 5 13 11q-3 8 3 5C24 4 6 0 6 11q0 2 1 3l-1 2C0 12 4 1 13 1c14 0 10 21-1 17l-1-1Z"/></svg>
+        </a>
+
+        <a href="https://www.tiktok.com/@intrinsicaoficial"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="TikTok">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M13 2h4q1 5 6 5v4q-4 0-6-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3Z"/></svg>
+        </a>
+
+        <a href="https://www.youtube.com/@intrinsicaoficial"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="YouTube">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M1 7Q1 4 5 4h14q4 0 4 3v10q0 3-4 3H5q-4 0-4-3ZM10 8v8l7-4Z"/></svg>
+        </a>
+
+      </div>
+    </div>
   </div>
 
-<div class="footer-trust">
-  <div class="footer-payment">
-    <h3>FORMAS DE PAGAMENTO</h3>
+  <div class="footer-trust">
+    <div class="footer-payment">
+      <div class="footer-payment-methods"
+           aria-label="Formas de pagamento aceitas">
 
-    <div class="footer-payment-methods"
-         aria-label="Formas de pagamento: Pix e cartão de crédito">
-      <span>PIX</span>
-      <span>VISA</span>
-      <span>Mastercard</span>
-      <span>Elo</span>
+        <img src="assets/images/pagamentos/pix.svg"
+             alt="Pix">
+
+        <img src="assets/images/pagamentos/visa.svg"
+             alt="Visa">
+
+        <img src="assets/images/pagamentos/mastercard.svg"
+             alt="Mastercard">
+
+        <img src="assets/images/pagamentos/elo.svg"
+             alt="Elo">
+
+      </div>
+      <p>Parcele suas compras em até 10x sem juros.</p>
     </div>
 
-    <p>Parcele suas compras em até 10x sem juros.</p>
-  </div>
+    <div class="footer-security">
+      <svg aria-hidden="true" width="28" height="28"
+           viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="10" width="14" height="11" rx="2"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+      </svg>
 
-  <div class="footer-security">
-    <svg aria-hidden="true" width="28" height="28"
-         viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="1.5"
-         stroke-linecap="round" stroke-linejoin="round">
-      <rect x="5" y="10" width="14" height="11" rx="2"/>
-      <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
-    </svg>
-
-    <div>
-      <strong>COMPRA SEGURA</strong>
-      <p>Pagamento finalizado no ambiente da Nuvemshop.</p>
+      <div>
+        <strong>COMPRA SEGURA</strong>
+        <p>Pagamento finalizado no ambiente da Nuvemshop.</p>
+      </div>
     </div>
   </div>
-</div>
 
 
   <div class="footer-bottom">
@@ -538,15 +639,21 @@
     aria-label="Conversar com a Intrinsica pelo WhatsApp"
     title="Fale conosco pelo WhatsApp">
 
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path fill="currentColor" d="M16 .8A15.1 15.1 0 0 0 3 23.6L.9 31l7.6-2A15.2 15.2 0 1 0 16 .8Zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.5 1.2 1.2-4.4-.3-.5a12.4 12.4 0 1 1 10.4 5.7Zm6.8-9.3c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1a10 10 0 0 1-3-1.9 11 11 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.2 0-.5 0-.7l-1.2-2.9c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.4 3.6 1.6 3.8 4 5.2 5.6 1.9 3.5 2 4.7 1.7c1.5-.2 2.2-1.1 2.5-2.1.3-.9.3-1.7.2-1.9-.1-.2-.3-.3-.7-.5Z"/>
-    </svg>
+    
+<img
+  src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/whatsapp.svg"
+  alt=""
+  aria-hidden="true"
+  width="28"
+  height="28"
+>
+
   </a>
 </div>
 
 <script src="js/whatsapp-widget.js" defer></script>
 
-
+<script src="js/newsletter.js" defer></script>
  </body>
 </html>
 

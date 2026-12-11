@@ -44,7 +44,7 @@ detalhes: [
   "bodas/alianca-manga.webp",
   "bodas/alianca-costas.png",
   "bodas/alianca-gola.png",
-  "bodas/blusa-alianca-tecido.png"
+  "bodas/blusa-alianca-tecido.png",
 
   ]
 },
@@ -496,8 +496,8 @@ Elegância que revela propósito.`
   ],
 
  imagens: [
-  "bodas/plenitude.webp",
   "bodas/plenitude.lado.jpeg",
+  "bodas/plenitude.webp",
   "bodas/plenitude.costas.jpeg",
   "bodas/saia-plenitude-tecido.png"
 ]
@@ -657,6 +657,24 @@ const parametros = new URLSearchParams(window.location.search);
 const nome = parametros.get("nome");
 
 const produto = catalogo[nome];
+
+if (produto) {
+  const categoriaLink = document.getElementById("productCategoryLink");
+  const nomeBreadcrumb = document.getElementById("productBreadcrumbName");
+
+  const tipo = produto.tipo;
+  const categoria = produto.categoria;
+
+  if (categoriaLink) {
+    categoriaLink.textContent = categoria;
+    categoriaLink.href = `categoria.html?tipo=${encodeURIComponent(tipo)}`;
+  }
+
+  if (nomeBreadcrumb) {
+    nomeBreadcrumb.textContent = nome;
+  }
+}
+
 
 const nomesNuvemshop = {
   "Aliança": "Aliança",

@@ -9,16 +9,19 @@
 }
 
 .voltar-loja {
-  display: inline-block;
-  margin-bottom: 35px;
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0;
   color: #7D3A26;
   text-decoration: none;
   font: 400 13px "Montserrat", sans-serif;
+  text-align: center;
 }
 
 .voltar-loja:hover {
   text-decoration: underline;
 }
+
 
 .sacola-page h1 {
   font: 500 clamp(38px, 5vw, 58px) "Cormorant Garamond", serif;
