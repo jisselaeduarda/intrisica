@@ -282,17 +282,21 @@ const precosValidos = () =>
             "Não foi possível abrir o pagamento da Nuvemshop."
           );
         }
-
+console.log("URL retornada pelo checkout:", checkout.checkout_url);
         const urlCheckout = new URL(checkout.checkout_url);
 
         // Aceitar apenas checkout HTTPS da loja Nuvemshop.
-        if (
-          urlCheckout.protocol !== "https:" ||
-          urlCheckout.hostname !==
-            "intrinsicaatelier2.lojavirtualnuvem.com.br"
-        ) {
-          throw new Error("Endereço de pagamento inválido.");
-        }
+       const dominiosPermitidos = [
+  "intrinsicaatelier2.lojavirtualnuvem.com.br",
+  "comprar.intrinsicaatelier.com"
+];
+
+if (
+  urlCheckout.protocol !== "https:" ||
+  !dominiosPermitidos.includes(urlCheckout.hostname)
+) {
+  throw new Error("Endereço de pagamento inválido.");
+}
 
         // Redirecionar na mesma aba.
         window.location.assign(urlCheckout.href);
