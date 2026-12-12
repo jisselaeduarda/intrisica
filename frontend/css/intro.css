@@ -269,7 +269,7 @@ html.intro-ja-visitada .intro-screen {
    Layout responsivo da abertura
 ========================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-aspect-ratio: 3/4) {
 
   .intro-screen {
     display: grid;
@@ -311,20 +311,13 @@ html.intro-ja-visitada .intro-screen {
   min-width: 0;
   min-height: 0;
 
-  padding: 32px 20px 36px;
+  padding: max(32px, calc(12vw - 60px)) 20px 36px;
   overflow: visible;
 }
 
 /* Identidade visual */
 
 .intro-brand.intro-brand-identity {
-  gap: 3px;
-  margin: 0 auto 10px;
-  flex-shrink: 0;
-}
-
-
-  .intro-brand.intro-brand-identity {
     gap: 3px;
     margin: 0 auto 10px;
     flex-shrink: 0;
@@ -336,7 +329,7 @@ html.intro-ja-visitada .intro-screen {
   }
 
   .intro-brand-identity .intro-brand-script {
-    font-size: 30px;
+    font-size: max(30px, 4vw);
     line-height: 1.1;
   }
 
@@ -346,7 +339,7 @@ html.intro-ja-visitada .intro-screen {
     min-height: 0;
     margin: 0 0 8px;
 
-    font-size: clamp(30px, 7.5vw, 42px);
+    font-size: clamp(30px, 7.5vw, max(42px, 5vw));
     line-height: 1.1;
     overflow-wrap: break-word;
   }
@@ -355,7 +348,7 @@ html.intro-ja-visitada .intro-screen {
 
   .intro-collection {
     margin: 0 0 14px;
-    font-size: 24px;
+    font-size: max(24px, 3vw);
     line-height: 1.2;
   }
 
@@ -363,7 +356,8 @@ html.intro-ja-visitada .intro-screen {
 
   .intro-content .intro-enter.intro-enter-text {
     width: auto;
-    min-width: 190px;
+    min-width: max(190px, 30vw);
+    font-size: max(11px, 1.5vw);
     min-height: 44px;
 
     margin: 0 auto;
@@ -376,11 +370,11 @@ html.intro-ja-visitada .intro-screen {
 
   .intro-description {
     width: 100%;
-    max-width: 310px;
+    max-width: max(310px, 44vw);
 
     margin: 12px auto 0;
 
-    font-size: 11px;
+    font-size: max(11px, 1.65vw);
     line-height: 1.6;
   }
 
@@ -411,3 +405,4 @@ html.intro-ja-visitada .intro-screen {
     transition: none;
   }
 }
+

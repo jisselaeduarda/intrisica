@@ -596,7 +596,7 @@
 /* ==========================================
    12. MOBILE — REGRAS CONSOLIDADAS
 ========================================== */
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-aspect-ratio: 3/4) {
   .site-header .header-container {
     transform: translateY(-5px);
   }
@@ -627,27 +627,6 @@
     background-color: #E7D7C1;
   }
 
-  /* Botão do primeiro banner: sem margem fixa de 400px */
- /* PRIMEIRO BANNER — BOTÃO MOBILE */
-
-.hero.hero-slider .hero-slide-bodas .hero-slide-content {
-  position: static;
-}
-
-.hero.hero-slider .hero-slide-bodas .btn-primary {
-  position: absolute;
-  top: auto;
-  bottom: 12%;
-  left: 5%;
-  right: auto;
-  margin: 0;
-  transform: none;
-  z-index: 10;
-min-height: 26px;
-padding: 5px 8px;
-font-size: 7px;
-}
-
   .hero-slider .hero-slide-content {
     max-width: 100%;
   }
@@ -674,7 +653,7 @@ font-size: 7px;
 .hero.hero-slider .hero-slide-segundo .btn-primary {
   min-height: 30px;
   padding: 6px 10px;
-  font-size: 5px;
+  font-size: max(5px, 1vw);
   letter-spacing: 1px;
 }
   /* BOTÃO DO PRIMEIRO BANNER */
@@ -693,7 +672,7 @@ font-size: 7px;
   z-index: 10;
  min-height: 30px;
 padding: 6px 10px;
-font-size: 8px;
+font-size: max(8px, 1.1vw);
 }
 
   /* Banner 2: conteúdo compacto, alinhado à direita */
@@ -759,7 +738,7 @@ font-size: 8px;
   /* Banner 3: imagem limpa; texto e botão não sobrepõem a promoção */
 /* TERCEIRO BANNER — MOBILE */
 .hero.hero-slider .hero-slide.hero-slide-terceiro {
-  background-size: 100% auto;
+  background-size: contain;
   background-position: center center;
   background-repeat: no-repeat;
   background-color: #183451;
@@ -831,4 +810,5 @@ font-size: 8px;
     transition: none;
   }
 }
+
 

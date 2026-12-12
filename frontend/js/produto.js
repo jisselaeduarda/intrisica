@@ -4,6 +4,8 @@
 const catalogo = {
   
 "Aliança": {
+  cor: "Off-white",
+  amostra: "#faf8f1",
   categoria: "Blusas",
   tipo: "blusas",
   precoOriginal: 195.00,
@@ -50,6 +52,8 @@ detalhes: [
 },
 
 "Eterna": {
+  cor: "Casca de ovo",
+  amostra: "#f1e5cc",
   categoria: "Blusas",
   tipo: "blusas",
   precoOriginal: 180.00,
@@ -139,6 +143,8 @@ Elegância que revela propósito.`
 
  
 "Laço": {
+  cor: "Off-white",
+  amostra: "#faf8f1",
   categoria: "Blusas",
   tipo: "blusas",
   precoOriginal: 195.00,
@@ -231,6 +237,8 @@ imagens: [
 },
 
 "Constância": {
+  cor: "Preto",
+  amostra: "#171717",
   categoria: "Blusas",
   tipo: "blusas",
   precoOriginal: 185.90,
@@ -291,6 +299,8 @@ detalhes: `
 
  
 "Amada": {
+  cor: "Marrom",
+  amostra: "#603b2e",
   categoria: "Saias",
   tipo: "saias",
 precoOriginal: 330.00,
@@ -399,6 +409,8 @@ Elegância que revela propósito.`
 
 
 "Plenitude": {
+  cor: "Off-white",
+  amostra: "#faf8f1",
   categoria: "Saias",
   tipo: "saias",
   precoOriginal: 350.00,
@@ -503,6 +515,8 @@ Elegância que revela propósito.`
 },
 
 "Essência": {
+  cor: "Lilás",
+  amostra: "#ba9bc2",
   categoria: "Saias",
   tipo: "saias",
  precoOriginal: 257.58,
@@ -686,6 +700,44 @@ const nomesNuvemshop = {
 };
 
 let produtoNuvemshop = null;
+const escolhaCor = document.getElementById("colorChoice");
+let consultaFinalizada = false;
+let mostrarEstoque = false;
+
+function atualizarCor() {
+  if (!mostrarEstoque || !escolhaCor) return;
+  const status = escolhaCor.parentElement.querySelector("small");
+  if (!produtoNuvemshop) {
+    status.textContent = consultaFinalizada ? "Estoque não confirmado" : "Consultando estoque…";
+    return;
+  }
+  const api = window.IntrisicaNuvemshop;
+  const tamanho = document.querySelector('input[name="size"]:checked')?.value;
+  const opcoes = tamanho ? [tamanho] :
+    Array.from(document.querySelectorAll('input[name="size"]'), input => input.value);
+  const disponivel = opcoes.some(valor => {
+    const variante = api.encontrarVariante(produtoNuvemshop, valor);
+    return variante && api.disponivel(variante);
+  });
+  status.textContent = (disponivel ? "Disponível" : "Indisponível") +
+    (tamanho ? " · " + tamanho : "");
+}
+
+if (produto?.cor && escolhaCor) {
+  escolhaCor.parentElement.hidden = false;
+  escolhaCor.querySelector("span").style.backgroundColor = produto.amostra;
+  escolhaCor.querySelector("strong").textContent = produto.cor;
+  for (const evento of ["pointerenter", "pointerdown", "focus", "click"]) {
+    escolhaCor.addEventListener(evento, () => {
+      mostrarEstoque = true;
+      atualizarCor();
+    });
+  }
+  document.querySelector(".size-options").addEventListener("change", () => {
+    mostrarEstoque = true;
+    atualizarCor();
+  });
+}
 
 
 // ELEMENTOS DA PÁGINA
@@ -901,6 +953,9 @@ async function carregarPrecoNuvemshop() {
       feedback.textContent =
         "Não foi possível consultar o preço. Atualize a página.";
     }
+  } finally {
+    consultaFinalizada = true;
+    atualizarCor();
   }
 }
 
@@ -1205,3 +1260,4 @@ if (openSizeChart && closeSizeChart && sizeChartModal) {
     }
   });
 }
+
