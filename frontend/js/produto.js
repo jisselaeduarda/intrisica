@@ -52,7 +52,7 @@ detalhes: [
 },
 
 "Eterna": {
-  cor: "Casca de ovo",
+  cor: "Bege-Claro",
   amostra: "#f1e5cc",
   categoria: "Blusas",
   tipo: "blusas",
