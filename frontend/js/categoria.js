@@ -31,7 +31,7 @@ const produtos = [
   ["blusas", "Laço", "bodas/maolacos.jpeg", null],
   ["blusas", "Constância", "bodas/constasia.jpeg", null],
 
-  ["saias", "Amada", "bodas/amada..png", null],
+  ["saias", "Amada", "bodas/capamada.png", null],
   ["saias", "Plenitude", "bodas/plenitude.png", null],
   ["saias", "Essência", "bodas/essencia.png", null]
 ];

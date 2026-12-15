@@ -466,7 +466,7 @@ const produtosIntrisica = [
     nome: "Amada",
     nomeNuvemshop: "Saia Amada",
     categoria: "Saias",
-    imagem: "bodas/amada..png",
+    imagem: "bodas/capamada.png",
     precoOriginal: null,
     preco: null
   },
